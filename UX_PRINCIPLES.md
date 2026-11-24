@@ -386,4 +386,4 @@ primary action sits in the first screen, below the opening statement.
 9. Did I run the accessibility checks (contrast, focus, keyboard, accessible names, landmarks, reduced motion) while building, and fix or report every violation?
 10. Is the matching Figma component created or updated (variants, states, tokens as variables)?
 11. Is every icon-only, image-only or 3-characters-or-fewer action named by a tooltip (verb + object)?
-12. Do the six core design principles hold ([DESIGN.md §1.1](./DESIGN.md#11-core-design-principles)): context of environment, people and brand; reuse of the system; the root problem; the business case; maintainability; the experience as a whole?
+12. Do the six core design principles hold ([DESIGN.md §1.1](./DESIGN.md#11-core-design-principles)): context of people, environment and brand; reuse of the system; the root problem; the business case; maintainability; the experience as a whole?

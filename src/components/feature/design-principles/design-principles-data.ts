@@ -25,8 +25,8 @@ export const designPrinciples: DesignPrinciple[] = [
   {
     id: 'context',
     title: 'Design in context',
-    description: 'of the environment, of the people, of the brand',
-    hint: 'Designed in context of the user, the environment, the brand'
+    description: 'of the people, of the environment, of the brand',
+    hint: 'For whom is the design intended? In which environment does it happen? To which brand is it related?'
   },
   {
     id: 'system',

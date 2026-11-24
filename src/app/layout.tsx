@@ -52,12 +52,12 @@ export const metadata: Metadata = {
     template: `%s | ${SEO_TITLE_SUFFIX}`
   },
   description:
-    'Design and code speak the same language. I connect the worlds of design and code as a UX Engineer.',
+    'Target the intent to get the impact. I connect the worlds of design and code as a UX engineer.',
   metadataBase: new URL(ROUTING_PUBLIC_DOMAIN),
   openGraph: {
     title: seoTitle('Introduction'),
     description:
-      'Design and code speak the same language. I connect the worlds of design and code as a UX Engineer.',
+      'Target the intent to get the impact. I connect the worlds of design and code as a UX engineer.',
     url: ROUTING_PUBLIC_DOMAIN,
     siteName: ROUTING_PUBLIC_DOMAIN.replace('https://www.', ''),
     images: [

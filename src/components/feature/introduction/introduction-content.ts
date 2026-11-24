@@ -13,11 +13,11 @@ export type IntroductionStatement = {
 
 export const introductionStatements: IntroductionStatement[] = [
   {
-    text: 'Design and code speak the same language',
+    text: 'Target the intent to get the impact',
     paragraphs: [
       { quote: 'I love crafting UIs, their patterns, principles and systems.' },
       'And I love concepts and prototyping a lot. Quickly testing new ideas or approaches in between brings creativity more into play and keeps it alive.',
-      "Together with today's tools and technologies I build context-based, sustainable and purposive user interfaces.",
+      "Together with today's tools and technologies I build context-based, sustainable and purposive user interfaces and processes.",
       'The user experience is the leading factor how well a UI is perceived, consumed and remembered by the user. It is the winning factor of how satisfied people are using (digital) products and services.'
     ],
     terms: {
@@ -30,7 +30,7 @@ export const introductionStatements: IntroductionStatement[] = [
   { text: "It's a craft about UI components and design systems" },
   { text: 'Building things is about composing things' },
   {
-    text: 'Design is about care, acting with intention and purposeful thinking'
+    text: 'Design is about care, acting with intention and purposive thinking'
   },
   { text: 'Code is about functionality, efficiency and performance' },
   {

@@ -67,7 +67,7 @@ export const projects: Project[] = [
     logo: undefined,
     role: undefined,
     responsibilities: [
-      'Restructure the checkout flow for three clear checkout options: guest checkout option, new account creation checkout option and account login checkout option',
+      'Restructure the checkout flow in three clear checkout options: guest checkout option, new account creation checkout option and account login checkout option',
       'Make guest checkout the most prominent option to lower checkout abandonment'
     ],
     tools: [],

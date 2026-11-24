@@ -20,7 +20,7 @@ describe('designPrinciples', () => {
 
   it('joins title and description with a dash', () => {
     expect(getDesignPrincipleText(getDesignPrinciple('context'))).toBe(
-      'Design in context — of the environment, of the people, of the brand'
+      'Design in context — of the people, of the environment, of the brand'
     );
   });
 
@@ -28,14 +28,14 @@ describe('designPrinciples', () => {
     expect(getDesignPrincipleHint('system')).toBe(
       getDesignPrincipleText(getDesignPrinciple('system'))
     );
-    expect(getDesignPrincipleHint('context')).toContain('the brand');
+    expect(getDesignPrincipleHint('context')).toContain('which brand');
   });
 
   it('leaves the hint out of the API shape', () => {
     expect(toDesignPrincipleApi(getDesignPrinciple('context'))).toEqual({
       id: 'context',
       title: 'Design in context',
-      description: 'of the environment, of the people, of the brand'
+      description: 'of the people, of the environment, of the brand'
     });
   });
 });
