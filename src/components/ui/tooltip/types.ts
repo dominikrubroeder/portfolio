@@ -8,6 +8,8 @@ export interface TooltipProps {
   /** Content of the interactive element. */
   children?: ReactNode;
   side?: 'top' | 'bottom' | 'left' | 'right';
+  /** Center the popup over the trigger, for large image triggers. Overrides `side`. */
+  centered?: boolean;
   /** Controlled open state. Leave out for the default hover and focus behavior. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;

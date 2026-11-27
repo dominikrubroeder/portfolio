@@ -1,0 +1,157 @@
+{
+  "Metadata": {
+    "introduction": "Introduction",
+    "description": "As a UX engineer I design purposive, context-based and sustainable user experiences, interfaces, processes and design systems.",
+    "profileImageAlt": "Profile image Dominik Rubröder",
+    "selectedWorks": {
+      "title": "Selected works",
+      "description": "My project contribution and responsible fields from 2016 – 2026"
+    }
+  },
+  "Ui": {
+    "opensInNewTab": "(opens in a new tab)",
+    "opensInNewTabLabel": "{label} (opens in a new tab)",
+    "writeEmail": "Write email to {email}",
+    "call": "Call {phone}",
+    "defaultTag": "Default",
+    "closeDialog": "Close dialog",
+    "externalLinkTitle": "View {href}",
+    "externalLinkLabel": "Go to {href} in an external tab"
+  },
+  "Footer": {
+    "agentView": "Agent view",
+    "language": "Language",
+    "santaCap": "Santa Claus cap:",
+    "santaCapLink": "Open the Santa cap icon on SVG Repo in a new tab"
+  },
+  "Navigation": {
+    "selectedWorks": "Selected works",
+    "resume": "Resume"
+  },
+  "ProfileLinks": {
+    "figma": "Open my design system in Figma",
+    "github": "Open my GitHub profile",
+    "linkedin": "Open my LinkedIn profile",
+    "certifiedAtomicDesign": "Certified in Atomic Design",
+    "certifiedSubatomic": "Certified in Subatomic Design"
+  },
+  "Avatar": {
+    "alt": "Image of Dominik Rubröder",
+    "goToIntroduction": "Go to Introduction"
+  },
+  "Brand": {
+    "openWebsite": "Open {name} website",
+    "goExternal": "Go to external {name} website"
+  },
+  "Home": {
+    "principles": "Principles",
+    "mainTools": "Main tools",
+    "mainTechnologies": "Main technologies"
+  },
+  "Tools": {
+    "open": "Open more tools",
+    "title": "More tools",
+    "description": "More tools I've worked with during the last years",
+    "close": "Close tools"
+  },
+  "Technologies": {
+    "open": "Open more technologies",
+    "title": "More technologies",
+    "description": "More technologies I've worked with during the last years",
+    "close": "Close technologies"
+  },
+  "Theme": {
+    "open": "Open theme settings",
+    "close": "Close theme settings",
+    "title": "Theme settings",
+    "description": "Choose theme, appearance, color, font size, animations, radius and container width. Changes apply immediately.",
+    "sections": {
+      "base": "Base",
+      "typography": "Typography",
+      "animation": "Animation",
+      "border": "Border"
+    },
+    "labels": {
+      "theme": "Theme",
+      "appearance": "Appearance",
+      "color": "Color",
+      "fontSize": "Font size",
+      "animations": "Enable animations",
+      "radius": "Radius",
+      "containerWidth": "Container width",
+      "winter": "Winter scene"
+    },
+    "placeholders": {
+      "theme": "Select a theme",
+      "appearance": "Select an appearance",
+      "radius": "Select a radius"
+    },
+    "themes": {
+      "default": "Default",
+      "wireframe": "Wireframe"
+    },
+    "appearances": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "Auto"
+    },
+    "colors": {
+      "foreground": "Set neutral accent color",
+      "blue": "Set blue accent color",
+      "violett": "Set violet accent color",
+      "orange": "Set orange accent color"
+    },
+    "colorNames": {
+      "foreground": "Neutral",
+      "blue": "Blue",
+      "violett": "Violet",
+      "orange": "Orange"
+    },
+    "fontSizes": {
+      "sm": "Set small font size",
+      "md": "Set medium font size",
+      "lg": "Set large font size"
+    },
+    "fontSizeNames": {
+      "sm": "Small",
+      "md": "Medium",
+      "lg": "Large"
+    },
+    "radii": {
+      "none": "None",
+      "sm": "Small",
+      "md": "Medium",
+      "lg": "Large"
+    },
+    "containerWidths": {
+      "default": "Default",
+      "wide": "Wide",
+      "full": "Full"
+    },
+    "on": "on",
+    "off": "off"
+  },
+  "Intro": {
+    "phrases": [
+      "1 + 1 = 3",
+      "Connecting ...",
+      "For the user!",
+      "What you do today matters most.",
+      "There are no coincidences.",
+      "Setting everything up ...",
+      "Organizing ..."
+    ]
+  },
+  "SelectedWorks": {
+    "openProject": "Open {title} in a new tab",
+    "previewAlt": "{title} preview image",
+    "view": "View {title}",
+    "responsibleFields": "Responsible fields",
+    "ongoing": "Ongoing"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "There is no page at this address.",
+    "back": "Go to Introduction"
+  }
+}

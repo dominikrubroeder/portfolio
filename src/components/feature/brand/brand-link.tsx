@@ -1,4 +1,5 @@
 import { ArrowRightIcon } from '@heroicons/react/16/solid';
+import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 
@@ -27,12 +28,14 @@ export function BrandLink({
   label?: string;
   className?: string;
 }) {
+  const t = useTranslations('Brand');
+
   return (
     <Button
       variant="ghost-foreground"
       href={href || brand.href}
       iconOnly={!showLabel}
-      label={label || `Open ${brand.name} website`}
+      label={label || t('openWebsite', { name: brand.name })}
       className={cn(
         'group relative [&>img]:block [&>img]:will-change-transform [&>svg]:block [&>svg]:will-change-transform',
         size === 'small' && 'h-11 w-11 p-1 [&>img]:size-6 [&>svg]:size-6',

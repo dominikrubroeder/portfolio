@@ -1,5 +1,7 @@
 import Image from 'next/image';
 
+import { useTranslations } from 'next-intl';
+
 import { Animate } from '@/components/ui/animate';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -30,14 +32,15 @@ export function ProjectCard({
   project: Project;
   variant?: ProjectCardVariant;
 }) {
+  const t = useTranslations('SelectedWorks');
   const isHero = variant === 'hero';
-  const openLabel = `Open ${project.title} in a new tab`;
+  const openLabel = t('openProject', { title: project.title });
 
   // The preview (or the logo) is an image-only link, so a tooltip names its action.
   const visual = project.previewImage ? (
     <Image
       src={project.previewImage}
-      alt={`${project.title} preview image`}
+      alt={t('previewAlt', { title: project.title })}
       {...getProjectImageSize(project.previewImage, variant)}
       className={cn(!isHero && 'block w-full scale-105')}
       draggable={false}
@@ -53,13 +56,16 @@ export function ProjectCard({
   const visualLink = (
     <Tooltip
       content={openLabel}
+      centered
       render={
         <a
           href={project.url}
           aria-label={openLabel}
           target="_blank"
           rel="noopener noreferrer"
+          // The large image keeps its size on press, unlike other links.
           className={cn(
+            'active:scale-100',
             isHero
               ? 'relative mx-auto block max-w-container-panorama space-y-2 sm:space-y-0'
               : 'space-y-2'
@@ -115,7 +121,7 @@ export function ProjectCard({
             <>
               {' – '}
               <Badge size="sm" variant={isHero ? 'white' : 'muted'}>
-                Ongoing
+                {t('ongoing')}
               </Badge>
             </>
           )}
@@ -126,7 +132,7 @@ export function ProjectCard({
 
   const responsibilities = project.responsibilities?.length ? (
     <Ul
-      headline="Responsible fields"
+      headline={t('responsibleFields')}
       listStyle="disc"
       className={isHero ? 'text-primary-foreground' : 'text-foreground'}
       headlineClassName={isHero ? 'text-primary-foreground' : undefined}
@@ -146,7 +152,7 @@ export function ProjectCard({
       variant={isHero ? 'contained-white' : 'text-primary'}
       href={project.url}
     >
-      View {project.title}
+      {t('view', { title: project.title })}
     </Button>
   );
 

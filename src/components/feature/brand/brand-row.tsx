@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { ArrowUpRightIcon } from '@heroicons/react/16/solid';
+import { useTranslations } from 'next-intl';
 
 import { BrandLogo } from '@/components/feature/brand';
 import type { Brand } from '@/components/feature/brand';
@@ -14,11 +15,13 @@ export function BrandRow({
   showDescription?: boolean;
   index: number;
 }) {
+  const t = useTranslations('Brand');
+
   return (
     <Link
       href={brand.href}
-      title={`Go to external ${brand.name} website`}
-      aria-label={`Click to go to external ${brand.name} website`}
+      title={t('goExternal', { name: brand.name })}
+      aria-label={t('goExternal', { name: brand.name })}
       target="_blank"
       className="group relative flex items-center justify-between gap-3 rounded-2xl p-2 hover:bg-muted motion-safe:transition xs:gap-4 xl:gap-8"
     >

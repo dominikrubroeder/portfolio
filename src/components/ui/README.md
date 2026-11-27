@@ -4,7 +4,7 @@
 
 Key style values: **modern, vibrant, themeable**. A `ui` component shows them through tokens (type, color, radius, motion), so it looks right in every theme, appearance and accent. See [DESIGN.md](../../../DESIGN.md).
 
-Examples: `button`, `badge`, `divider`, `tooltip`, `drawer`, `tabs`, `dialog`, `toggle`, `layout`, `icon`.
+Examples: `button`, `badge`, `divider`, `tooltip`, `drawer`, `dialog`, `toggle`, `layout`, `icon`.
 
 ## Rules
 

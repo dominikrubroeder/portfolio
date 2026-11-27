@@ -1,11 +1,12 @@
 import type { StaticImageData } from 'next/image';
 
-import { projects } from './selected-works-data';
+import { getProjects } from './selected-works-translations';
 
 import type {
   ProjectCardVariant,
   ProjectResponsibility
 } from './selected-works-types';
+import type { Locale } from 'next-intl';
 
 // Rendered width of a preview image per card variant. Next.js builds the `srcset` from it.
 export const PROJECT_IMAGE_WIDTH: Record<ProjectCardVariant, number> = {
@@ -24,8 +25,14 @@ export function getProjectImageSize(
   return { width, height: Math.round((width * image.height) / image.width) };
 }
 
-export function getProject({ title }: { title: string }) {
-  return projects.find((project) => project.title === title);
+export function getProject({
+  title,
+  locale
+}: {
+  title: string;
+  locale: Locale;
+}) {
+  return getProjects(locale).find((project) => project.title === title);
 }
 
 export function getResponsibilityText(responsibility: ProjectResponsibility) {

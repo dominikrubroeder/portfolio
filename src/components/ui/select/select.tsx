@@ -2,6 +2,7 @@
 
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import { CheckIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
+import { useTranslations } from 'next-intl';
 
 import type { ButtonProps } from '@/components/ui/button';
 import { Button } from '@/components/ui/button';
@@ -16,6 +17,8 @@ export function Select({
   initialValue,
   value,
   label,
+  side = 'bottom',
+  align = 'end',
   onValueChange
 }: {
   trigger: Omit<ButtonProps, 'children'>;
@@ -27,8 +30,12 @@ export function Select({
   /** Names the control for assistive tech, together with the current option ("Radius: Medium"). */
   label?: string;
   options: SelectOption[];
+  /** Where the list opens; it flips to the other side when there is no room. */
+  side?: 'top' | 'bottom';
+  align?: 'start' | 'center' | 'end';
   onValueChange?: (option: SelectOption) => void;
 }) {
+  const t = useTranslations('Ui');
   const selected = options.find(
     (option) => option.key === (value ?? initialValue)
   );
@@ -59,7 +66,7 @@ export function Select({
             }
           >
             {selected?.icon}
-            <span>{selected?.value ?? placeholder}</span>
+            <span lang={selected?.lang}>{selected?.value ?? placeholder}</span>
             <ChevronDownIcon aria-hidden className="size-4 stroke-2" />
           </Button>
         )}
@@ -67,8 +74,8 @@ export function Select({
 
       <SelectPrimitive.Portal>
         <SelectPrimitive.Positioner
-          side="bottom"
-          align="end"
+          side={side}
+          align={align}
           sideOffset={8}
           alignItemWithTrigger={false}
           className="z-max"
@@ -79,6 +86,7 @@ export function Select({
                 <SelectPrimitive.Item
                   key={option.key}
                   value={option.key}
+                  lang={option.lang}
                   className="interactive-none flex min-h-11 w-full cursor-default items-center gap-2 rounded-xl px-2 py-2 text-foreground outline-none select-none in-data-[theme=wireframe]:rounded-(--sketch-button-radius)! data-highlighted:bg-muted"
                 >
                   <span className="size-4 shrink-0">
@@ -95,7 +103,8 @@ export function Select({
 
                   {option.isDefault && (
                     <span className="text-sm text-muted-foreground">
-                      <span className="sr-only">, </span>Default
+                      <span className="sr-only">, </span>
+                      {t('defaultTag')}
                     </span>
                   )}
                 </SelectPrimitive.Item>

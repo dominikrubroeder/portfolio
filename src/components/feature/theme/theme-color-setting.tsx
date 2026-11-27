@@ -1,6 +1,7 @@
 'use client';
 
 import { CheckIcon } from '@heroicons/react/16/solid';
+import { useTranslations } from 'next-intl';
 
 import { ButtonGroup } from '@/components/ui/button-group';
 import { Tooltip } from '@/components/ui/tooltip';
@@ -12,25 +13,21 @@ import type { BaseComponentProps } from '@/lib/types';
 const colors = [
   {
     value: 'foreground',
-    label: 'Set neutral accent color',
     className: 'border border-foreground bg-foreground hover:border-foreground',
     checkClassName: 'text-background'
   },
   {
     value: 'blue',
-    label: 'Set blue accent color',
     className: 'border border-blue bg-blue hover:border-blue',
     checkClassName: 'text-blue-foreground'
   },
   {
     value: 'violett',
-    label: 'Set violet accent color',
     className: 'border border-violett bg-violett hover:border-violett',
     checkClassName: 'text-violett-foreground'
   },
   {
     value: 'orange',
-    label: 'Set orange accent color',
     className: 'border border-orange bg-orange hover:border-orange',
     checkClassName: 'text-orange-foreground'
   }
@@ -46,6 +43,7 @@ export function ThemeColorSetting({
   const themeColor = useThemeSetting('themeColor');
   const isInitialized = useThemeSetting('isInitialized');
   const { setThemeColor } = useThemeActions();
+  const t = useTranslations('Theme.colors');
 
   return (
     <ButtonGroup className={className}>
@@ -57,11 +55,11 @@ export function ThemeColorSetting({
           return (
             <Tooltip
               key={color.value}
-              content={color.label}
+              content={t(color.value)}
               render={
                 <button
                   type="button"
-                  aria-label={color.label}
+                  aria-label={t(color.value)}
                   aria-pressed={selected}
                   className={`relative flex size-8 shrink-0 items-center justify-center rounded-full after:absolute after:-inset-[7px] after:content-[''] hover:scale-110 active:scale-100 in-data-[theme=wireframe]:rounded-(--sketch-blob-radius) in-data-[theme=wireframe]:before:pointer-events-none in-data-[theme=wireframe]:before:absolute in-data-[theme=wireframe]:before:-inset-0.5 in-data-[theme=wireframe]:before:-rotate-2 in-data-[theme=wireframe]:before:rounded-(--sketch-blob-outline-radius) in-data-[theme=wireframe]:before:border-2 in-data-[theme=wireframe]:before:border-foreground in-data-[theme=wireframe]:before:content-[''] [html[data-theme-animations=on]_&]:motion-safe:interactive ${color.className}`}
                   onClick={() => setThemeColor(color.value)}

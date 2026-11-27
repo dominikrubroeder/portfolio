@@ -186,7 +186,24 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="drawer-header"
       className={cn(
-        'flex shrink-0 flex-col gap-0.5 p-4 pb-0 text-left xl:p-6 xl:pb-0',
+        'flex shrink-0 flex-col gap-0.5 px-6 pt-4 text-left xl:pt-6',
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+/**
+ * Scrollable content below the header. The first child, and its first child (list wrappers), drop their top
+ * margin, so the title gap is the padding alone.
+ */
+function DrawerBody({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="drawer-body"
+      className={cn(
+        'flex-1 space-y-4 px-6 py-4 *:first:mt-0 [&>:first-child>:first-child]:mt-0',
         className
       )}
       {...props}
@@ -199,7 +216,7 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="drawer-footer"
       className={cn(
-        'sticky bottom-0 z-20 mt-auto flex shrink-0 flex-col gap-2 bg-popover p-4 xl:px-6 xl:py-2',
+        'sticky bottom-0 z-20 mt-auto flex shrink-0 flex-col gap-2 bg-popover px-6 py-4 xl:py-2',
         className
       )}
       {...props}
@@ -207,14 +224,13 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
+/** A `div`, not a heading: page heading styles stay out, and `aria-labelledby` still names the dialog. */
 function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props) {
   return (
     <DrawerPrimitive.Title
       data-slot="drawer-title"
-      className={cn(
-        'title mb-0 font-heading text-foreground xl:mb-4',
-        className
-      )}
+      render={<div />}
+      className={cn('title mb-0 font-heading text-foreground', className)}
       {...props}
     />
   );
@@ -242,6 +258,7 @@ export {
   DrawerClose,
   DrawerContent,
   DrawerHeader,
+  DrawerBody,
   DrawerFooter,
   DrawerTitle,
   DrawerDescription

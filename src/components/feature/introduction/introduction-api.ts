@@ -1,36 +1,29 @@
 import { toBrandApi, toBrandGroupsApi } from '@/components/feature/brand';
 import {
-  designPrinciples,
+  getDesignPrinciples,
   toDesignPrincipleApi
 } from '@/components/feature/design-principles';
 import {
-  NAVIGATION_LEVELS_ENABLED,
-  philosophyTabs,
-  philosophyTopics
-} from '@/components/feature/philosophy';
-import {
   mainTechnologies,
-  technologies
+  moreTechnologies
 } from '@/components/feature/technologies';
-import { mainTools, tools } from '@/components/feature/tools';
+import { mainTools, moreTools } from '@/components/feature/tools';
 
-import { introductionStatements } from './introduction-content';
+import { getIntroductionStatements } from './introduction-content';
 
-export function buildIntroductionApi() {
+import type { Locale } from 'next-intl';
+
+export function buildIntroductionApi(locale: Locale) {
   return {
-    statements: introductionStatements,
-    philosophy: {
-      tabs: philosophyTabs,
-      ...(NAVIGATION_LEVELS_ENABLED ? { topics: philosophyTopics } : {})
-    },
-    principles: designPrinciples.map(toDesignPrincipleApi),
+    statements: getIntroductionStatements(locale),
+    principles: getDesignPrinciples(locale).map(toDesignPrincipleApi),
     tools: {
       main: mainTools.map(toBrandApi),
-      groups: toBrandGroupsApi(tools)
+      groups: toBrandGroupsApi(moreTools, locale)
     },
     technologies: {
       main: mainTechnologies.map(toBrandApi),
-      groups: toBrandGroupsApi(technologies)
+      groups: toBrandGroupsApi(moreTechnologies, locale)
     }
   };
 }

@@ -3,12 +3,13 @@ import { toBrandApi } from '@/components/feature/brand';
 import { absoluteUrl } from '@/lib/routing';
 
 import {
-  HERO_PROJECT_TITLE,
-  projectsHeroBlockquote
+  getProjectsHeroBlockquote,
+  HERO_PROJECT_TITLE
 } from './selected-works-content';
-import { projects } from './selected-works-data';
+import { getProjects } from './selected-works-translations';
 
 import type { Project, ProjectResponsibility } from './selected-works-types';
+import type { Locale } from 'next-intl';
 
 type ResponsibilityApi = {
   text: string;
@@ -55,7 +56,8 @@ const toProjectApi = (project: Project) => ({
   ...(project.notes && { notes: project.notes })
 });
 
-export function buildSelectedWorksApi() {
+export function buildSelectedWorksApi(locale: Locale) {
+  const projects = getProjects(locale);
   const hero = projects.filter(
     (project) => project.title === HERO_PROJECT_TITLE
   );
@@ -64,7 +66,7 @@ export function buildSelectedWorksApi() {
   );
 
   return {
-    intro: projectsHeroBlockquote,
+    intro: getProjectsHeroBlockquote(locale),
     projects: [...hero, ...others].map(toProjectApi)
   };
 }

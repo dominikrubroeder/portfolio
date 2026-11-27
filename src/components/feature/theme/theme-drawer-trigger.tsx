@@ -1,8 +1,10 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 
 import { Palette } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 
@@ -18,7 +20,12 @@ const THEME_DRAWER_TRIGGER_ID = 'theme-drawer-trigger';
 // The intro keeps the main thread busy for seconds, so an idle callback alone fires late.
 const THEME_DRAWER_PRELOAD_TIMEOUT_MS = 2000;
 
-export function ThemeDrawerTrigger() {
+export function ThemeDrawerTrigger({
+  eventSetting
+}: {
+  eventSetting?: ReactNode;
+}) {
+  const t = useTranslations('Theme');
   // Not `next/dynamic`: it wraps the component in `Suspense`, and React holds back revealing
   // that boundary for 300 ms after its fallback, even when the chunk is already loaded.
   const [Drawer, setDrawer] = useState<ThemeDrawerComponent | null>(null);
@@ -69,7 +76,7 @@ export function ThemeDrawerTrigger() {
         id={THEME_DRAWER_TRIGGER_ID}
         variant="ghost-foreground"
         iconOnly
-        label="Open theme settings"
+        label={t('open')}
         aria-haspopup="dialog"
         aria-expanded={open}
         onPointerEnter={load}
@@ -83,6 +90,7 @@ export function ThemeDrawerTrigger() {
       {Drawer && (
         <Drawer
           open={open}
+          eventSetting={eventSetting}
           onMounted={openIfRequested}
           onOpenChange={setOpen}
           finalFocus={() => document.getElementById(THEME_DRAWER_TRIGGER_ID)}

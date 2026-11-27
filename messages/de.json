@@ -1,0 +1,157 @@
+{
+  "Metadata": {
+    "introduction": "Vorstellung",
+    "description": "Als UX Engineer gestalte ich zielorientierte, kontextbasierte und nachhaltige Benutzererfahrungen, Oberflächen, Prozesse und Design Systeme.",
+    "profileImageAlt": "Profilbild von Dominik Rubröder",
+    "selectedWorks": {
+      "title": "Ausgewählte Projekte",
+      "description": "Mein Projektbeitrag und meine Verantwortungsbereiche von 2016 – 2026"
+    }
+  },
+  "Ui": {
+    "opensInNewTab": "(öffnet in neuem Tab)",
+    "opensInNewTabLabel": "{label} (öffnet in neuem Tab)",
+    "writeEmail": "E-Mail an {email} schreiben",
+    "call": "{phone} anrufen",
+    "defaultTag": "Standard",
+    "closeDialog": "Dialog schließen",
+    "externalLinkTitle": "{href} ansehen",
+    "externalLinkLabel": "{href} in externem Tab öffnen"
+  },
+  "Footer": {
+    "agentView": "Agenten-Ansicht",
+    "language": "Sprache",
+    "santaCap": "Weihnachtsmütze:",
+    "santaCapLink": "Weihnachtsmützen-Icon auf SVG Repo in neuem Tab öffnen"
+  },
+  "Navigation": {
+    "selectedWorks": "Ausgewählte Projekte",
+    "resume": "Lebenslauf"
+  },
+  "ProfileLinks": {
+    "figma": "Mein Design System in Figma öffnen",
+    "github": "Mein GitHub-Profil öffnen",
+    "linkedin": "Mein LinkedIn-Profil öffnen",
+    "certifiedAtomicDesign": "Zertifiziert in Atomic Design",
+    "certifiedSubatomic": "Zertifiziert in Subatomic Design"
+  },
+  "Avatar": {
+    "alt": "Foto von Dominik Rubröder",
+    "goToIntroduction": "Zur Vorstellung"
+  },
+  "Brand": {
+    "openWebsite": "Website von {name} öffnen",
+    "goExternal": "Zur externen Website von {name} gehen"
+  },
+  "Home": {
+    "principles": "Prinzipien",
+    "mainTools": "Wichtigste Tools",
+    "mainTechnologies": "Wichtigste Technologien"
+  },
+  "Tools": {
+    "open": "Weitere Tools öffnen",
+    "title": "Weitere Tools",
+    "description": "Weitere Tools, mit denen ich in den letzten Jahren gearbeitet habe",
+    "close": "Tools schließen"
+  },
+  "Technologies": {
+    "open": "Weitere Technologien öffnen",
+    "title": "Weitere Technologien",
+    "description": "Weitere Technologien, mit denen ich in den letzten Jahren gearbeitet habe",
+    "close": "Technologien schließen"
+  },
+  "Theme": {
+    "open": "Theme-Einstellungen öffnen",
+    "close": "Theme-Einstellungen schließen",
+    "title": "Theme-Einstellungen",
+    "description": "Wähle Theme, Erscheinungsbild, Farbe, Schriftgröße, Animationen und Radius. Änderungen gelten sofort.",
+    "sections": {
+      "base": "Basis",
+      "typography": "Typografie",
+      "animation": "Animation",
+      "border": "Rahmen"
+    },
+    "labels": {
+      "theme": "Theme",
+      "appearance": "Erscheinungsbild",
+      "color": "Farbe",
+      "fontSize": "Schriftgröße",
+      "animations": "Animationen aktivieren",
+      "radius": "Radius",
+      "containerWidth": "Containerbreite",
+      "winter": "Winterszene"
+    },
+    "placeholders": {
+      "theme": "Theme wählen",
+      "appearance": "Erscheinungsbild wählen",
+      "radius": "Radius wählen"
+    },
+    "themes": {
+      "default": "Standard",
+      "wireframe": "Wireframe"
+    },
+    "appearances": {
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "Auto"
+    },
+    "colors": {
+      "foreground": "Neutrale Akzentfarbe setzen",
+      "blue": "Blaue Akzentfarbe setzen",
+      "violett": "Violette Akzentfarbe setzen",
+      "orange": "Orange Akzentfarbe setzen"
+    },
+    "colorNames": {
+      "foreground": "Neutral",
+      "blue": "Blau",
+      "violett": "Violett",
+      "orange": "Orange"
+    },
+    "fontSizes": {
+      "sm": "Kleine Schriftgröße setzen",
+      "md": "Mittlere Schriftgröße setzen",
+      "lg": "Große Schriftgröße setzen"
+    },
+    "fontSizeNames": {
+      "sm": "Klein",
+      "md": "Mittel",
+      "lg": "Groß"
+    },
+    "radii": {
+      "none": "Kein",
+      "sm": "Klein",
+      "md": "Mittel",
+      "lg": "Groß"
+    },
+    "containerWidths": {
+      "default": "Standard",
+      "wide": "Breit",
+      "full": "Voll"
+    },
+    "on": "an",
+    "off": "aus"
+  },
+  "Intro": {
+    "phrases": [
+      "1 + 1 = 3",
+      "Verbinden ...",
+      "Für die Nutzer!",
+      "Es zählt am meisten, was du heute tust.",
+      "Es gibt keine Zufälle.",
+      "Alles wird eingerichtet ...",
+      "Organisieren ..."
+    ]
+  },
+  "SelectedWorks": {
+    "openProject": "{title} in neuem Tab öffnen",
+    "previewAlt": "Vorschaubild von {title}",
+    "view": "{title} ansehen",
+    "responsibleFields": "Verantwortungsbereiche",
+    "ongoing": "Laufend"
+  },
+  "NotFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Unter dieser Adresse gibt es keine Seite.",
+    "back": "Zur Vorstellung"
+  }
+}

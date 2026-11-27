@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { ArrowUpRightIcon } from '@heroicons/react/16/solid';
+import { useTranslations } from 'next-intl';
 
 import { cn } from '@/lib/utils';
 
@@ -24,6 +25,8 @@ export function ExternalLink({
   showExternalIndicator?: boolean;
   children: ReactNode;
 } & React.HTMLAttributes<HTMLAnchorElement>) {
+  const t = useTranslations('Ui');
+
   return (
     <a
       href={href}
@@ -45,8 +48,8 @@ export function ExternalLink({
       )}
       target="_blank"
       rel="noopener noreferrer"
-      title={rest.title || `View ${href}`}
-      aria-label={rest['aria-label'] || `Go to ${href} in an external tab`}
+      title={rest.title || t('externalLinkTitle', { href })}
+      aria-label={rest['aria-label'] || t('externalLinkLabel', { href })}
       {...rest}
     >
       {children}

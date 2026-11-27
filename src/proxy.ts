@@ -1,26 +1,14 @@
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import createMiddleware from 'next-intl/middleware';
 
-export function proxy(request: NextRequest) {
-  const requestHeaders = new Headers(request.headers);
+import { routing } from '@/i18n/routing';
 
-  return NextResponse.next({
-    request: {
-      headers: requestHeaders
-    }
-  });
-}
+// Detects the locale and routes it: German at `/`, English at `/en`.
+export default createMiddleware(routing);
 
-// Optional: Configure middleware to run on specific paths
 export const config = {
-  matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - api (API routes)
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     */
-    '/((?!api|_next/static|_next/image|favicon.ico).*)'
-  ]
+  // Match all pathnames except:
+  // - route handlers without a locale: `/api`, `/agent-view`
+  // - `/trpc`, `/_next`, `/_vercel`
+  // - paths with a dot (files such as `favicon.ico`)
+  matcher: '/((?!api|agent-view|trpc|_next|_vercel|.*\\..*).*)'
 };

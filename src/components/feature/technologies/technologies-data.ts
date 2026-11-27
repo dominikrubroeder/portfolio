@@ -1,3 +1,4 @@
+import { getOtherBrandGroups } from '@/components/feature/brand';
 import type { Brand } from '@/components/feature/brand';
 
 import { getTechnologies } from './technologies-helper';
@@ -320,3 +321,9 @@ export const technologies: { group: string; children: Brand[] }[] = [
 export const mainTechnologies: Brand[] = getTechnologies({
   names: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Motion']
 });
+
+/** What the drawer, agent view and API list next to `mainTechnologies`. */
+export const moreTechnologies = getOtherBrandGroups(
+  technologies,
+  mainTechnologies
+);

@@ -5,6 +5,7 @@ import * as React from 'react';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { cn } from 'cn';
 import { XIcon } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 
@@ -48,6 +49,8 @@ function DialogContent({
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean;
 }) {
+  const t = useTranslations('Ui');
+
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -66,7 +69,7 @@ function DialogContent({
             render={
               <Button
                 iconOnly
-                label="Close dialog"
+                label={t('closeDialog')}
                 className="absolute top-2 right-2"
               >
                 {''}

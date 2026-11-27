@@ -1,12 +1,15 @@
 'use client';
 
 import { useEffect } from 'react';
+import type { ReactNode } from 'react';
 
 import { MinusIcon } from '@heroicons/react/16/solid';
+import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import {
   Drawer,
+  DrawerBody,
   DrawerClose,
   DrawerContent,
   DrawerDescription,
@@ -22,7 +25,8 @@ export function ThemeDrawer({
   open,
   onOpenChange,
   finalFocus,
-  onMounted
+  onMounted,
+  eventSetting
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -30,7 +34,10 @@ export function ThemeDrawer({
   finalFocus: () => HTMLElement | null;
   /** Called once the closed drawer is on screen, so the caller can open it with a slide. */
   onMounted?: () => void;
+  eventSetting?: ReactNode;
 }) {
+  const t = useTranslations('Theme');
+
   useEffect(() => {
     onMounted?.();
   }, [onMounted]);
@@ -39,27 +46,22 @@ export function ThemeDrawer({
     <Drawer open={open} onOpenChange={onOpenChange} showSwipeHandle>
       <DrawerContent finalFocus={finalFocus} keepMounted>
         <DrawerHeader>
-          <DrawerTitle>Theme settings</DrawerTitle>
+          <DrawerTitle>{t('title')}</DrawerTitle>
           <DrawerDescription className="sr-only">
-            Choose theme, appearance, color, font size, animations, radius and
-            container width. Changes apply immediately.
+            {t('description')}
           </DrawerDescription>
         </DrawerHeader>
 
-        <div className="flex-1 space-y-6 p-4 xl:px-6">
-          <ThemeSettings />
+        <DrawerBody className="space-y-6">
+          <ThemeSettings eventSetting={eventSetting} />
           <ThemeSettingsAnnouncer />
-        </div>
+        </DrawerBody>
 
         <DrawerFooter>
           <DrawerClose
             className="h-11 w-full"
             render={
-              <Button
-                variant="text-muted"
-                iconOnly
-                label="Close theme settings"
-              >
+              <Button variant="text-muted" iconOnly label={t('close')}>
                 <MinusIcon />
               </Button>
             }

@@ -1,13 +1,10 @@
 import Image from 'next/image';
-import Link from 'next/link';
+
+import { useTranslations } from 'next-intl';
 
 import { Tooltip } from '@/components/ui/tooltip';
 
-import {
-  EVENTS_WINTER_SCENE_ENABLED,
-  SantasCap
-} from '@/components/feature/events';
-
+import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 
 // Wireframe draws the photo as a hand-cut blob (`--sketch-blob-radius`, like the
@@ -26,11 +23,13 @@ export function Avatar({
   as?: 'Image' | 'Link';
   className?: string;
 }) {
+  const t = useTranslations('Avatar');
+
   if (as === 'Image')
     return (
       <Image
         src="/avatar.jpg"
-        alt="Image of Dominik Rubröder"
+        alt={t('alt')}
         width={width}
         height={height}
         className={cn(AVATAR_IMAGE_CLASS, className)}
@@ -41,23 +40,19 @@ export function Avatar({
 
   return (
     <Tooltip
-      content="Go to Introduction"
+      content={t('goToIntroduction')}
       side="bottom"
       render={
         <Link
           href="/"
-          className="relative shrink-0 interactive hover:scale-[1.06] active:scale-[0.98] motion-safe:transition"
-          aria-label="Go to Introduction"
+          className="shrink-0 interactive hover:scale-[1.06] active:scale-[0.98] motion-safe:transition"
+          aria-label={t('goToIntroduction')}
         />
       }
     >
-      {EVENTS_WINTER_SCENE_ENABLED && (
-        <SantasCap className="absolute -top-5 left-1/2 z-10 -translate-x-1/2 -rotate-12" />
-      )}
-
       <Image
         src="/avatar.jpg"
-        alt="Image of Dominik Rubröder"
+        alt={t('alt')}
         width={width}
         height={height}
         className={cn(AVATAR_IMAGE_CLASS, className)}

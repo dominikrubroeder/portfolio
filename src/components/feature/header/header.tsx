@@ -1,7 +1,10 @@
 import { Container } from '@/components/ui/container';
 
 import { Avatar } from '@/components/feature/avatar';
-import { EVENTS_WINTER_SCENE_ENABLED } from '@/components/feature/events';
+import {
+  EVENTS_WINTER_SCENE_ENABLED,
+  ThemeWinterToggle
+} from '@/components/feature/events';
 import {
   ThemeColorSetting,
   ThemeDrawerTrigger
@@ -39,7 +42,11 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-1.5">
-          <ThemeDrawerTrigger />
+          <ThemeDrawerTrigger
+            eventSetting={
+              EVENTS_WINTER_SCENE_ENABLED ? <ThemeWinterToggle /> : null
+            }
+          />
 
           <ThemeColorSetting
             includeNeutral={false}

@@ -1,4 +1,5 @@
 import { ArrowRightIcon } from '@heroicons/react/16/solid';
+import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
@@ -12,11 +13,13 @@ import {
 } from '@/components/feature/profile-links';
 
 export function PageNavigationBar() {
+  const t = useTranslations('Navigation');
+
   return (
     <Container className="flex flex-wrap items-center gap-3">
       <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
         <Button href="/selected-works" className="whitespace-nowrap">
-          Selected works
+          {t('selectedWorks')}
           <ArrowRightIcon />
         </Button>
         <Button
@@ -24,7 +27,7 @@ export function PageNavigationBar() {
           variant="ghost-foreground"
           className="whitespace-nowrap"
         >
-          Resume
+          {t('resume')}
         </Button>
       </div>
 

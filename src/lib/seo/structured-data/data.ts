@@ -1,143 +1,115 @@
+import { routing } from '@/i18n/routing';
 import { ROUTING_PUBLIC_DOMAIN } from '@/lib/routing';
-import { JSON_LD_KNOWS_ABOUT } from '@/lib/seo/structured-data';
+import { SEO_SITE_NAME } from '@/lib/seo/constants';
 
-export const jsonLd = {
+import { JSON_LD_KNOWS_ABOUT } from './constants';
+
+import type { Locale } from 'next-intl';
+
+const JOB_TITLE = 'UX Engineer';
+const WEBSITE_ID = `${ROUTING_PUBLIC_DOMAIN}/#website`;
+const PERSON_ID = `${ROUTING_PUBLIC_DOMAIN}/#person`;
+
+/** Website and person: the same on every page, rendered by the root layout. */
+export const getSiteJsonLd = (description: string) => ({
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': `${ROUTING_PUBLIC_DOMAIN}/#website`,
+      '@id': WEBSITE_ID,
       url: ROUTING_PUBLIC_DOMAIN,
-      name: 'Dominik Rubröder, UX Design Engineer',
-      description:
-        'Target the intent to get the impact. Portfolio of Dominik Rubröder, a design engineer specialized in interfaces and design systems.',
-      author: {
-        '@id': `${ROUTING_PUBLIC_DOMAIN}/#person`
-      }
-    },
-    {
-      '@type': 'ProfilePage',
-      '@id': `${ROUTING_PUBLIC_DOMAIN}/#profilepage`,
-      url: ROUTING_PUBLIC_DOMAIN,
-      name: 'Dominik Rubröder, UX Design Engineer',
-      dateCreated: '2024-01-15',
-      dateModified: '2026-11-02',
-      isPartOf: {
-        '@id': `${ROUTING_PUBLIC_DOMAIN}/#website`
-      },
-      mainEntity: {
-        '@id': `${ROUTING_PUBLIC_DOMAIN}/#person`
-      }
+      name: `${SEO_SITE_NAME}, ${JOB_TITLE}`,
+      description,
+      inLanguage: routing.locales,
+      author: { '@id': PERSON_ID }
     },
     {
       '@type': 'Person',
-      '@id': `${ROUTING_PUBLIC_DOMAIN}/#person`,
-      name: 'Dominik Rubröder',
+      '@id': PERSON_ID,
+      name: SEO_SITE_NAME,
       givenName: 'Dominik',
       familyName: 'Rubröder',
-      jobTitle: 'UX Design Engineer',
-      description:
-        'Design engineer crafting interactive interfaces, design systems, and creative front-end experiences.',
+      jobTitle: JOB_TITLE,
+      description,
       url: ROUTING_PUBLIC_DOMAIN,
       image: {
         '@type': 'ImageObject',
         url: `${ROUTING_PUBLIC_DOMAIN}/avatar.jpg`,
-        width: 800,
-        height: 800
+        width: 500,
+        height: 500
       },
-      email: 'dominik.rubroeder@icloud.com',
       sameAs: [
         'https://github.com/dominikrubroeder',
-        'https://linkedin.com/in/dominik-rubröder-49a63817b',
+        'https://www.linkedin.com/in/dominik-rubröder-49a63817b',
         'https://x.com/drubroeder'
       ],
       knowsAbout: JSON_LD_KNOWS_ABOUT,
       worksFor: {
         '@type': 'Organization',
-        name: 'Dominik Rubröder',
-        url: ROUTING_PUBLIC_DOMAIN
+        name: 'mediawave commerce GmbH',
+        url: 'https://www.mediawave.de'
       },
       alumniOf: {
         '@type': 'EducationalOrganization',
         name: 'IU International University of Applied Sciences'
       }
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: 'Selected Works',
-      description:
-        'Featured web design engineering projects by Dominik Rubröder.',
-      url: ROUTING_PUBLIC_DOMAIN,
-      numberOfItems: 11,
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          url: ROUTING_PUBLIC_DOMAIN,
-          name: 'Trachten Angermaier'
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          url: ROUTING_PUBLIC_DOMAIN,
-          name: 'Trodat'
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          url: ROUTING_PUBLIC_DOMAIN,
-          name: 'Uvex'
-        },
-        {
-          '@type': 'ListItem',
-          position: 4,
-          url: ROUTING_PUBLIC_DOMAIN,
-          name: 'Sautershop'
-        },
-        {
-          '@type': 'ListItem',
-          position: 5,
-          url: ROUTING_PUBLIC_DOMAIN,
-          name: 'Value Booster'
-        },
-        {
-          '@type': 'ListItem',
-          position: 6,
-          url: ROUTING_PUBLIC_DOMAIN,
-          name: 'HD+'
-        },
-        {
-          '@type': 'ListItem',
-          position: 7,
-          url: ROUTING_PUBLIC_DOMAIN,
-          name: 'Segmüller'
-        },
-        {
-          '@type': 'ListItem',
-          position: 8,
-          url: ROUTING_PUBLIC_DOMAIN,
-          name: 'alles.auto Service Portal'
-        },
-        {
-          '@type': 'ListItem',
-          position: 9,
-          url: ROUTING_PUBLIC_DOMAIN,
-          name: 'Locaboo'
-        },
-        {
-          '@type': 'ListItem',
-          position: 10,
-          url: ROUTING_PUBLIC_DOMAIN,
-          name: 'Welleat'
-        },
-        {
-          '@type': 'ListItem',
-          position: 11,
-          url: ROUTING_PUBLIC_DOMAIN,
-          name: 'Variasophia'
-        }
-      ]
     }
   ]
+});
+
+type PageData = {
+  /** Absolute URL of the page in its language. */
+  url: string;
+  locale: Locale;
+  name: string;
+  description: string;
 };
+
+/** The home page as a profile page; each language is its own page. */
+export const getProfilePageJsonLd = ({
+  url,
+  locale,
+  name,
+  description
+}: PageData) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': `${url}#profilepage`,
+  url,
+  name,
+  description,
+  inLanguage: locale,
+  dateCreated: '2024-01-15',
+  isPartOf: { '@id': WEBSITE_ID },
+  mainEntity: { '@id': PERSON_ID }
+});
+
+/** The projects of the selected works page, in the order the page shows them. */
+export const getWorksListJsonLd = ({
+  url,
+  locale,
+  name,
+  description,
+  works
+}: PageData & {
+  works: { name: string; url: string; description: string }[];
+}) => ({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${url}#webpage`,
+  url,
+  name,
+  description,
+  inLanguage: locale,
+  isPartOf: { '@id': WEBSITE_ID },
+  about: { '@id': PERSON_ID },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: works.length,
+    itemListElement: works.map((work, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: { '@type': 'CreativeWork', ...work }
+    }))
+  }
+});

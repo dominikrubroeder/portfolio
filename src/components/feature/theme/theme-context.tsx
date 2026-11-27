@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import type { ReactNode } from 'react';
 
 import { ThemeAnimationsBridge } from './theme-animations-bridge';
@@ -25,11 +25,12 @@ function ThemeSystemAppearanceSync() {
 }
 
 /**
- * Restores the saved settings after hydration. It renders `children` unchanged, so no setting
- * change ever re-renders the page tree through this component.
+ * Restores the saved settings after hydration and after a language switch, which resets the
+ * attributes of <html>; the layout effect puts them back before the browser paints. It renders
+ * `children` unchanged, so no setting change ever re-renders the page tree through this component.
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  useEffect(() => initThemeStore(), []);
+  useLayoutEffect(() => initThemeStore(), []);
 
   return (
     <>

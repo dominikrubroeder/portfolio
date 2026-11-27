@@ -1,6 +1,7 @@
 'use client';
 
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
+import { useTranslations } from 'next-intl';
 
 import type { ButtonProps } from '@/components/ui/button';
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,8 @@ export function Menu({
   /** Link options shown in the open menu. */
   items: MenuItem[];
 }) {
+  const t = useTranslations('Ui');
+
   return (
     <MenuPrimitive.Root>
       <MenuPrimitive.Trigger
@@ -38,7 +41,7 @@ export function Menu({
                 <span>{label}</span>
 
                 {newTab && (
-                  <span className="sr-only">(opens in a new tab)</span>
+                  <span className="sr-only">{t('opensInNewTab')}</span>
                 )}
               </MenuPrimitive.LinkItem>
             ))}

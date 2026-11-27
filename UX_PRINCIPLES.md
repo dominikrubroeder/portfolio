@@ -7,7 +7,7 @@ see [DESIGN.md](./DESIGN.md).
 
 ## 1. Principles
 
-The six core design principles (context, system, problem, business, sustainable, experience) come first; see [DESIGN.md §1.1](./DESIGN.md#11-core-design-principles). The principles below apply them to behavior.
+The seven core design principles (purpose, context, system, problem, business, sustainable, experience) come first; see [DESIGN.md §1.1](./DESIGN.md#11-core-design-principles). The principles below apply them to behavior.
 
 1. **Content first, chrome second.** The reading column, statements and project work lead. Controls stay small and
    peripheral.
@@ -17,7 +17,7 @@ The six core design principles (context, system, problem, business, sustainable,
    never forced. Respect OS preferences by default (`system`, reduced motion).
 4. **Instant feedback.** Every hover, press and toggle reacts visibly in ≤ 300 ms. State changes apply immediately —
    no "Save" step.
-5. **Progressive disclosure.** Show the summary; put depth in drawers (tools, technologies, philosophy, education, UX)
+5. **Progressive disclosure.** Show the summary; put depth in drawers (tools, technologies, education, UX)
    or external links (projects).
 6. **Predictable and consistent.** Same component = same behavior everywhere. Same words for same things.
 7. **No surprises.** No auto-opening overlays, no scroll hijacking, no unexpected new tabs for internal navigation, no
@@ -35,20 +35,25 @@ The six core design principles (context, system, problem, business, sustainable,
 ## 2. Information architecture
 
 ```
-/                       Introduction (first statement, navigation bar, principles, statements, philosophy, tools, technologies)
-/selected-works          Selected works 2016–2026
+/                       Introduction (first statement, navigation bar, principles, statements, tools, technologies)
+/selected-works          Selected works 2016–2026 (German URL: `/ausgewaehlte-projekte`)
 /agent-view             The introduction and selected works content as plain markdown (no styling)
 /api/introduction      The introduction content as JSON (same copy, tools and technologies as the page)
 /api/selected-works    The selected works as JSON (projects, featured one first; same data as the page)
 /api/resume            The résumé as JSON (static route handler; not linked from the site)
+/robots.txt            Allows all crawlers and names the sitemap
+/sitemap.xml           Every page in both languages, with `hreflang` versions
 ```
+
+- **Languages**: German (default, no URL prefix) and English. English pages live under `/en` (`/en`, `/en/selected-works`); German has no prefix and its own slugs (`/`, `/ausgewaehlte-projekte`; German `/selected-works` redirects there). Code always uses the internal path (`href="/selected-works"`); `routing.pathnames` (`src/i18n/routing.ts`) maps it to the URL. The first visit follows the browser language (`Accept-Language`). The language switcher in the footer (`LanguageSwitcher`, a `Select` named "Language: Deutsch": the list holds "Deutsch" and "English", each named in itself with its `lang` attribute; it opens upward and keeps the arrow keys, typeahead and `Esc` of every `Select`) opens the same page in the other language and remembers the choice in a cookie; the switch is a client navigation (`router.replace` with the new locale, no prefetch, so a stale prefetched redirect cannot undo it), and focus returns to the trigger after the page has changed (the layout mounts again, so the switcher restores it), which keeps the footer in view. Choosing the current language does nothing. An unknown URL shows a localized 404 (`app/[locale]/not-found.tsx`, reached through the `[...rest]` catch-all) inside header and footer, with one link to the introduction. Accepted limit: the server answers 404 with an empty shell, so this page needs JavaScript; keeping the real status wins over server-rendered content. Every page sets a canonical URL and `hreflang` versions (`pageAlternates`). The switcher is not a setting in the theme drawer: it changes the page, not its look. `<html lang>` follows the locale. Route handlers (`/api/*`, `/agent-view`) have no prefix; they return German and take `?locale=en` for English (the footer link adds it on `/en`). UI text lives in `messages/{de,en}.json` (`useTranslations`), long copy (statements, principles, projects) in locale-keyed modules next to the data (`getIntroductionStatements(locale)`, `getProjects(locale)`). Tool and technology names stay as they are; group names are translated only where a German term exists. Project roles and categories stay English. Setup: `next-intl` (`src/i18n`, `src/proxy.ts`, `messages/`). Internal links use `Button` (locale-aware; `localized={false}` for `/agent-view`) or `Link` from `@/i18n/navigation`, never `next/link`, so the prefix stays.
+- **Search and sharing**: page titles are "UX Engineer | <page>, Dominik Rubröder Portfolio". Every page shares the image `public/avatar-share-image-1200-630.jpg` (`pageOpenGraph`). Structured data (`src/lib/seo/structured-data`) names the job title "UX Engineer" and holds no email address: website and person on every page, a `ProfilePage` per language on the home page, the project list (`ItemList`, page order, project URLs) on selected works. `hreflang` comes only from the page `<head>`, not from a `Link` header. `/agent-view` and `/api/*` send `X-Robots-Tag: noindex`.
 
 - Navigation is **content-led**: `HeroNavigation` ("More" list at the end of a page) links to the other top-level pages
   and hides the current page. There is no persistent main menu.
 - The header carries identity (avatar, name, role), the theme settings
   trigger (a palette icon, labelled "Open theme settings", visible at every width) and, from `sm` up, three accent swatches
   (blue, violett, orange). Appearance lives in the theme drawer.
-- **Agent view** (`/agent-view`) is a text document for AI agents and readers who want the content without design. It lists identity and profile links, then the introduction content (first statement, principles, the other statements, philosophy tabs, all tools and technologies, including drawer content), then the selected works, then the certifications. It is not part of `HeroNavigation`; the only link lives in the footer, centered on its own line above the copyright line, at every width. It is a small `ghost-foreground` button (renders as an anchor). Same tab, no prefetch (`Button` accepts `prefetch={false}`, passed to the Next.js `Link`). The page has a "Back to the site" link and ignores all theme settings.
+- **Agent view** (`/agent-view`) is a text document for AI agents and readers who want the content without design. It lists identity and profile links, then the introduction content (first statement, principles, the other statements, all tools and technologies, main lists first, then the drawer content), then the selected works, then the certifications. It is not part of `HeroNavigation`; the only link lives in the footer, centered on its own line above the copyright line, at every width. It is a small `ghost-foreground` button (renders as an anchor). Same tab, no prefetch (`Button` accepts `prefetch={false}`, passed to the Next.js `Link`). The page has a "Back to the site" link and ignores all theme settings.
 - Deep links to sections use `scroll-mt-responsive` so sticky bars never cover the target.
 - `ScrollToTop` resets the scroll position on route change; `ButtonScrollToTop` is available for long pages.
 
@@ -77,6 +82,7 @@ This keeps context on long pages. Opt out with the `sticky-none` class where the
 
 On first load a typewriter overlay shows a random short phrase (`IntroProvider`, `TypewriterOverlay`). The page itself is always rendered underneath: the server HTML holds the full content, and the overlay (and, before hydration, an opaque `IntroCover` in the same place) only covers it. Reveals are held back (`AnimateHold`) and play once the overlay is gone. The intro keeps its full length (typing plus a 1.2 s hold, about 4 s); it is not shortened.
 
+- Once per page load: switching the language mounts the root layout again, but the intro does not replay. The switch also resets the attributes of `<html>`; the theme is restored before the browser paints (`ThemeProvider`, layout effect). The pre-paint theme script (`ThemeInitializerScript`) runs only from the server HTML.
 - Skippable: any key press (a lone `Shift`, `Control`, `Alt` or `Meta` does not count) or a pointer press closes it early, so a keyboard user's first `Tab` or `Esc` dismisses it too. The overlay is `aria-hidden` (decoration); screen readers read the page behind it.
 - No intro with the OS setting `prefers-reduced-motion: reduce`, with the in-app animations switch off, and without scripting. CSS hides the cover before first paint in all three cases (`[data-intro-cover]`), so nothing flashes.
 - Agents and inspections skip it with `NEXT_PUBLIC_AGENT_MODE="true"` in the untracked `.env.local` (restart `next dev`; default `false` in `.env`). Agent mode forces animations off, like the in-app switch: no cover, no held reveals, scroll reveals show their final state at once. It is a build-time switch for tooling, not a visitor setting: the animations switch in the theme drawer does nothing and no animation value is saved.
@@ -84,13 +90,29 @@ On first load a typewriter overlay shows a random short phrase (`IntroProvider`,
 
 ### Principles section
 
-The home page lists the six core design principles as a numbered list directly under the first statement and the navigation bar. Each entry reads "Design … — …" and comes from `feature/design-principles`, as do the copy in `/agent-view` (bold title, then the description), the `/api/introduction` `principles` array (`id`, `title`, `description`) and the tooltips of the marked terms "context-based" and "sustainable". Change the words in that module only.
+The home page lists the seven core design principles as a numbered list directly under the first statement and the navigation bar. Each entry reads "Design … — …" and comes from `feature/design-principles`, as do the copy in `/agent-view` (bold title, then the description), the `/api/introduction` `principles` array (`id`, `title`, `description`) and the tooltips of the marked terms "context-based", "sustainable" and "purposive". Change the words in that module only.
 
 ### Statement sequence
 
-Big statements separated by three-dotted dividers create a read-and-scroll rhythm. Keep one idea per statement. A statement may carry optional `paragraphs` (`introductionStatements[n].paragraphs`): body text under the statement, same copy in the page, `/agent-view` and `/api/introduction`. An entry is a plain string or `{ quote, author? }`, which renders as a `Blockquote` (accent bar, optional "– author" line) between the paragraphs, left-aligned in the column; `/agent-view` prints it as a Markdown `>` quote and `/api/introduction` passes the object through. Keep them short; the statement stays the hero.
+Big statements separated by three-dotted dividers create a read-and-scroll rhythm. Keep one idea per statement. A statement may carry optional `paragraphs` (`introductionStatements[n].paragraphs`): body text under the statement, same copy in the page, `/agent-view` and `/api/introduction`. An entry is a plain string or `{ quote, author? }`, which renders as a `Blockquote` (accent bar, optional "– author" line) between the paragraphs, left-aligned in the column; `/agent-view` prints it as a Markdown `>` quote and `/api/introduction` passes the object through. Keep them short; the statement stays the hero. On the home page a statement's role follows its position: the first is the `h1`, the last sits on the accent band; any number may sit between.
 
 ## 4. Component behavior
+
+### Avatar
+
+Round photo (a hand-cut blob in Wireframe, shape only, no behavior change). `as="Link"` (header) links to the introduction; `as="Image"` is a plain image.
+
+### Badge
+
+Non-interactive status label ("Ongoing"). Never a button.
+
+### Brand / logo list
+
+Grid of tools and technologies; each entry may link out. Logos inherit color tokens so they remain visible in dark and
+wireframe themes.
+
+The main tools and technologies on the home page (`BrandList`) flow in one wrapping row at every width, never in fixed
+columns.
 
 ### Button
 
@@ -126,114 +148,9 @@ spinner, banner or page overlay.
 Wraps with `gap-2`. `stretchButtons`: stacked and full-width on mobile, inline from `sm`. `minimizeSpacing`: tight
 segmented look for related toggles (e.g. appearance + accent).
 
-### Links
-
-Plain `a` elements get the `interactive` behavior (pointer, transition, `active:scale-95`) and turn `foreground` on
-hover. Use `interactive-none` when a wrapper already handles the interaction (e.g. a link row with a group hover).
-Use `ExternalLink` for inline links to other sites.
-
-### Drawer
-
-Used for secondary content (tools, technologies, philosophy, education, UX).
-
-- Opens from a trigger button placed next to the section heading (e.g. "Main tools" ⟶ drawer button).
-- Mobile: floating bottom sheet, inset from left, right and bottom, rounded corners, swipe down to dismiss, optional swipe
-  handle. Large screens (≥ 1280 px): floating side panel from the right, inset from the edges, swipe right to dismiss.
-- Modal: backdrop dims content (transparent on `xl`), focus is trapped, `Esc` and backdrop click close it, scroll is
-  contained inside.
-- Content is capped to the readable width; header and footer stay visible.
-
-### Theme drawer ("Theme settings")
-
-The theme settings open in a `Drawer`: floating bottom sheet below `xl`, side panel from `xl`, like every other drawer.
-
-- Open via the header trigger (first control in the header). Close via **Done**, scrim click, `Esc` or swipe. Focus moves
-  in, stays inside, and returns to the trigger on close; the page behind is inert.
-- Loads lazily, off the critical path: the chunk is fetched on browser idle (at the latest 2 s after load) and on hover,
-  focus or press of the trigger, never with the page bundle. The drawer then mounts closed and stays mounted (hidden),
-  so every open, the first included, only flips its state and slides in at once. A click before the chunk is ready
-  opens it as soon as it is mounted.
-- Standard scrim (dim below `xl`, transparent from `xl`, where the live change is visible behind the drawer).
-- Changes apply live; the drawer only groups them: Base (theme, appearance, color with the neutral swatch), Typography
-  (font size), Animation (one "Enable animations" switch), Border (radius). Each control shows
-  its current value, also when the setting changed elsewhere (a header swatch or a theme switch).
-- Selects are listboxes: arrow keys, typeahead, `Esc` closes the open list first and the drawer on the next press.
-- A polite live region announces the changed setting ("Radius: Large") for screen readers.
-- **Done** is always visible (sticky footer).
-
-### Tabs
-
-Base UI tabs. Arrow keys move between tabs, selection shows a `primary/10` tint (default) or an underline (`line`
-variant). Panels are lazy-friendly and keep their own scroll.
-
-### Dialog
-
-Modal confirmation or focused content. Same close rules as drawers. Never used for marketing or unrequested prompts.
-
-### Avatar
-
-Round photo (a hand-cut blob in Wireframe, shape only, no behavior change). `as="Link"` (header) links to the introduction; `as="Image"` is a plain image.
-
-### Philosophy blossom (levels)
-
-A muted caption sits centered below the diagram in both tabs and names it: "The core product UI is influenced by:" or "The holistic product UI is influenced by:". It is plain text, not a heading and not interactive. It sits directly above the tab list, about 24 px (Holistic) to 48 px (Core) under the lowest circle.
-
-Temporarily off (`NAVIGATION_LEVELS_ENABLED` in `philosophy-data.ts`): no petal opens a level and agent view omits the topics for now. The behavior below applies once the switch is on again.
-
-Petals with detail (currently Design, Code and UX; add an entry to `philosophyTopics` to open another) are buttons that fill with the accent on hover and focus; click or Enter opens one level deeper.
-
-- The topic becomes the center (same look and pulse as the root core); its characteristics, purpose and fields are the petals. Order: diagram, then the `UI / Design` trail, then a text list; they replace the tab list.
-- Back three ways: the `UI` button in the trail, the center circle ("Design, back to UI") and `Esc` while focus is in the level. Focus moves to the center on opening and returns to the petal on going back.
-- Animations off or reduced motion: the swap is instant, the petals show at once.
-
-### Tooltip
-
-**Global rule:** every actionable element (button, link, swatch, trigger) that is icon-only, image-only or shows 3 characters or fewer has a tooltip. Longer visible text already names the action and needs none. Use `Button` with `iconOnly` + `label`; for a non-`Button` element (swatch, avatar link, project preview link, custom button) wrap it in `Tooltip` with `render`. A preview link reads "Open <project> in a new tab". Never rely on a native `title`: it is unreachable by keyboard and touch.
-
-Short text on hover and keyboard focus that explains an icon-only action. The text names the action, not the object: a verb plus what it acts on, in sentence case ("Open theme settings", "Set blue accent color", "Close dialog", "Open my GitHub profile"). "Open" for panels and external pages, "Go to" for internal navigation, "Set" for choices, "Close" for dismissing, "Enable"/"Disable" for switches. No "Click to", no bare nouns. It is also the accessible name, so it must make sense read alone. Opens after a short delay, closes on `Esc`
-or blur, never holds interactive content. Fades in with `motion-safe:`. Touch has no hover, so the `aria-label` carries
-the same text.
-
 ### Code
 
 Inline literal text (file names, commands) in a muted chip with the code font. Non-interactive, never wraps, keeps the text selectable and copyable. In project data, wrap the term in backticks; agent view shows the same backticks as Markdown.
-
-### Term
-
-Inline word with a round dotted `primary` underline (a pencil stroke in Wireframe) that explains itself in a `Tooltip` on hover, keyboard focus and click or tap (`tabIndex=0`, so Tab reaches it). A click keeps the hint open until `Esc`, a click elsewhere or blur; hover alone closes it on leave. Not a link: it never navigates. The hint is a short phrase, no interactive content. The hint is also kept in a `hidden` span that `aria-describedby` on the term points to, because the tooltip popup only exists while open: screen readers get the explanation on focus, and it stays out of the visible text and the copied text. In data, list terms on the statement (`terms`: word → hint); the first match in the paragraphs is marked, several terms per paragraph work. Agent view prints it as "term (hint)", so the explanation is not lost without styling.
-
-### Badge
-
-Non-interactive status label ("Ongoing"). Never a button.
-
-### Menu
-
-A button that opens a short list of links (each row has an icon before its label; the "Résumé" use in the footer was removed, the component stays). Base UI menu: arrow keys move, `Enter` follows, `Esc` closes and returns focus to the trigger; the trigger announces `aria-haspopup="menu"`. Opens above the trigger. Rows are 44 px high. Fades with `motion-safe:` only while animations are on.
-
-### Toggle / Select
-
-Binary options use `Toggle` with a visible label. It renders a `button` with `role="switch"` and `aria-checked`, so it works with keyboard and screen readers; without a visible label pass `ariaLabel`. `Select` is a Base UI listbox (arrow keys, typeahead, `Esc` closes the list and returns focus to the trigger). The trigger does not shrink on press or while open (no `active:scale-95`): the list anchors to the trigger's box on pointer down, and a scaled box would leave it too narrow and offset, which animations off cannot correct afterwards. Options may carry an icon and a "Default" tag (`isDefault`: the option equal to the active theme's default, shown in the open list and read as "Medium, Default", not in the trigger). It can be
-controlled (`value`, an option `key`) so it follows a setting that changed elsewhere, and its name includes the setting
-("Radius: Medium"). Multi-option settings use `Select` or segmented controls with the current value visible. Appearance is
-a `Select` in the theme drawer with sun, moon and sparkles icons (Light, Dark, Auto).
-
-### Nested lists
-
-An unordered list inside a list item shows outlined circles. A nested ordered list continues the parent number (1.1, 1.2, 2.1). Markers are native, so screen readers still announce a list. Use `Ul` / `Ol` or bare `ul` / `ol` inside an `li`; no extra class.
-
-### Divider
-
-Visual rhythm only — `hr`, `dot` (meta separators like "Company · 2021–2024"), `three-dotted` (section break, rendered by `DotsDivider`, also separating projects on `/selected-works`). Hidden
-from assistive tech or semantically plain; never carries meaning alone. `DotsDivider` stacks vertically by default; `alignment="horizontal"` lays the dots in a row; `animate={false}` keeps them still.
-
-### Typewriter
-
-Types phrase character by character; shows full text immediately when reduced motion is on.
-
-### Brand / logo list
-
-Grid of tools and technologies; each entry may link out. Logos inherit color tokens so they remain visible in dark and
-wireframe themes.
 
 ### Cursor
 
@@ -249,9 +166,92 @@ Accent-colored dot instead of the system arrow, on devices with a fine pointer (
 - Never rely on cursor shape alone: states are also shown in the element (focus ring, disabled styling, labels).
 - Use `cursor-*` Tailwind classes as before; `cursor.css` maps them to the images.
 
+### Dialog
+
+Modal confirmation or focused content. Same close rules as drawers. Never used for marketing or unrequested prompts.
+
+### Divider
+
+Visual rhythm only — `hr`, `dot` (meta separators like "Company · 2021–2024"), `three-dotted` (section break, rendered by `DotsDivider`, also separating projects on `/selected-works`). Hidden
+from assistive tech or semantically plain; never carries meaning alone. `DotsDivider` stacks vertically by default; `alignment="horizontal"` lays the dots in a row; `animate={false}` keeps them still.
+
+### Drawer
+
+Used for secondary content (tools, technologies, education, UX).
+
+- Opens from a trigger button placed next to the section heading (e.g. "Main tools" ⟶ drawer button).
+- Mobile: floating bottom sheet, inset from left, right and bottom, rounded corners, swipe down to dismiss, optional swipe
+  handle. Large screens (≥ 1280 px): floating side panel from the right, inset from the edges, swipe right to dismiss.
+- Modal: backdrop dims content (transparent on `xl`), focus is trapped, `Esc` and backdrop click close it, scroll is
+  contained inside.
+- Content is capped to the readable width; header and footer stay visible.
+- The title (`DrawerTitle`) is not a heading element. It names the dialog through `aria-labelledby`.
+- Content goes in `DrawerBody`, never a hand-rolled `div`: it sets the padding and drops the top margin of its first
+  child and grandchild, so every drawer has the same gap under the title.
+
+The tools and technologies drawers ("More tools", "More technologies") list only what the home page does not already show; a group left empty is omitted. `/agent-view` and `/api/introduction` `groups` follow the same rule.
+
+Both drawers render their groups with `BrandGroupList` (`feature/brand`): groups and brands sorted A–Z, 8 px between a group
+name and its card, 24 px between groups, as in the theme setting sections.
+
+### Links
+
+Plain `a` elements get the `interactive` behavior (pointer, transition, `active:scale-95`) and turn `foreground` on
+hover. Use `interactive-none` when a wrapper already handles the interaction (e.g. a link row with a group hover).
+Use `ExternalLink` for inline links to other sites. Project preview images are the exception: no `active:scale-95`.
+
+### Menu
+
+A button that opens a short list of links (each row has an icon before its label; the "Résumé" use in the footer was removed, the component stays). Base UI menu: arrow keys move, `Enter` follows, `Esc` closes and returns focus to the trigger; the trigger announces `aria-haspopup="menu"`. Opens above the trigger. Rows are 44 px high. Fades with `motion-safe:` only while animations are on.
+
+### Nested lists
+
+An unordered list inside a list item shows outlined circles. A nested ordered list continues the parent number (1.1, 1.2, 2.1). Markers are native, so screen readers still announce a list. Use `Ul` / `Ol` or bare `ul` / `ol` inside an `li`; no extra class.
+
 ### Snowfall (winter event)
 
-Ambient decoration in the winter season only; can be turned off, remembered per visitor, pointer-events none.
+Ambient decoration in the winter season only (`EVENTS_WINTER_SCENE_ENABLED`), on every page (root layout), fixed to the viewport, pointer-events none. While the season runs, the theme drawer shows a "Winter scene" switch in Animation: it turns off snow and the Santa cap in the footer copyright line and is remembered per visitor. Snow also stops with animations off and with the OS setting `prefers-reduced-motion: reduce`.
+
+### Term
+
+Inline word with a round dotted `primary` underline (a pencil stroke in Wireframe) that explains itself in a `Tooltip` on hover, keyboard focus and click or tap (`tabIndex=0`, so Tab reaches it). A click keeps the hint open until `Esc`, a click elsewhere or blur; hover alone closes it on leave. Not a link: it never navigates. The hint is a short phrase, no interactive content. The hint is also kept in a `hidden` span that `aria-describedby` on the term points to, because the tooltip popup only exists while open: screen readers get the explanation on focus, and it stays out of the visible text and the copied text. In data, list terms on the statement (`terms`: word → hint); the first match in the paragraphs is marked, several terms per paragraph work. Agent view prints it as "term (hint)", so the explanation is not lost without styling.
+
+### Theme drawer ("Theme settings")
+
+The theme settings open in a `Drawer`: floating bottom sheet below `xl`, side panel from `xl`, like every other drawer.
+
+- Open via the header trigger (first control in the header). Close via **Done**, scrim click, `Esc` or swipe. Focus moves
+  in, stays inside, and returns to the trigger on close; the page behind is inert.
+- Loads lazily, off the critical path: the chunk is fetched on browser idle (at the latest 2 s after load) and on hover,
+  focus or press of the trigger, never with the page bundle. The drawer then mounts closed and stays mounted (hidden),
+  so every open, the first included, only flips its state and slides in at once. A click before the chunk is ready
+  opens it as soon as it is mounted.
+- Standard scrim (dim below `xl`, transparent from `xl`, where the live change is visible behind the drawer).
+- Changes apply live; the drawer only groups them: Base (theme, appearance, color with the neutral swatch), Typography
+  (font size), Animation (the "Enable animations" switch and, in season, the "Winter scene" switch), Border (radius). Each control shows
+  its current value, also when the setting changed elsewhere (a header swatch or a theme switch).
+- Selects are listboxes: arrow keys, typeahead, `Esc` closes the open list first and the drawer on the next press.
+- A polite live region announces the changed setting ("Radius: Large") for screen readers.
+- **Done** is always visible (sticky footer).
+
+### Toggle / Select
+
+Binary options use `Toggle` with a visible label. It renders a `button` with `role="switch"` and `aria-checked`, so it works with keyboard and screen readers; without a visible label pass `ariaLabel`. `Select` is a Base UI listbox (arrow keys, typeahead, `Esc` closes the list and returns focus to the trigger). The trigger does not shrink on press or while open (no `active:scale-95`): the list anchors to the trigger's box on pointer down, and a scaled box would leave it too narrow and offset, which animations off cannot correct afterwards. Options may carry an icon and a "Default" tag (`isDefault`: the option equal to the active theme's default, shown in the open list and read as "Medium, Default", not in the trigger). It can be
+controlled (`value`, an option `key`) so it follows a setting that changed elsewhere, and its name includes the setting
+("Radius: Medium"). Multi-option settings use `Select` or segmented controls with the current value visible. Appearance is
+a `Select` in the theme drawer with sun, moon and sparkles icons (Light, Dark, Auto). `Select` takes `side` and `align` for where the list opens (default below, end-aligned; the language switcher opens above, centered) and an option `lang` for text in another language.
+
+### Tooltip
+
+**Global rule:** every actionable element (button, link, swatch, trigger) that is icon-only, image-only or shows 3 characters or fewer has a tooltip. Longer visible text already names the action and needs none. Use `Button` with `iconOnly` + `label`; for a non-`Button` element (swatch, avatar link, project preview link, custom button) wrap it in `Tooltip` with `render`. A preview link reads "Open <project> in a new tab"; its tooltip sits centered over the image (`centered`) and lets clicks pass through. The image does not shrink on press. Never rely on a native `title`: it is unreachable by keyboard and touch.
+
+Short text on hover and keyboard focus that explains an icon-only action. The text names the action, not the object: a verb plus what it acts on, in sentence case ("Open theme settings", "Set blue accent color", "Close dialog", "Open my GitHub profile"). "Open" for panels and external pages, "Go to" for internal navigation, "Set" for choices, "Close" for dismissing, "Enable"/"Disable" for switches. No "Click to", no bare nouns. It is also the accessible name, so it must make sense read alone. Opens after a short delay, closes on `Esc`
+or blur, never holds interactive content. Fades in with `motion-safe:`. Touch has no hover, so the `aria-label` carries
+the same text.
+
+### Typewriter
+
+Types phrase character by character; shows full text immediately when reduced motion is on.
 
 ## 5. Interaction patterns
 
@@ -384,6 +384,6 @@ primary action sits in the first screen, below the opening statement.
 7. Is the behavior documented here?
 8. Does it work in every theme (Default, Wireframe), appearance, accent, radius setting and font size, and does it match the documented style patterns in DESIGN.md?
 9. Did I run the accessibility checks (contrast, focus, keyboard, accessible names, landmarks, reduced motion) while building, and fix or report every violation?
-10. Is the matching Figma component created or updated (variants, states, tokens as variables)?
+10. Only if a Figma sync was requested: is the matching component created or updated (variants, states, tokens as variables)?
 11. Is every icon-only, image-only or 3-characters-or-fewer action named by a tooltip (verb + object)?
-12. Do the six core design principles hold ([DESIGN.md §1.1](./DESIGN.md#11-core-design-principles)): context of people, environment and brand; reuse of the system; the root problem; the business case; maintainability; the experience as a whole?
+12. Do the seven core design principles hold ([DESIGN.md §1.1](./DESIGN.md#11-core-design-principles)): a clear goal, action or intent for each element; context of people, environment and brand; reuse of the system; the root problem; the business case; maintainability; the experience as a whole?

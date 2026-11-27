@@ -12,12 +12,7 @@ export function BrandList({
   className?: string;
 }) {
   return (
-    <Ul
-      className={cn(
-        'grid grid-cols-3 gap-4 gap-y-10 sm:grid-cols-4 md:-ml-1.5 md:-ml-2.5 md:flex md:flex-wrap',
-        className
-      )}
-    >
+    <Ul className={cn('-ml-2.5 flex flex-wrap gap-x-3 gap-y-9', className)}>
       {brands.map((brand, index) => (
         <li key={`brand-link-${brand.name}-${index}`}>
           <BrandLink

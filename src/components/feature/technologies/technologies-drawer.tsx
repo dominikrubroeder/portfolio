@@ -1,10 +1,12 @@
 'use client';
 
 import { MinusIcon, PlusIcon } from '@heroicons/react/16/solid';
+import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import {
   Drawer,
+  DrawerBody,
   DrawerClose,
   DrawerContent,
   DrawerDescription,
@@ -14,15 +16,16 @@ import {
   DrawerTrigger
 } from '@/components/ui/drawer';
 
-import { BrandRow } from '@/components/feature/brand';
-import { technologies } from '@/components/feature/technologies';
-import { Ul } from '@/components/feature/typography';
+import { BrandGroupList } from '@/components/feature/brand';
+import { moreTechnologies } from '@/components/feature/technologies';
 
 export function DrawerTechnologies({
   drawerTriggerLabel
 }: {
   drawerTriggerLabel?: string;
 }) {
+  const t = useTranslations('Technologies');
+
   return (
     <Drawer showSwipeHandle>
       <DrawerTrigger
@@ -30,7 +33,7 @@ export function DrawerTechnologies({
           <Button
             variant="ghost-foreground"
             iconOnly={!drawerTriggerLabel}
-            label="Open more technologies"
+            label={t('open')}
           >
             {drawerTriggerLabel || <PlusIcon />}
           </Button>
@@ -38,51 +41,19 @@ export function DrawerTechnologies({
       />
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>More technologies I&apos;ve worked with</DrawerTitle>
+          <DrawerTitle>{t('title')}</DrawerTitle>
           <DrawerDescription className="sr-only">
-            More technologies I&apos;ve worked with during the last years
+            {t('description')}
           </DrawerDescription>
         </DrawerHeader>
-        <div className="flex-1 space-y-4 p-4 xl:px-6">
-          <Ul className="grid w-full gap-6 sm:gap-10">
-            {technologies
-              .slice()
-              .sort((a, b) => {
-                return a.group.localeCompare(b.group);
-              })
-              .map((item, index) => (
-                <li key={`all-tools-${item.group}`}>
-                  <div className="space-y-3 sm:space-y-4">
-                    <div className="relative flex justify-between gap-4">
-                      <div className="font-bold">{item.group}</div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Ul className="mb-0 space-y-5 rounded border bg-background p-4 in-data-[theme=wireframe]:rounded-(--sketch-button-radius)! in-data-[theme=wireframe]:border-[1.5px] in-data-[theme=wireframe]:border-foreground">
-                        {item.children
-                          .slice()
-                          .sort((a, b) => a.name.localeCompare(b.name))
-                          .map((child) => (
-                            <li key={`${item.group}-${child.name}`}>
-                              <BrandRow
-                                brand={child}
-                                index={index}
-                                showDescription={false}
-                              />
-                            </li>
-                          ))}
-                      </Ul>
-                    </div>
-                  </div>
-                </li>
-              ))}
-          </Ul>
-        </div>
+        <DrawerBody>
+          <BrandGroupList groups={moreTechnologies} />
+        </DrawerBody>
         <DrawerFooter>
           <DrawerClose
             className="h-11 w-full"
             render={
-              <Button variant="text-muted" iconOnly label="Close technologies">
+              <Button variant="text-muted" iconOnly label={t('close')}>
                 <MinusIcon />
               </Button>
             }

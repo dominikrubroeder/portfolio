@@ -1,3 +1,4 @@
+import { getOtherBrandGroups } from '@/components/feature/brand';
 import type { Brand } from '@/components/feature/brand';
 
 import { getTools } from './tools-helper';
@@ -271,7 +272,7 @@ export const tools: Tools = [
     ]
   },
   {
-    group: 'Research + Study + Data',
+    group: 'Research + Studies + Statistics',
     children: [
       {
         name: 'Baymard Institute',
@@ -336,3 +337,6 @@ export const mainTools: Brand[] = getTools({
   names: ['Figma', 'WebStorm', 'Craft', 'Claude', 'Codex'],
   sortBy: 'A-Z'
 });
+
+/** What the drawer, agent view and API list next to `mainTools`. */
+export const moreTools = getOtherBrandGroups(tools, mainTools);

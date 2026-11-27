@@ -9,6 +9,8 @@ import React, {
   useState
 } from 'react';
 
+import { useTranslations } from 'next-intl';
+
 import { AnimateHold } from '@/components/ui/animate';
 import { TypewriterOverlay } from '@/components/ui/typewriter-overlay';
 
@@ -23,26 +25,16 @@ type IntroContextType = {
 
 const IntroContext = createContext<IntroContextType | null>(null);
 
-const phrases = [
-  ['Hello World!'],
-  ['8 5 12 12 15  23 15 18 12 4'],
-  ['1 + 1 = 3'],
-  ['Target the intent to get the impact'],
-  ['Connecting to the world ...'],
-  ['For the user!'],
-  ['What you do today matters most'],
-  ['There are no coincidences'],
-  ['Happy coding!'],
-  ['Designing ...'],
-  ['Setting up the environment ...'],
-  ['Applying color, typography and grids ...'],
-  ['Design your way!'],
-  ['Organizing ...']
-];
+// The intro plays once per page load. A language switch mounts the provider again, so the fact is
+// kept outside React. Only effects write it, never the server render.
+let hasIntroPlayed = false;
 
 export function IntroProvider({ children }: { children: ReactNode }) {
   // Agent mode starts without the intro: no cover, no overlay, no held reveals.
-  const [isPlaying, setIsPlaying] = useState<boolean>(!AGENT_MODE);
+  const t = useTranslations('Intro');
+  const [isPlaying, setIsPlaying] = useState<boolean>(
+    () => !AGENT_MODE && !hasIntroPlayed
+  );
   const [currentPhrase, setCurrentPhrase] = useState<string[] | null>(null);
   const { isEnabled } = useThemeSetting('themeAnimationSettings');
   const isInitialized = useThemeSetting('isInitialized');
@@ -60,8 +52,14 @@ export function IntroProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    setCurrentPhrase(phrases[Math.floor(Math.random() * phrases.length)]);
-  }, []);
+    const phrases = t.raw('phrases') as string[];
+
+    setCurrentPhrase([phrases[Math.floor(Math.random() * phrases.length)]]);
+  }, [t]);
+
+  useEffect(() => {
+    if (!isPlaying) hasIntroPlayed = true;
+  }, [isPlaying]);
 
   const value: IntroContextType | null = {
     isPlaying,
