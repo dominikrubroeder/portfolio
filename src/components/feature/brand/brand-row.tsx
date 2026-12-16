@@ -1,7 +1,6 @@
 import Link from 'next/link';
 
 import { ArrowUpRightIcon } from '@heroicons/react/16/solid';
-import { useTranslations } from 'next-intl';
 
 import { Tooltip } from '@/components/ui/tooltip';
 
@@ -15,9 +14,6 @@ export function BrandRow({
   brand: Brand;
   showDescription?: boolean;
 }) {
-  const t = useTranslations('Brand');
-  const tUi = useTranslations('Ui');
-
   const content = (
     <>
       <div className="flex items-center gap-6 sm:gap-8">
@@ -38,7 +34,7 @@ export function BrandRow({
             </p>
           )}
 
-          <span className="sr-only"> {tUi('opensInNewTab')}</span>
+          <span className="sr-only"> (opens in a new tab)</span>
         </div>
       </div>
 
@@ -61,7 +57,7 @@ export function BrandRow({
   // ("X", "v0") also gets a tooltip that says what the row does.
   return brand.name.length <= 3 ? (
     <Tooltip
-      content={t('openWebsite', { name: brand.name })}
+      content={`Open ${brand.name} website`}
       render={<Link {...linkProps} />}
     >
       {content}

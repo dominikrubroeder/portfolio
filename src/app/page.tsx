@@ -3,7 +3,6 @@ import { Fragment } from 'react';
 import type { Metadata } from 'next';
 
 import { ArrowRightIcon } from '@heroicons/react/16/solid';
-import { getLocale, getTranslations } from 'next-intl/server';
 
 import { Animate } from '@/components/ui/animate';
 import { Button } from '@/components/ui/button';
@@ -36,16 +35,14 @@ import {
 import { DrawerTools, mainTools } from '@/components/feature/tools';
 import { H2, Ol } from '@/components/feature/typography';
 
-import { getPathname } from '@/i18n/navigation';
 import { ROUTING_PUBLIC_DOMAIN } from '@/lib/routing';
 import { getProfilePageJsonLd, JsonLd, seoTitle } from '@/lib/seo';
 import { pageAlternates } from '@/lib/seo/alternates';
+import { SEO_SITE_DESCRIPTION } from '@/lib/seo/constants';
 
 export const instant = false;
 
-export async function generateMetadata(): Promise<Metadata> {
-  return { alternates: pageAlternates('/', await getLocale()) };
-}
+export const metadata: Metadata = { alternates: pageAlternates('/') };
 
 /** Stagger for the middle statements. */
 const MIDDLE_DELAYS = [0.32, 0.44];
@@ -56,17 +53,13 @@ const HEADED_SECTION = '-mt-2 lg:-mt-5';
 const STATEMENT =
   '-mt-1 text-statement font-semibold text-balance text-foreground sm:-mt-2';
 
-export default async function IntroductionPage() {
-  const locale = await getLocale();
-  const t = await getTranslations('Home');
-  const meta = await getTranslations('Metadata');
-  const nav = await getTranslations('Navigation');
+export default function IntroductionPage() {
   // Roles come from the position at either end, so adding or removing a statement
   // in the content never leaves the page reading past the list.
-  const [hero, claim, ...statements] = getIntroductionStatements(locale);
+  const [hero, claim, ...statements] = getIntroductionStatements();
   const middle = statements.slice(0, -1);
   const [band] = statements.slice(-1);
-  const designPrinciples = getDesignPrinciples(locale);
+  const designPrinciples = getDesignPrinciples();
 
   return (
     <>
@@ -74,10 +67,9 @@ export default async function IntroductionPage() {
 
       <JsonLd
         data={getProfilePageJsonLd({
-          url: `${ROUTING_PUBLIC_DOMAIN}${getPathname({ href: '/', locale })}`,
-          locale,
-          name: seoTitle(meta('introduction')),
-          description: meta('description')
+          url: `${ROUTING_PUBLIC_DOMAIN}/`,
+          name: seoTitle('Introduction'),
+          description: SEO_SITE_DESCRIPTION
         })}
       />
 
@@ -101,7 +93,7 @@ export default async function IntroductionPage() {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
               <Button href="/selected-works" className="whitespace-nowrap">
-                {nav('selectedWorks')}
+                Selected works
                 <ArrowRightIcon />
               </Button>
               <Button
@@ -109,7 +101,7 @@ export default async function IntroductionPage() {
                 variant="ghost-foreground"
                 className="whitespace-nowrap"
               >
-                {nav('resume')}
+                Resume
               </Button>
             </div>
 
@@ -132,11 +124,11 @@ export default async function IntroductionPage() {
       {/* Sticky headings stay outside the reveal: a reveal around them would fade and
           shift their background while they are stuck. Only the content below glides in. */}
       <Container as="section" className={HEADED_SECTION}>
-        <h2>{t('aboutMe')}</h2>
+        <h2>About me</h2>
 
         <Animate>
           <IntroductionStatementParagraphs
-            paragraphs={getAboutMe(locale)}
+            paragraphs={getAboutMe()}
             className="mt-0"
           />
         </Animate>
@@ -145,7 +137,7 @@ export default async function IntroductionPage() {
       <Divider />
 
       <Container as="section" className={HEADED_SECTION}>
-        <h2>{t('principles')}</h2>
+        <h2>Design Principles</h2>
 
         <Animate>
           <Ol>
@@ -159,7 +151,7 @@ export default async function IntroductionPage() {
       <Divider />
 
       <Container as="section" className={HEADED_SECTION}>
-        <h2>{t('designSystem')}</h2>
+        <h2>Designing my system</h2>
 
         <Animate>
           <FigmaEmbed />
@@ -211,7 +203,7 @@ export default async function IntroductionPage() {
 
       <Container as="section" className={HEADED_SECTION}>
         <H2 className="flex items-center justify-between gap-2 [&>button]:-my-1 [&>button]:-mr-3">
-          {t('mainTools')} <DrawerTools />
+          Main tools <DrawerTools />
         </H2>
 
         <Animate>
@@ -221,7 +213,7 @@ export default async function IntroductionPage() {
 
       <Container as="section" className={HEADED_SECTION}>
         <H2 className="flex items-center justify-between gap-2 [&>button]:-my-1 [&>button]:-mr-3">
-          {t('mainTechnologies')} <DrawerTechnologies />
+          Main technologies <DrawerTechnologies />
         </H2>
 
         <Animate>

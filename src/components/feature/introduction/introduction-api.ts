@@ -12,20 +12,18 @@ import { mainTools, moreTools } from '@/components/feature/tools';
 import { getAboutMe } from './introduction-about-me';
 import { getIntroductionStatements } from './introduction-content';
 
-import type { Locale } from 'next-intl';
-
-export function buildIntroductionApi(locale: Locale) {
+export function buildIntroductionApi() {
   return {
-    statements: getIntroductionStatements(locale),
-    aboutMe: getAboutMe(locale),
-    principles: getDesignPrinciples(locale).map(toDesignPrincipleApi),
+    statements: getIntroductionStatements(),
+    aboutMe: getAboutMe(),
+    principles: getDesignPrinciples().map(toDesignPrincipleApi),
     tools: {
       main: mainTools.map(toBrandApi),
-      groups: toBrandGroupsApi(moreTools, locale)
+      groups: toBrandGroupsApi(moreTools)
     },
     technologies: {
       main: mainTechnologies.map(toBrandApi),
-      groups: toBrandGroupsApi(moreTechnologies, locale)
+      groups: toBrandGroupsApi(moreTechnologies)
     }
   };
 }

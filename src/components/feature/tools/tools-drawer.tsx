@@ -1,20 +1,16 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-
 import { BrandDrawer } from '@/components/feature/brand-drawer';
 
 const loadList = () => import('./tools-drawer-list');
 
 export function DrawerTools() {
-  const t = useTranslations('Tools');
-
   return (
     <BrandDrawer
-      title={t('title')}
-      description={t('description')}
-      openLabel={t('open')}
-      closeLabel={t('close')}
+      title="More tools"
+      description="More tools I've worked with during the last years"
+      openLabel="Open more tools"
+      closeLabel="Close tools"
       loadList={loadList}
     />
   );

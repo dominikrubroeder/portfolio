@@ -1,6 +1,3 @@
-import { useLocale } from 'next-intl';
-
-import { getBrandGroupLabel } from './brand-group-labels';
 import { BrandRowList } from './brand-row-list';
 
 import type { Brand } from './brand-types';
@@ -11,20 +8,18 @@ export function BrandGroupList({
 }: {
   groups: { group: string; children: Brand[] }[];
 }) {
-  const locale = useLocale();
   const sorted = groups
     .map(({ group, children }) => ({
       group,
-      label: getBrandGroupLabel(group, locale),
       children: children.toSorted((a, b) => a.name.localeCompare(b.name))
     }))
-    .sort((a, b) => a.label.localeCompare(b.label, locale));
+    .sort((a, b) => a.group.localeCompare(b.group, 'en'));
 
   return (
     <ul className="my-0 grid list-none gap-6 space-y-0">
-      {sorted.map(({ group, label, children }) => (
+      {sorted.map(({ group, children }) => (
         <li key={group} className="space-y-2">
-          <b className="block">{label}</b>
+          <b className="block">{group}</b>
 
           <BrandRowList brands={children} />
         </li>

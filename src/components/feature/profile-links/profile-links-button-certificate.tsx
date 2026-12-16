@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react';
 
-import { useTranslations } from 'next-intl';
-
 import { IconAtomicDesign, IconAtomicDesignTokens } from '@/components/ui/icon';
 
 import { BrandLink } from '@/components/feature/brand';
@@ -17,7 +15,6 @@ export function ButtonCertificate({
   id,
   className
 }: BaseComponentProps & { name: CertificateName }) {
-  const t = useTranslations('ProfileLinks');
   const certificate = footerCertifications.find((item) => item.name === name);
 
   if (!certificate) return null;
@@ -34,8 +31,8 @@ export function ButtonCertificate({
       size="small"
       label={
         name === 'Atomic Design'
-          ? t('certifiedAtomicDesign')
-          : t('certifiedSubatomic')
+          ? 'Certified in Atomic Design'
+          : 'Certified in Subatomic Design'
       }
       className={className}
     />

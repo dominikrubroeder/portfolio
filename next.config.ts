@@ -1,9 +1,5 @@
 import type { NextConfig } from 'next';
 
-import createNextIntlPlugin from 'next-intl/plugin';
-
-const withNextIntl = createNextIntlPlugin();
-
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -25,14 +21,19 @@ const nextConfig: NextConfig = {
       source,
       headers: [{ key: 'X-Robots-Tag', value: 'noindex' }]
     })),
-  redirects: async () => [
-    { source: '/projects', destination: '/selected-works', permanent: true },
-    {
-      source: '/en/projects',
-      destination: '/en/selected-works',
+  // Old URLs: the former `/en` prefix, the German slug and `/projects`.
+  redirects: async () =>
+    [
+      ['/projects', '/selected-works'],
+      ['/en/projects', '/selected-works'],
+      ['/ausgewaehlte-projekte', '/selected-works'],
+      ['/en', '/'],
+      ['/en/:path*', '/:path*']
+    ].map(([source, destination]) => ({
+      source,
+      destination,
       permanent: true
-    }
-  ],
+    })),
   logging: {
     fetches: {
       fullUrl: true
@@ -40,4 +41,4 @@ const nextConfig: NextConfig = {
   }
 };
 
-export default withNextIntl(nextConfig);
+export default nextConfig;

@@ -2,7 +2,6 @@ import { Container } from '@/components/ui/container';
 import { Divider } from '@/components/ui/divider';
 
 import { AgentViewLink } from '@/components/feature/agent-view';
-import { LanguageSwitcher } from '@/components/feature/language-switcher';
 
 export function Footer() {
   return (
@@ -18,7 +17,6 @@ export function Footer() {
           as="div"
           className="flex flex-wrap items-center justify-center gap-x-6"
         >
-          <LanguageSwitcher />
           <AgentViewLink />
         </Container>
 

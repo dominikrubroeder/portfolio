@@ -9,52 +9,37 @@ import {
 } from './design-principles-data';
 
 describe('getDesignPrinciples', () => {
-  it.each(['de', 'en'] as const)(
-    'lists the seven core principles with unique ids (%s)',
-    (locale) => {
-      const principles = getDesignPrinciples(locale);
+  it('lists the seven core principles with unique ids', () => {
+    const principles = getDesignPrinciples();
 
-      expect(principles).toHaveLength(7);
-      expect(new Set(principles.map(({ id }) => id)).size).toBe(7);
-    }
-  );
-
-  it('keeps the same ids and hints in every language', () => {
-    const [de, en] = [getDesignPrinciples('de'), getDesignPrinciples('en')];
-
-    expect(de.map(({ id }) => id)).toEqual(en.map(({ id }) => id));
-    expect(de.map(({ hint }) => Boolean(hint))).toEqual(
-      en.map(({ hint }) => Boolean(hint))
-    );
+    expect(principles).toHaveLength(7);
+    expect(new Set(principles.map(({ id }) => id)).size).toBe(7);
   });
 
-  it('starts every English title with "Design"', () => {
-    getDesignPrinciples('en').forEach(({ title }) =>
+  it('starts every title with "Design"', () => {
+    getDesignPrinciples().forEach(({ title }) =>
       expect(title).toMatch(/^Design /)
     );
   });
 
   it('joins title and description with a dash', () => {
-    expect(getDesignPrincipleText(getDesignPrinciple('context', 'en'))).toBe(
-      'Design in context — of the people, of the environment, of the brand'
-    );
-    expect(getDesignPrincipleText(getDesignPrinciple('context', 'de'))).toBe(
-      'Gestalte im Kontext — der Nutzer, der Umgebung, der Marke'
+    const principle = getDesignPrinciple('purpose');
+
+    expect(getDesignPrincipleText(principle)).toBe(
+      'Design purposive — serve a clear goal, action or specific intent'
     );
   });
 
   it('falls back to the full text when a principle has no hint', () => {
-    expect(getDesignPrincipleHint('system', 'en')).toBe(
-      getDesignPrincipleText(getDesignPrinciple('system', 'en'))
+    expect(getDesignPrincipleHint('system')).toBe(
+      getDesignPrincipleText(getDesignPrinciple('system'))
     );
-    expect(getDesignPrincipleHint('context', 'en')).toContain('which brand');
+    expect(getDesignPrincipleHint('context')).toContain('which brand');
   });
 
   it('leaves the hint out of the API shape', () => {
-    expect(toDesignPrincipleApi(getDesignPrinciple('context', 'en'))).toEqual({
-      id: 'context',
-      title: 'Design in context',
-      description: 'of the people, of the environment, of the brand'
-    });
+    expect(
+      toDesignPrincipleApi(getDesignPrinciple('context'))
+    ).not.toHaveProperty('hint');
   });
 });

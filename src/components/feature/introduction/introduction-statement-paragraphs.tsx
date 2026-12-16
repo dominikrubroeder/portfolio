@@ -45,7 +45,13 @@ function TermText({
   );
 }
 
-function BoldText({ text, phrases = [] }: { text: string; phrases?: string[] }) {
+function BoldText({
+  text,
+  phrases = []
+}: {
+  text: string;
+  phrases?: string[];
+}) {
   const match = phrases
     .map((phrase) => ({ phrase, index: text.indexOf(phrase) }))
     .filter(({ index }) => index >= 0)
@@ -141,7 +147,7 @@ export function IntroductionStatementParagraphs({
           <Blockquote
             key={paragraph.quote}
             author={
-              paragraph.authorHref ? (
+              paragraph.authorHref && paragraph.author ? (
                 <ExternalLink href={paragraph.authorHref}>
                   {paragraph.author}
                 </ExternalLink>

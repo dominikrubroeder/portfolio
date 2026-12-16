@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 
 import { getImageProps } from 'next/image';
 
-import { getLocale, getTranslations } from 'next-intl/server';
 import { preload } from 'react-dom';
 
 import { Blockquote } from '@/components/ui/blockquote';
@@ -14,52 +13,42 @@ import {
   getParagraphsText,
   getProject,
   getProjectImageSize,
-  getProjects,
   getProjectsHeroBlockquote,
   getProjectsHeroHighlight,
   HERO_PROJECT_TITLE,
-  ProjectCard
+  ProjectCard,
+  projects
 } from '@/components/feature/selected-works';
 import { Ul } from '@/components/feature/typography';
 
-import { getPathname } from '@/i18n/navigation';
 import { ROUTING_PUBLIC_DOMAIN } from '@/lib/routing';
 import { getWorksListJsonLd, JsonLd, seoTitle } from '@/lib/seo';
 import { pageAlternates } from '@/lib/seo/alternates';
 import { pageOpenGraph } from '@/lib/seo/open-graph';
 
-import type { Locale } from 'next-intl';
-
 export const instant = false;
 
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const t = await getTranslations('Metadata');
-  const title = t('selectedWorks.title');
-  const description = t('selectedWorks.description');
+const TITLE = 'Selected works';
+const DESCRIPTION =
+  'My project contribution and responsible fields from 2021 – 2026';
 
-  return {
-    title,
-    description,
-    alternates: pageAlternates('/selected-works', locale),
-    openGraph: pageOpenGraph({
-      href: '/selected-works',
-      locale,
-      title: seoTitle(title),
-      description,
-      imageAlt: t('profileImageAlt')
-    })
-  };
-}
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: pageAlternates('/selected-works'),
+  openGraph: pageOpenGraph({
+    href: '/selected-works',
+    title: seoTitle(TITLE),
+    description: DESCRIPTION,
+    imageAlt: 'Profile image Dominik Rubröder'
+  })
+};
 
 // The images render inside client reveal wrappers, so `preload` on <Image>
 // emits no <link> in the server HTML. Preload the hero image here; the list
 // images sit below the fold and load lazily.
-function preloadHeroImage(locale: Locale) {
-  const image = getProject({
-    title: HERO_PROJECT_TITLE,
-    locale
-  })?.previewImage;
+function preloadHeroImage() {
+  const image = getProject(HERO_PROJECT_TITLE)?.previewImage;
 
   if (!image) return;
 
@@ -77,29 +66,23 @@ function preloadHeroImage(locale: Locale) {
   });
 }
 
-export default async function SelectedWorksPage() {
-  const locale = await getLocale();
-  const t = await getTranslations('Metadata');
-  const projects = getProjects(locale);
-  const projectsHeroHighlight = getProjectsHeroHighlight(locale);
+export default function SelectedWorksPage() {
+  const projectsHeroHighlight = getProjectsHeroHighlight();
 
-  preloadHeroImage(locale);
+  preloadHeroImage();
 
-  const heroProject = getProject({ title: HERO_PROJECT_TITLE, locale });
+  const heroProject = getProject(HERO_PROJECT_TITLE);
   const listProjects = projects.filter(
     (project) => project.title !== heroProject?.title
   );
-
-  const title = t('selectedWorks.title');
 
   return (
     <>
       <JsonLd
         data={getWorksListJsonLd({
-          url: `${ROUTING_PUBLIC_DOMAIN}${getPathname({ href: '/selected-works', locale })}`,
-          locale,
-          name: seoTitle(title),
-          description: t('selectedWorks.description'),
+          url: `${ROUTING_PUBLIC_DOMAIN}/selected-works`,
+          name: seoTitle(TITLE),
+          description: DESCRIPTION,
           works: [...(heroProject ? [heroProject] : []), ...listProjects].map(
             (project) => ({
               name: project.title,
@@ -111,19 +94,18 @@ export default async function SelectedWorksPage() {
       />
 
       <PageTemplate
-        h1={t('selectedWorks.title')}
-        heroDescription={getProjectsHeroBlockquote(locale).map(
-          (sentence, index) =>
-            sentence === projectsHeroHighlight ? (
-              <Blockquote
-                key={`project-blockquote-sentence-${index}`}
-                className="my-3"
-              >
-                {sentence}
-              </Blockquote>
-            ) : (
-              <p key={`project-blockquote-sentence-${index}`}>{sentence}</p>
-            )
+        h1={TITLE}
+        heroDescription={getProjectsHeroBlockquote().map((sentence, index) =>
+          sentence === projectsHeroHighlight ? (
+            <Blockquote
+              key={`project-blockquote-sentence-${index}`}
+              className="my-3"
+            >
+              {sentence}
+            </Blockquote>
+          ) : (
+            <p key={`project-blockquote-sentence-${index}`}>{sentence}</p>
+          )
         )}
       >
         <Divider />

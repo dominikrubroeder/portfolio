@@ -1,12 +1,11 @@
 import type { StaticImageData } from 'next/image';
 
-import { getProjects } from './selected-works-translations';
+import { projects } from './selected-works-data';
 
 import type {
   ProjectParagraph,
   ProjectResponsibility
 } from './selected-works-types';
-import type { Locale } from 'next-intl';
 
 // Rendered width of a preview image. Next.js builds the `srcset` from it.
 const PROJECT_IMAGE_WIDTH = 1920;
@@ -25,14 +24,8 @@ export function getProjectImageSize(image: StaticImageData) {
   };
 }
 
-export function getProject({
-  title,
-  locale
-}: {
-  title: string;
-  locale: Locale;
-}) {
-  return getProjects(locale).find((project) => project.title === title);
+export function getProject(title: string) {
+  return projects.find((project) => project.title === title);
 }
 
 // Paragraphs as one plain text, separated by a blank line.

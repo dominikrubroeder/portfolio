@@ -7,6 +7,5 @@ export type { BrandLogoName } from './brand-logo-registry';
 
 export * from './brand-types';
 export * from './brand-api';
-export * from './brand-group-labels';
 export * from './brand-groups';
 export { BrandGroupList } from './brand-group-list';

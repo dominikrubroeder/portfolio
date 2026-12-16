@@ -1,10 +1,8 @@
 import Image from 'next/image';
-
-import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 
 import { Tooltip } from '@/components/ui/tooltip';
 
-import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 
 // Wireframe draws the photo as a hand-cut blob (`--sketch-blob-radius`, like the
@@ -23,13 +21,11 @@ export function Avatar({
   as?: 'Image' | 'Link';
   className?: string;
 }) {
-  const t = useTranslations('Avatar');
-
   if (as === 'Image')
     return (
       <Image
         src="/avatar.jpg"
-        alt={t('alt')}
+        alt="Image of Dominik Rubröder"
         width={width}
         height={height}
         className={cn(AVATAR_IMAGE_CLASS, className)}
@@ -40,19 +36,19 @@ export function Avatar({
 
   return (
     <Tooltip
-      content={t('goToIntroduction')}
+      content="Go to Introduction"
       side="bottom"
       render={
         <Link
           href="/"
           className="shrink-0 interactive hover:scale-[1.06] active:scale-[0.98] motion-safe:transition"
-          aria-label={t('goToIntroduction')}
+          aria-label="Go to Introduction"
         />
       }
     >
       <Image
         src="/avatar.jpg"
-        alt={t('alt')}
+        alt="Image of Dominik Rubröder"
         width={width}
         height={height}
         className={cn(AVATAR_IMAGE_CLASS, className)}

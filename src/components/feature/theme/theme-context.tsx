@@ -25,8 +25,8 @@ function ThemeSystemAppearanceSync() {
 }
 
 /**
- * Restores the saved settings after hydration and after a language switch, which resets the
- * attributes of <html>; the layout effect puts them back before the browser paints. It renders
+ * Restores the saved settings after hydration; the layout effect applies
+ * them before the browser paints. It renders
  * `children` unchanged, so no setting change ever re-renders the page tree through this component.
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {

@@ -1,10 +1,9 @@
-import type { ComponentProps, ReactElement, ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { cloneElement } from 'react';
 
-import NextLink from 'next/link';
+import Link from 'next/link';
 
 import { ArrowUpRightIcon } from '@heroicons/react/16/solid';
-import { useTranslations } from 'next-intl';
 
 import type { ButtonProps } from '@/components/ui/button';
 import {
@@ -15,7 +14,6 @@ import {
 } from '@/components/ui/button';
 import { Tooltip } from '@/components/ui/tooltip';
 
-import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 
 export function Button({
@@ -31,12 +29,8 @@ export function Button({
   iconOnly,
   label,
   prefetch,
-  localized = true,
-  locale,
   ...rest
 }: ButtonProps) {
-  const t = useTranslations('Ui');
-
   const classNames = cn(
     'interactive select-none group [&>svg]:shrink-0 [html[data-theme=wireframe][data-theme-color=foreground]_&>svg]:text-current decoration-none relative inline-flex shrink-0 items-center justify-center motion-safe:transition-[color,background-color,border-radius,scale] motion-safe:duration-300 motion-safe:ease-interactive',
     variant.includes('contained') &&
@@ -83,9 +77,9 @@ export function Button({
   const email = isMail ? extractEmail({ input: href }) : undefined;
   const phoneNumber = isPhone ? extractPhoneNumber({ input: href }) : undefined;
   const contactLabel = isMail
-    ? t('writeEmail', { email: email ?? '' })
+    ? `Write email to ${email ?? ''}`
     : isPhone
-      ? t('call', { phone: phoneNumber ?? '' })
+      ? `Call ${phoneNumber ?? ''}`
       : undefined;
 
   // Icon-only: `label` is the accessible name and the tooltip text. Buttons
@@ -143,9 +137,7 @@ export function Button({
         {...rest}
         href={href}
         aria-label={
-          iconLabel
-            ? t('opensInNewTabLabel', { label: iconLabel })
-            : rest['aria-label']
+          iconLabel ? `${iconLabel} (opens in a new tab)` : rest['aria-label']
         }
         target="_blank"
         rel={rest.rel ?? 'noopener noreferrer'}
@@ -154,33 +146,20 @@ export function Button({
       <>
         {children}
         {!hideExternalIndicator && !customIcon && <ArrowUpRightIcon />}
-        {!iconOnly && <span className="sr-only"> {t('opensInNewTab')}</span>}
+        {!iconOnly && <span className="sr-only"> (opens in a new tab)</span>}
       </>
     );
 
   if (href)
     return compose(
-      localized ? (
-        <Link
-          {...rest}
-          // Typed to the known routes; any other path passes through unchanged.
-          href={href as ComponentProps<typeof Link>['href']}
-          locale={locale}
-          prefetch={prefetch}
-          aria-label={iconLabel ?? rest['aria-label']}
-          target={target}
-          className={classNames}
-        />
-      ) : (
-        <NextLink
-          {...rest}
-          href={href}
-          prefetch={prefetch}
-          aria-label={iconLabel ?? rest['aria-label']}
-          target={target}
-          className={classNames}
-        />
-      ),
+      <Link
+        {...rest}
+        href={href}
+        prefetch={prefetch}
+        aria-label={iconLabel ?? rest['aria-label']}
+        target={target}
+        className={classNames}
+      />,
       children
     );
 

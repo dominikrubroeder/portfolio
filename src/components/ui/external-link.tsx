@@ -1,7 +1,6 @@
 import type { ComponentProps } from 'react';
 
 import { ArrowUpRightIcon } from '@heroicons/react/16/solid';
-import { useTranslations } from 'next-intl';
 
 import { cn } from '@/lib/utils';
 
@@ -20,8 +19,6 @@ export function ExternalLink({
   showExternalIndicator?: boolean;
   children: string;
 } & Omit<ComponentProps<'a'>, 'href' | 'children' | 'color'>) {
-  const t = useTranslations('Ui');
-
   // The last word and the icon stay together, so the icon never wraps alone.
   const lastWordStart = children.lastIndexOf(' ') + 1;
 
@@ -56,7 +53,7 @@ export function ExternalLink({
         )}
       </span>
 
-      <span className="sr-only"> {t('opensInNewTab')}</span>
+      <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
 }

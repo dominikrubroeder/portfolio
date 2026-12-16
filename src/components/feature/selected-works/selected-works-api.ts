@@ -6,11 +6,10 @@ import {
   getProjectsHeroBlockquote,
   HERO_PROJECT_TITLE
 } from './selected-works-content';
+import { projects } from './selected-works-data';
 import { getParagraphsText } from './selected-works-helper';
-import { getProjects } from './selected-works-translations';
 
 import type { Project, ProjectResponsibility } from './selected-works-types';
-import type { Locale } from 'next-intl';
 
 type ResponsibilityApi = {
   text: string;
@@ -58,8 +57,7 @@ const toProjectApi = (project: Project) => ({
   })
 });
 
-export function buildSelectedWorksApi(locale: Locale) {
-  const projects = getProjects(locale);
+export function buildSelectedWorksApi() {
   const hero = projects.filter(
     (project) => project.title === HERO_PROJECT_TITLE
   );
@@ -68,7 +66,7 @@ export function buildSelectedWorksApi(locale: Locale) {
   );
 
   return {
-    intro: getProjectsHeroBlockquote(locale),
+    intro: getProjectsHeroBlockquote(),
     projects: [...hero, ...others].map(toProjectApi)
   };
 }

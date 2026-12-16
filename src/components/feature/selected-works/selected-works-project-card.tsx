@@ -1,7 +1,5 @@
 import Image from 'next/image';
 
-import { useTranslations } from 'next-intl';
-
 import { Animate } from '@/components/ui/animate';
 import { Button } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
@@ -25,6 +23,11 @@ import { ProjectStackDrawer } from './selected-works-stack-drawer';
 
 import type { Project, ProjectCardVariant } from './selected-works-types';
 
+const STACK_COPY = {
+  tools: { title: 'Tools & Resources', close: 'Close tools and resources' },
+  technologies: { title: 'Technologies', close: 'Close technologies' }
+};
+
 // Project card of `/selected-works`. `hero` is the full-bleed `bg-primary` band
 // with the featured project, `list` is the quiet card of the other projects.
 export function ProjectCard({
@@ -34,15 +37,14 @@ export function ProjectCard({
   project: Project;
   variant?: ProjectCardVariant;
 }) {
-  const t = useTranslations('SelectedWorks');
   const isHero = variant === 'hero';
-  const openLabel = t('openProject', { title: project.title });
+  const openLabel = `Open ${project.title} in a new tab`;
 
   // The preview (or the logo) is an image-only link, so a tooltip names its action.
   const visual = project.previewImage ? (
     <Image
       src={project.previewImage}
-      alt={t('previewAlt', { title: project.title })}
+      alt={`${project.title} preview image`}
       {...getProjectImageSize(project.previewImage)}
       className="block w-full"
       draggable={false}
@@ -97,7 +99,7 @@ export function ProjectCard({
 
   const responsibilities = project.responsibilities?.length ? (
     <Ul
-      headline={t('responsibleFields')}
+      headline="Responsible fields"
       listStyle="disc"
       className={isHero ? 'text-primary-foreground' : 'text-foreground'}
       headlineClassName={isHero ? 'text-primary-foreground' : undefined}
@@ -119,7 +121,7 @@ export function ProjectCard({
         variant={isHero ? 'contained-white' : 'text-primary'}
         href={project.url}
       >
-        {t('view', { title: project.title })}
+        View {project.title}
       </Button>
     </div>
   );
@@ -136,10 +138,10 @@ export function ProjectCard({
       {project.timeframe && (
         // The value carries the emphasis.
         <dl className={cn('py-1', stack.length > 0 && 'pb-2')}>
-          <dt className="text-sm">{t('timeframe')}</dt>
+          <dt className="text-sm">Timeframe</dt>
           <dd className="font-semibold">
             {project.timeframe}
-            {project.isActive && ` – ${t('ongoing')}`}
+            {project.isActive && ` – $Present`}
           </dd>
         </dl>
       )}
@@ -147,10 +149,10 @@ export function ProjectCard({
       {stack.map(({ key, brands }) => (
         <div key={key} className="py-1">
           <ProjectStackDrawer
-            title={t(key)}
+            title={STACK_COPY[key].title}
             projectTitle={project.title}
-            projectSuffix={t('stack.of', { title: project.title })}
-            closeLabel={t(`stack.${key}.close`)}
+            projectSuffix={`of ${project.title}`}
+            closeLabel={STACK_COPY[key].close}
             onPrimary={isHero}
           >
             <BrandRowList brands={brands} />

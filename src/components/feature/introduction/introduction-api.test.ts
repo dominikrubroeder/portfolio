@@ -9,23 +9,15 @@ import { getAboutMe } from './introduction-about-me';
 import { buildIntroductionApi } from './introduction-api';
 import { getIntroductionStatements } from './introduction-content';
 
-const api = buildIntroductionApi('en');
+const api = buildIntroductionApi();
 
 describe('buildIntroductionApi', () => {
   it('carries the page copy unchanged', () => {
-    expect(api.statements).toEqual(getIntroductionStatements('en'));
-    expect(api.aboutMe).toEqual(getAboutMe('en'));
+    expect(api.statements).toEqual(getIntroductionStatements());
+    expect(api.aboutMe).toEqual(getAboutMe());
     expect(api.principles).toEqual(
-      getDesignPrinciples('en').map(toDesignPrincipleApi)
+      getDesignPrinciples().map(toDesignPrincipleApi)
     );
-  });
-
-  it('returns the German copy for the default locale', () => {
-    const de = buildIntroductionApi('de');
-
-    expect(de.statements).toEqual(getIntroductionStatements('de'));
-    expect(de.statements[0].text).not.toBe(api.statements[0].text);
-    expect(de.statements).toHaveLength(api.statements.length);
   });
 
   it('lists main and grouped tools and technologies', () => {

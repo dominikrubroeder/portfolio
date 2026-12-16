@@ -3,7 +3,6 @@
 import { useState } from 'react';
 
 import { ArrowsRightLeftIcon } from '@heroicons/react/24/outline';
-import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 
@@ -12,9 +11,13 @@ import { useThemeActions, useThemeSetting } from './theme-hooks';
 
 import type { BaseComponentProps } from '@/lib/types';
 
+const THEME_NAMES: Record<string, string> = {
+  default: 'Default',
+  wireframe: 'Wireframe'
+};
+
 /** The header button: each click selects the next theme with that theme's defaults. */
 export function ThemeSwitchButton({ className }: BaseComponentProps) {
-  const t = useTranslations('Theme');
   const theme = useThemeSetting('theme');
   const { setTheme } = useThemeActions();
   const [announcement, setAnnouncement] = useState('');
@@ -24,7 +27,7 @@ export function ThemeSwitchButton({ className }: BaseComponentProps) {
 
   const handleClick = () => {
     setTheme(getThemeOption(next.id));
-    setAnnouncement(`${t('labels.theme')}: ${t(`themes.${next.id}`)}`);
+    setAnnouncement(`Theme: ${THEME_NAMES[next.id]}`);
   };
 
   return (
@@ -33,7 +36,7 @@ export function ThemeSwitchButton({ className }: BaseComponentProps) {
         variant="ghost-foreground"
         iconOnly
         className={className}
-        label={t('switch', { theme: t(`themes.${next.id}`) })}
+        label={`Switch to ${THEME_NAMES[next.id]} theme`}
         onClick={handleClick}
       >
         <ArrowsRightLeftIcon className="size-5 stroke-2" aria-hidden />

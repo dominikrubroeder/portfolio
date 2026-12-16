@@ -1,5 +1,3 @@
-import { useTranslations } from 'next-intl';
-
 import { BrandLink } from '@/components/feature/brand';
 import { socials } from '@/components/feature/socials';
 
@@ -10,7 +8,6 @@ import type { BaseComponentProps } from '@/lib/types';
 export function ButtonLinkedin({
   className
 }: Pick<BaseComponentProps, 'className'>) {
-  const t = useTranslations('ProfileLinks');
   const linkedin = socials.find((social) => social.name === 'LinkedIn');
 
   if (!linkedin) return null;
@@ -19,7 +16,7 @@ export function ButtonLinkedin({
     <BrandLink
       brand={linkedin}
       href="https://www.linkedin.com/in/dominik-rubröder-49a63817b"
-      label={t('linkedin')}
+      label="Open my LinkedIn profile"
       size="small"
       className={cn(className)}
     />

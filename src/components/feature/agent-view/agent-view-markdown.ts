@@ -1,4 +1,3 @@
-import { getBrandGroupLabel } from '@/components/feature/brand';
 import type { Brand } from '@/components/feature/brand';
 import { getDesignPrinciples } from '@/components/feature/design-principles';
 import { footerCertifications } from '@/components/feature/footer';
@@ -9,11 +8,11 @@ import {
 } from '@/components/feature/introduction';
 import type { IntroductionParagraph } from '@/components/feature/introduction';
 import {
-  getProjects,
   getProjectsHeroBlockquote,
   getParagraphsMarkdown,
   getResponsibilityMarkdown,
-  HERO_PROJECT_TITLE
+  HERO_PROJECT_TITLE,
+  projects
 } from '@/components/feature/selected-works';
 import { socials } from '@/components/feature/socials';
 import {
@@ -24,47 +23,24 @@ import { mainTools, moreTools } from '@/components/feature/tools';
 
 import { ROUTING_PUBLIC_DOMAIN } from '@/lib/routing';
 
-import type { Locale } from 'next-intl';
-
 const PROFILE_LINK_NAMES = ['GitHub', 'LinkedIn'];
 
-const LABELS: Record<Locale, Record<string, string>> = {
-  de: {
-    back: 'Zurück zur Website',
-    introduction: 'Vorstellung',
-    aboutMe: 'Über mich',
-    principles: 'Prinzipien',
-    mainTools: 'Wichtigste Tools',
-    mainTechnologies: 'Wichtigste Technologien',
-    moreTools: 'Weitere Tools',
-    moreTechnologies: 'Weitere Technologien',
-    ongoing: 'heute',
-    tools: 'Tools & Ressourcen',
-    technologies: 'Technologien',
-    fields: 'Verantwortungsbereiche',
-    selectedWorks: 'Ausgewählte Projekte',
-    certifications: 'Zertifikate'
-  },
-  en: {
-    back: 'Back to the site',
-    introduction: 'Introduction',
-    aboutMe: 'About me',
-    principles: 'Principles',
-    mainTools: 'Main tools',
-    mainTechnologies: 'Main technologies',
-    moreTools: 'More tools',
-    moreTechnologies: 'More technologies',
-    ongoing: 'Present',
-    tools: 'Tools & Resources',
-    technologies: 'Technologies',
-    fields: 'Fields',
-    selectedWorks: 'Selected works',
-    certifications: 'Certifications'
-  }
+const LABELS = {
+  back: 'Back to the site',
+  introduction: 'Introduction',
+  aboutMe: 'About me',
+  principles: 'Principles',
+  mainTools: 'Main tools',
+  mainTechnologies: 'Main technologies',
+  moreTools: 'More tools',
+  moreTechnologies: 'More technologies',
+  ongoing: 'Present',
+  tools: 'Tools & Resources',
+  technologies: 'Technologies',
+  fields: 'Fields',
+  selectedWorks: 'Selected works',
+  certifications: 'Certifications'
 };
-
-const viewProject = (locale: Locale, title: string) =>
-  locale === 'de' ? `${title} ansehen` : `View ${title}`;
 
 const absolute = (href: string) =>
   href.startsWith('/') ? `${ROUTING_PUBLIC_DOMAIN}${href}` : href;
@@ -77,20 +53,15 @@ const brandList = (brands: Brand[]) =>
   list(brands.map((brand) => link(brand.name, brand.href)));
 
 const groupedBrands = (
-  groups: { group: string; children: Brand[] }[],
-  locale: Locale
+  groups: { group: string; children: Brand[] }[]
 ): string[] =>
   groups
-    .map(({ group, children }) => ({
-      label: getBrandGroupLabel(group, locale),
-      children
-    }))
-    .sort((a, b) => a.label.localeCompare(b.label, locale))
+    .toSorted((a, b) => a.group.localeCompare(b.group, 'en'))
     .map(
-      ({ label, children }) =>
-        `#### ${label}\n\n${brandList(
-          children.slice().sort((a, b) => a.name.localeCompare(b.name))
-        )}`
+      ({ group, children }) =>
+        `#### ${group}
+
+${brandList(children.toSorted((a, b) => a.name.localeCompare(b.name)))}`
     );
 
 // A marked term keeps its tooltip text in the markdown: "term (hint)".
@@ -105,6 +76,8 @@ const paragraphMarkdown = (
   terms?: Record<string, string>
 ): string => {
   if (typeof paragraph === 'string') return termMarkdown(paragraph, terms);
+
+  if ('text' in paragraph) return termMarkdown(paragraph.text, terms);
 
   if ('list' in paragraph) {
     return list(
@@ -126,22 +99,22 @@ const paragraphMarkdown = (
   ].join('\n');
 };
 
-const principlesMarkdown = (locale: Locale) =>
-  `### ${LABELS[locale].principles}\n\n${getDesignPrinciples(locale)
+const principlesMarkdown = () =>
+  `### ${LABELS.principles}\n\n${getDesignPrinciples()
     .map(
       ({ title, description }, index) =>
         `${index + 1}. **${title}** — ${description}`
     )
     .join('\n')}`;
 
-const aboutMeMarkdown = (locale: Locale) =>
-  `### ${LABELS[locale].aboutMe}\n\n${getAboutMe(locale)
+const aboutMeMarkdown = () =>
+  `### ${LABELS.aboutMe}\n\n${getAboutMe()
     .map((paragraph) => paragraphMarkdown(paragraph))
     .join('\n\n')}`;
 
-const introductionSection = (locale: Locale): string[] => [
-  `## ${LABELS[locale].introduction}`,
-  ...getIntroductionStatements(locale).flatMap(
+const introductionSection = (): string[] => [
+  `## ${LABELS.introduction}`,
+  ...getIntroductionStatements().flatMap(
     ({ text, paragraphs, terms }, index) => [
       [
         `### ${text}`,
@@ -151,25 +124,22 @@ const introductionSection = (locale: Locale): string[] => [
       ].join('\n\n'),
       // Same order as the page: "About me" follows the hero statement, and the
       // principles follow the second statement.
-      ...(index === 0 ? [aboutMeMarkdown(locale)] : []),
-      ...(index === 1 ? [principlesMarkdown(locale)] : [])
+      ...(index === 0 ? [aboutMeMarkdown()] : []),
+      ...(index === 1 ? [principlesMarkdown()] : [])
     ]
   ),
-  `### ${LABELS[locale].mainTools}\n\n${brandList(mainTools)}`,
-  `### ${LABELS[locale].mainTechnologies}\n\n${brandList(mainTechnologies)}`,
-  `### ${LABELS[locale].moreTools}`,
-  ...groupedBrands(moreTools, locale),
-  `### ${LABELS[locale].moreTechnologies}`,
-  ...groupedBrands(moreTechnologies, locale)
+  `### ${LABELS.mainTools}\n\n${brandList(mainTools)}`,
+  `### ${LABELS.mainTechnologies}\n\n${brandList(mainTechnologies)}`,
+  `### ${LABELS.moreTools}`,
+  ...groupedBrands(moreTools),
+  `### ${LABELS.moreTechnologies}`,
+  ...groupedBrands(moreTechnologies)
 ];
 
-const projectSection = (
-  project: ReturnType<typeof getProjects>[number],
-  locale: Locale
-): string => {
+const projectSection = (project: (typeof projects)[number]): string => {
   const meta = [
     project.timeframe,
-    project.isActive ? LABELS[locale].ongoing : undefined
+    project.isActive ? LABELS.ongoing : undefined
   ]
     .filter(Boolean)
     .join(' – ');
@@ -180,49 +150,46 @@ const projectSection = (
     getParagraphsMarkdown(project.description),
     ...(['tools', 'technologies'] as const).map((key) =>
       project[key]?.length
-        ? `${LABELS[locale][key]}: ${project[key].map(({ name }) => name).join(', ')}`
+        ? `${LABELS[key]}: ${project[key].map(({ name }) => name).join(', ')}`
         : undefined
     ),
     project.responsibilities?.length
-      ? `${LABELS[locale].fields}:\n\n${list(project.responsibilities.map(getResponsibilityMarkdown))}`
+      ? `${LABELS.fields}:\n\n${list(project.responsibilities.map(getResponsibilityMarkdown))}`
       : undefined,
-    project.url
-      ? link(viewProject(locale, project.title), project.url)
-      : undefined,
+    project.url ? link(`View ${project.title}`, project.url) : undefined,
     getParagraphsMarkdown(project.notes)
   ]
     .filter(Boolean)
     .join('\n\n');
 };
 
-const selectedWorksSection = (locale: Locale): string[] => {
-  const projects = getProjects(locale);
+const selectedWorksSection = (): string[] => {
   const hero = projects.find((project) => project.title === HERO_PROJECT_TITLE);
   const others = projects.filter(
     (project) => project.title !== HERO_PROJECT_TITLE
   );
 
   return [
-    `## ${LABELS[locale].selectedWorks}`,
-    `> ${getProjectsHeroBlockquote(locale)}`,
+    `## ${LABELS.selectedWorks}`,
+    `> ${getProjectsHeroBlockquote()}`,
     ...[...(hero ? [hero] : []), ...others].map((project) =>
-      projectSection(project, locale)
+      projectSection(project)
     )
   ];
 };
 
-export function buildAgentViewMarkdown(locale: Locale): string {
+export function buildAgentViewMarkdown(): string {
   const profileLinks = socials.filter((social) =>
     PROFILE_LINK_NAMES.includes(social.name)
   );
 
   const blocks = [
     `# ${headerIdentity.name}, ${headerIdentity.role}`,
-    link(LABELS[locale].back, locale === 'de' ? '/' : `/${locale}`),
+    link(LABELS.back, '/'),
     brandList(profileLinks),
-    ...introductionSection(locale),
-    ...selectedWorksSection(locale),
-    `## ${LABELS[locale].certifications}`,
+    ...introductionSection(),
+    ...selectedWorksSection(),
+    `## ${LABELS.certifications}`,
     brandList(
       footerCertifications.map(({ name, href }) => ({ name, href }) as Brand)
     )

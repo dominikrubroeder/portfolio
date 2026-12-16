@@ -2,7 +2,6 @@
 
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import { CheckIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
-import { useTranslations } from 'next-intl';
 
 import type { ButtonProps } from '@/components/ui/button';
 import { Button } from '@/components/ui/button';
@@ -35,7 +34,6 @@ export function Select({
   align?: 'start' | 'center' | 'end';
   onValueChange?: (option: SelectOption) => void;
 }) {
-  const t = useTranslations('Ui');
   const selected = options.find(
     (option) => option.key === (value ?? initialValue)
   );
@@ -104,7 +102,7 @@ export function Select({
                   {option.isDefault && (
                     <span className="text-sm text-muted-foreground">
                       <span className="sr-only">, </span>
-                      {t('defaultTag')}
+                      Default
                     </span>
                   )}
                 </SelectPrimitive.Item>

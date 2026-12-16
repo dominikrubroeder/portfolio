@@ -4,7 +4,6 @@ import { useState } from 'react';
 import type { ComponentType } from 'react';
 
 import { MinusIcon, PlusIcon } from '@heroicons/react/16/solid';
-import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -38,7 +37,6 @@ export function BrandDrawer({
   closeLabel: string;
   loadList: () => Promise<{ default: ComponentType }>;
 }) {
-  const t = useTranslations('Brand');
   const [list, setList] = useState<{ List: ComponentType } | 'error' | null>(
     null
   );
@@ -83,7 +81,9 @@ export function BrandDrawer({
             <list.List />
           ) : (
             <p role="status">
-              {list === 'error' ? t('listError') : t('listLoading')}
+              {list === 'error'
+                ? 'The list did not load. Close this panel and open it again.'
+                : 'Loading list…'}
             </p>
           )}
         </DrawerBody>

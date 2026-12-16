@@ -1,10 +1,7 @@
-import { routing } from '@/i18n/routing';
 import { ROUTING_PUBLIC_DOMAIN } from '@/lib/routing';
-import { SEO_SITE_NAME } from '@/lib/seo/constants';
+import { SEO_LANGUAGE, SEO_SITE_NAME } from '@/lib/seo/constants';
 
 import { JSON_LD_KNOWS_ABOUT } from './constants';
-
-import type { Locale } from 'next-intl';
 
 const JOB_TITLE = 'UX Engineer';
 const WEBSITE_ID = `${ROUTING_PUBLIC_DOMAIN}/#website`;
@@ -20,7 +17,7 @@ export const getSiteJsonLd = (description: string) => ({
       url: ROUTING_PUBLIC_DOMAIN,
       name: `${SEO_SITE_NAME}, ${JOB_TITLE}`,
       description,
-      inLanguage: routing.locales,
+      inLanguage: SEO_LANGUAGE,
       author: { '@id': PERSON_ID }
     },
     {
@@ -58,27 +55,21 @@ export const getSiteJsonLd = (description: string) => ({
 });
 
 type PageData = {
-  /** Absolute URL of the page in its language. */
+  /** Absolute URL of the page. */
   url: string;
-  locale: Locale;
   name: string;
   description: string;
 };
 
-/** The home page as a profile page; each language is its own page. */
-export const getProfilePageJsonLd = ({
-  url,
-  locale,
-  name,
-  description
-}: PageData) => ({
+/** The home page as a profile page. */
+export const getProfilePageJsonLd = ({ url, name, description }: PageData) => ({
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
   '@id': `${url}#profilepage`,
   url,
   name,
   description,
-  inLanguage: locale,
+  inLanguage: SEO_LANGUAGE,
   dateCreated: '2024-01-15',
   isPartOf: { '@id': WEBSITE_ID },
   mainEntity: { '@id': PERSON_ID }
@@ -87,7 +78,6 @@ export const getProfilePageJsonLd = ({
 /** The projects of the selected works page, in the order the page shows them. */
 export const getWorksListJsonLd = ({
   url,
-  locale,
   name,
   description,
   works
@@ -100,7 +90,7 @@ export const getWorksListJsonLd = ({
   url,
   name,
   description,
-  inLanguage: locale,
+  inLanguage: SEO_LANGUAGE,
   isPartOf: { '@id': WEBSITE_ID },
   about: { '@id': PERSON_ID },
   mainEntity: {

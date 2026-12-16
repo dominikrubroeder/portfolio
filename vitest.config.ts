@@ -10,16 +10,11 @@ const dirname =
 
 export default defineConfig({
   resolve: {
-    alias: [
-      { find: '@/messages', replacement: path.join(dirname, 'messages') },
-      { find: '@', replacement: path.join(dirname, 'src') }
-    ]
+    alias: [{ find: '@', replacement: path.join(dirname, 'src') }]
   },
   test: {
     name: 'unit',
     environment: 'node',
-    include: ['src/**/*.test.ts'],
-    // next-intl imports `next/navigation` without extension; Vite has to resolve it.
-    server: { deps: { inline: ['next-intl'] } }
+    include: ['src/**/*.test.ts']
   }
 });
