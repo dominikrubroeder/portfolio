@@ -115,7 +115,7 @@ export default function SelectedWorksPage() {
         <Divider />
 
         <Container as="section" size="full-width">
-          <Ul className="space-y-10 sm:space-y-12">
+          <Ul listStyle="none" className="space-y-10 sm:space-y-12">
             {listProjects.map((project, index) => (
               // The dots divider sits inside the item, so the list holds items only.
               <li key={project.title} className="space-y-10 sm:space-y-12">

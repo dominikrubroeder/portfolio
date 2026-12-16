@@ -13,6 +13,7 @@ export function BrandList({
 }) {
   return (
     <Ul
+      listStyle="none"
       className={cn('mt-0 -ml-2.5 flex flex-wrap gap-x-3 gap-y-9', className)}
     >
       {brands.map((brand, index) => (

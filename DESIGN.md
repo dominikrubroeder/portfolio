@@ -470,6 +470,22 @@ inner pages).
 - **Divider** — the three-dot section break (`ui/divider`, formerly `DotsDivider`). `alignment` = `vertical` (default, stacked dots) | `horizontal` (dots in a row); `dots` = `1 | 3`;
   `animate={false}` turns the bounce off.
 
+### Unordered lists
+
+The default marker is a bar, 10 px wide and 4 px high (`w-2.5 h-1`, 1 px radius), in `primary`, centered on the first
+line, with the text 32 px in (`pl-8`). On a `bg-primary` band it takes `primary-foreground`. A nested list shows the bar
+outlined. Forced colors paint it `CanvasText`. It applies to every `ul` / `Ul`; layout lists opt out with `list-none` /
+`listStyle="none"`.
+
+### Ordered lists
+
+The number stays, in `primary` like the bar (not `primary-text`), semibold with tabular figures, over the same 10 × 4 px `primary` bar as the
+unordered list, both on the left edge; the text is 32 px in (`pl-8`), as in the unordered list. Nested numbers continue the
+parent's (1.1), bar outlined. `bg-primary` bands, forced colors and opting out work as for unordered lists.
+
+Both list types share their spacing: 16 px above and below (`my-4`), 8 px between items (`space-y-2`), line height
+1.75 rem (`leading-7`), text 32 px in. Nested lists start 8 px under the parent text with a 40 px indent.
+
 ### Feature (`src/components/feature`)
 
 Domain and feature components, one folder per feature: `header`, `footer`,
@@ -716,6 +732,8 @@ within 3 lines; detail belongs in the sections above.
 | 3.2.1            | `h1` is about 10 % smaller: `/ 8.4`, max `3.375rem` (was `/ 7.6`, `3.75rem`); statements keep their size                                                                                                                                                                                                                                                            | Owner decision.                                                                                                                   |
 | 3.2.1            | All four corner marks of the intro typewriter frame are filled `primary` dots, `rounded-full` (two were hollow)                                                                                                                                                                                                                                                     | Owner decision.                                                                                                                   |
 | 3.2.1            | English is the only language: `next-intl`, `messages/`, locale routing and `LanguageSwitcher` are removed. UI text sits in the components, long copy in modules next to the data. `/en/*`, `/ausgewaehlte-projekte` and `/projects` redirect to the English pages. Replaces the language decisions above                                                            | Owner decision.                                                                                                                   |
+| 3.2.1            | Unordered lists mark items with a 10 × 4 px `primary` bar instead of the native disc and circle; "About me" is one such list. Replaces the earlier disc list decision                                                                                                                                                                                               | Owner decision: a marker in the accent, the same in every list.                                                                   |
+| 3.2.1            | Ordered lists show the number in `primary` over the 10 × 4 px `primary` bar                                                                                                                                                                                                                                                                                         | Owner decision: matches the unordered list; the number stays because it carries the order.                                        |
 
 > When you make a lasting design decision, add a row: _version · decision · why_. Keep Decision and Why within 3 lines
 > each, and merge a row into an earlier one it supersedes.

@@ -121,11 +121,7 @@ export function IntroductionStatementParagraphs({
             <BoldText text={paragraph.text} phrases={paragraph.bold} />
           </p>
         ) : 'list' in paragraph ? (
-          <Ul
-            key={paragraph.list[0]}
-            listStyle="disc"
-            className="my-0 space-y-2"
-          >
+          <Ul key={paragraph.list[0]} className="my-0 space-y-2">
             {paragraph.list.map((item) => {
               const lead = paragraph.leads?.find((label) =>
                 item.startsWith(label)

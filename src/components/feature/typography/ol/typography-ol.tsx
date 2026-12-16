@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 export function Ol({
   headline,
   offsetLeft,
-  listStyle,
+  listStyle = 'decimal',
   className,
   children,
   ...rest
@@ -24,8 +24,7 @@ export function Ol({
         className={cn(
           'space-y-2 text-foreground',
           offsetLeft && 'pl-4',
-          listStyle === 'decimal' &&
-            'list-decimal pl-5 leading-7 [ol:not(.list-none)>li_&]:pl-9',
+          listStyle === 'decimal' && 'leading-7',
           listStyle === 'none' && 'list-none',
           className
         )}

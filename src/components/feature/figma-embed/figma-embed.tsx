@@ -17,8 +17,8 @@ export function FigmaEmbed() {
       />
 
       <figcaption className="mt-3 text-sm text-muted-foreground">
-        This Figma file shows insights into my own working style, making sure to
-        use Figma’s native features such as tokens, variables, modes and styles.
+        This Figma file shows insights into my own working style, the goal is to
+        have a tokenized, componentized and documented design system in place.
       </figcaption>
     </figure>
   );

@@ -76,12 +76,14 @@ describe('buildAgentViewMarkdown', () => {
   });
 
   it('lists the about me copy and the principles in page order', () => {
-    const [first] = getAboutMe();
+    const [first] = getAboutMe().flatMap((paragraph) =>
+      typeof paragraph !== 'string' && 'list' in paragraph ? paragraph.list : []
+    );
     const [principle] = getDesignPrinciples();
     const [hero, second, third] = getIntroductionStatements();
     const positions = [
       `### ${hero.text}`,
-      first as string,
+      `- ${first}`,
       `### ${second.text}`,
       principle.title,
       `### ${third.text}`

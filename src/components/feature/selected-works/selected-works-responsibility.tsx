@@ -44,7 +44,7 @@ export function ProjectResponsibilityItem({
       <ProjectResponsibilityText responsibility={responsibility} />
 
       {items?.length ? (
-        <Ul listStyle="disc" className="my-2">
+        <Ul>
           {items.map((item) => {
             const key = `${keyPrefix}-${getResponsibilityText(item)}`;
 

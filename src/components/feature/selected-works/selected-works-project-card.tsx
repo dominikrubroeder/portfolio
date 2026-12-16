@@ -100,7 +100,6 @@ export function ProjectCard({
   const responsibilities = project.responsibilities?.length ? (
     <Ul
       headline="Responsible fields"
-      listStyle="disc"
       className={isHero ? 'text-primary-foreground' : 'text-foreground'}
       headlineClassName={isHero ? 'text-primary-foreground' : undefined}
     >

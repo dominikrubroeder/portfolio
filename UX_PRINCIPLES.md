@@ -94,11 +94,11 @@ The home page lists the seven core design principles as a numbered list below th
 
 ### About me section
 
-The home page shows an "About me" section (`h2`, `getAboutMe` in `feature/introduction`) below the first statement and its actions, split from them and from the second statement by a `Divider`: a short personal story as plain paragraphs, without a quote. It is not an accordion and has no extra action. The same copy is in `/agent-view` (`### About me`, after the first statement) and in `/api/introduction` as `aboutMe`, in the same paragraph shape as statements (strings, `{ quote }` and `{ list, leads?, links? }`). A list item that starts with one of `leads` shows that lead-in bold (`b`); `/agent-view` writes it as `**…**`.
+The home page shows an "About me" section (`h2`, `getAboutMe` in `feature/introduction`) below the first statement and its actions, split from them and from the second statement by a `Divider`: a short personal story as one bullet list, without a quote. It is not an accordion and has no extra action. The same copy is in `/agent-view` (`### About me`, after the first statement) and in `/api/introduction` as `aboutMe`, in the same paragraph shape as statements (strings, `{ quote }` and `{ list, leads?, links? }`). A list item that starts with one of `leads` shows that lead-in bold (`b`); `/agent-view` writes it as `**…**`.
 
 ### Design system embed
 
-Below the principles, split by a `Divider`, the home page shows a "Designing my system" ("Mein System gestalten") section (`FigmaEmbed`, `feature/figma-embed`): Figma's embedded viewer with the portfolio's file. It loads by itself once the visitor scrolls near it (`loading="lazy"`), without a notice or button; Figma then receives the visitor's IP address and may set cookies. Over the viewer, scrolling and touch gestures move the Figma canvas; the page scrolls beside it. The frame is named for screen readers ("Portfolio design system in Figma") and the viewer can go full screen. A short note below the viewer says what the file shows (the working style: native Figma tokens, variables, modes and styles).
+Below the principles, split by a `Divider`, the home page shows a "Designing my system" section (`FigmaEmbed`, `feature/figma-embed`): Figma's embedded viewer with the portfolio's file. It loads by itself once the visitor scrolls near it (`loading="lazy"`), without a notice or button; Figma then receives the visitor's IP address and may set cookies. Over the viewer, scrolling and touch gestures move the Figma canvas; the page scrolls beside it. The frame is named for screen readers ("Portfolio design system in Figma") and the viewer can go full screen. A short note below the viewer says what the file shows (the working style, and the goal: a tokenized, componentized and documented design system).
 
 ### Statement sequence
 
@@ -190,7 +190,7 @@ A longer project description is split into short paragraphs. In the data, `descr
 
 Short metadata is always visible, never folded away. Each project card on `/selected-works` shows "Timeframe" as the first row below the call to action and notes: a small label over its value ("2024 – Present", plain text), left-aligned; the value stands out (DESIGN.md §5). Projects name no company.
 
-Every project with tools or technologies shows, below the timeframe row, one row per list: the headline "Tools & Resources" ("Tools & Ressourcen") or "Technologies" ("Technologien") with a plus on the right. The whole row is one button (inside the `h3`): a click or tap anywhere on the bar opens its drawer. The hover pill shows only on the headline or the plus, each hugging its content; the space between has the clickable cursor but no pill. Keyboard focus rings the whole row. Each row has its own drawer, titled like the row, with the project name below the title and one row per brand in a card (`BrandRowList`, as in the home page drawers), in data order; every row links to the product website in a new tab. The visible headline names the button; a hidden suffix adds the project ("Technologies of HD+"), so it needs no tooltip. A list without entries has no row. `/agent-view` prints the same two lines for every such project; the API always holds `tools` and `technologies`.
+Every project with tools or technologies shows, below the timeframe row, one row per list: the headline "Tools & Resources" or "Technologies" with a plus on the right. The whole row is one button (inside the `h3`): a click or tap anywhere on the bar opens its drawer. The hover pill shows only on the headline or the plus, each hugging its content; the space between has the clickable cursor but no pill. Keyboard focus rings the whole row. Each row has its own drawer, titled like the row, with the project name below the title and one row per brand in a card (`BrandRowList`, as in the home page drawers), in data order; every row links to the product website in a new tab. The visible headline names the button; a hidden suffix adds the project ("Technologies of HD+"), so it needs no tooltip. A list without entries has no row. `/agent-view` prints the same two lines for every such project; the API always holds `tools` and `technologies`.
 
 ### Drawer
 
@@ -219,7 +219,7 @@ Use `ExternalLink` for inline links to other sites. It is underlined, opens in a
 
 ### Nested lists
 
-An unordered list inside a list item shows outlined circles. A nested ordered list continues the parent number (1.1, 1.2, 2.1). Markers are native, so screen readers still announce a list. Use `Ul` / `Ol` or bare `ul` / `ol` inside an `li`; no extra class.
+An unordered list item is marked by a small `primary` bar; a nested unordered list shows it outlined. An ordered list item shows its number over the same bar; a nested ordered list continues the parent number (1.1, 1.2, 2.1). The list keeps its semantics, so screen readers still announce it. Use `Ul` / `Ol` or bare `ul` / `ol` inside an `li`; no extra class.
 
 ### Term
 

@@ -440,6 +440,38 @@
     @apply text-foreground;
   }
 
+  /* Default unordered list marker: a 10 × 4 px bar in `primary`, centered on the first line.
+     The empty string hides the native marker and keeps the list semantics (`list-style: none`
+     drops them in Safari). `list-none` opts out. */
+  ul:not(.list-none) > li {
+    @apply relative pl-8;
+    list-style-type: '';
+  }
+
+  ul:not(.list-none) > li::before {
+    @apply absolute left-0 h-1 w-2.5 rounded-[1px] bg-primary;
+    content: '';
+    top: calc(0.5lh - 0.125rem);
+
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
+  }
+
+  /* Nested: the same bar, outlined. */
+  ul:not(.list-none) > li > ul:not(.list-none) > li::before {
+    @apply border border-primary bg-transparent;
+  }
+
+  /* On a `primary` band the bar takes the text color, or it would disappear. */
+  .bg-primary ul:not(.list-none) > li::before {
+    @apply border-primary-foreground bg-primary-foreground;
+  }
+
+  .bg-primary ul:not(.list-none) > li > ul:not(.list-none) > li::before {
+    @apply bg-transparent;
+  }
+
   hr {
     @apply my-8;
   }
@@ -525,33 +557,18 @@
     @apply font-normal;
   }
 
-  ul {
-    @apply my-4 space-y-2;
-  }
-
+  ul,
   ol {
-    @apply list-decimal space-y-2 pl-6;
+    @apply my-4 space-y-2;
   }
 
   ul li {
     @apply text-foreground;
   }
 
-  ol ul {
-    @apply my-0 space-y-0 pl-4;
-  }
-
-  /* Unordered lists nested in a marked list mark items with an outlined circle.
-     Lists inside a marker-less list (`list-none`, e.g. the project list) are first level. */
-  ul:not(.list-none) > li > ul:not(.list-none) {
-    list-style-type: circle;
-  }
-
-  li > ul {
-    @apply pl-4;
-  }
-
-  /* Nested ordered lists continue the parent number: 1., 1.1, 1.2, 2., 2.1. */
+  /* Default ordered list marker: the number in `primary` over the unordered list's 10 × 4 px bar.
+     Nested lists continue the parent number (1., 1.1, 1.2, 2.) with the bar outlined.
+     `list-none` opts out. */
   ol {
     counter-reset: list-item-number;
   }
@@ -560,16 +577,52 @@
     counter-increment: list-item-number;
   }
 
-  ol > li::marker {
-    content: counters(list-item-number, '.') '. ';
+  ol:not(.list-none) > li {
+    @apply relative pl-8;
+    list-style-type: '';
   }
 
-  ol ol > li::marker {
-    content: counters(list-item-number, '.') ' ';
+  ol:not(.list-none) > li::before {
+    @apply absolute top-0 left-0 font-semibold text-primary tabular-nums;
+    content: counters(list-item-number, '.');
   }
 
-  li > ol {
-    @apply pl-9;
+  ol:not(.list-none) > li::after {
+    @apply absolute left-0 h-1 w-2.5 rounded-[1px] bg-primary;
+    content: '';
+    top: calc(1lh - 0.125rem);
+
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
+  }
+
+  /* Nested lists of both kinds sit the same: 8 px under the parent text, 40 px text indent (room for "1.1"). */
+  li > ul:not(.list-none),
+  li > ol:not(.list-none) {
+    @apply mt-2 mb-0;
+  }
+
+  li > ul:not(.list-none) > li,
+  li > ol:not(.list-none) > li {
+    @apply pl-10;
+  }
+
+  li > ol:not(.list-none) > li::after {
+    @apply border border-primary bg-transparent;
+  }
+
+  /* On a `primary` band number and bar take the text color, or they would disappear. */
+  .bg-primary ol:not(.list-none) > li::before {
+    @apply text-primary-foreground;
+  }
+
+  .bg-primary ol:not(.list-none) > li::after {
+    @apply border-primary-foreground bg-primary-foreground;
+  }
+
+  .bg-primary li > ol:not(.list-none) > li::after {
+    @apply bg-transparent;
   }
 
   b,

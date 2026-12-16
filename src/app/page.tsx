@@ -140,7 +140,7 @@ export default function IntroductionPage() {
         <h2>Design Principles</h2>
 
         <Animate>
-          <Ol>
+          <Ol className="my-0">
             {designPrinciples.map((principle) => (
               <li key={principle.id}>{getDesignPrincipleText(principle)}</li>
             ))}
