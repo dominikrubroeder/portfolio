@@ -5,7 +5,7 @@ import { Suspense } from 'react';
 
 import type { Metadata } from 'next';
 
-import { JetBrains_Mono, Outfit, Patrick_Hand } from 'next/font/google';
+import { Outfit, Patrick_Hand } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { locale as rootLocale } from 'next/root-params';
 
@@ -16,10 +16,6 @@ import { getLocale, getTranslations } from 'next-intl/server';
 
 import { ScrollToTop } from '@/components/ui/scroll-to-top';
 
-import {
-  EVENTS_WINTER_SCENE_ENABLED,
-  Snowfall
-} from '@/components/feature/events';
 import { Footer } from '@/components/feature/footer';
 import { Header } from '@/components/feature/header';
 import { IntroProvider } from '@/components/feature/intro';
@@ -38,14 +34,6 @@ const outfit = Outfit({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-outfit'
-});
-
-// Only inline code uses it: no preload, the browser fetches it when a `Code` renders.
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  display: 'swap',
-  preload: false,
-  variable: '--font-jetbrains-mono'
 });
 
 const patrickHand = Patrick_Hand({
@@ -99,8 +87,7 @@ export default async function RootLayout({
       className={cn(
         'scroll-smooth bg-background',
         outfit.variable,
-        patrickHand.variable,
-        jetbrainsMono.variable
+        patrickHand.variable
       )}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
@@ -118,8 +105,6 @@ export default async function RootLayout({
                 <Suspense>
                   <ScrollToTop />
                 </Suspense>
-
-                {EVENTS_WINTER_SCENE_ENABLED && <Snowfall />}
 
                 {children}
               </main>

@@ -13,30 +13,30 @@ export type ProjectResponsibility =
       items?: ProjectResponsibility[];
     };
 
+// One paragraph of project copy.
+// A link turns the first occurrence of its `label` in the text into a link.
+export type ProjectParagraph = {
+  text: string;
+  links?: { label: string; href: string }[];
+};
+
 export interface Project {
   title: string;
-  subline?: string;
   category: string[];
-  url: string;
+  // A project without a public page has no URL: no call to action and no preview link.
+  url?: string;
   isCurrent: boolean;
   isActive: boolean;
-  description: string;
+  description?: ProjectParagraph[];
   timeframe?: string;
-  logo: ReactNode | undefined;
-  role: string[] | undefined;
-  responsibilities: ProjectResponsibility[] | undefined;
-  tools: Brand[] | undefined;
-  technologies: Brand[] | undefined;
-  companies:
-    | {
-        href: string | undefined;
-        label: 'mediawave commerce GmbH' | 'Loy GmbH' | 'Private';
-      }[]
-    | undefined;
-  demoUrls: { label: string; src: string }[] | undefined;
+  logo?: ReactNode;
+  role?: string[];
+  responsibilities?: ProjectResponsibility[];
+  tools?: Brand[];
+  technologies?: Brand[];
+  demoUrls?: { label: string; src: string }[] | undefined;
   previewImage?: StaticImageData;
-  previewImageTimestamp?: string;
-  notes?: string;
+  notes?: ProjectParagraph[];
 }
 
 export type ProjectCardVariant = 'hero' | 'list';

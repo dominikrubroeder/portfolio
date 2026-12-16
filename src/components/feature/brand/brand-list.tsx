@@ -12,15 +12,12 @@ export function BrandList({
   className?: string;
 }) {
   return (
-    <Ul className={cn('-ml-2.5 flex flex-wrap gap-x-3 gap-y-9', className)}>
+    <Ul
+      className={cn('mt-0 -ml-2.5 flex flex-wrap gap-x-3 gap-y-9', className)}
+    >
       {brands.map((brand, index) => (
         <li key={`brand-link-${brand.name}-${index}`}>
-          <BrandLink
-            brandLogoId={`brand-link-${brand.name}-${index}`}
-            brand={brand}
-            labelPosition="bottom"
-            showLabel
-          />
+          <BrandLink brand={brand} labelPosition="bottom" showLabel />
         </li>
       ))}
     </Ul>

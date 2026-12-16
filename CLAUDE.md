@@ -26,7 +26,7 @@ Never sync with Figma on your own. This covers components, tokens, principles an
 
 # Browsing the app (agents)
 
-The typewriter intro covers the page for about 4 s and scroll reveals keep content hidden until it is in view. To inspect or screenshot the page at once, set `NEXT_PUBLIC_AGENT_MODE="true"` in `.env.local` (untracked, create it if missing) and restart `next dev`. Agent mode forces animations off before first paint, as the in-app animations switch does: no intro, every reveal in its final state, no transitions, no snowfall. Nothing is saved to the visitor's storage. Set it back to `false` or remove the line when done; editing `.env` (for example `touch .env`) makes a running dev server reload it, deleting `.env.local` alone does not.
+The typewriter intro covers the page for about 4 s and scroll reveals keep content hidden until it is in view. To inspect or screenshot the page at once, set `NEXT_PUBLIC_AGENT_MODE="true"` in `.env.local` (untracked, create it if missing) and restart `next dev`. Agent mode forces animations off before first paint, as the in-app animations switch does: no intro, every reveal in its final state, no transitions. Nothing is saved to the visitor's storage. Set it back to `false` or remove the line when done; editing `.env` (for example `touch .env`) makes a running dev server reload it, deleting `.env.local` alone does not.
 
 ## Reviewing animations (agents)
 

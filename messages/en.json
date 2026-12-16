@@ -5,7 +5,7 @@
     "profileImageAlt": "Profile image Dominik Rubröder",
     "selectedWorks": {
       "title": "Selected works",
-      "description": "My project contribution and responsible fields from 2016 – 2026"
+      "description": "My project contribution and responsible fields from 2021 – 2026"
     }
   },
   "Ui": {
@@ -13,16 +13,11 @@
     "opensInNewTabLabel": "{label} (opens in a new tab)",
     "writeEmail": "Write email to {email}",
     "call": "Call {phone}",
-    "defaultTag": "Default",
-    "closeDialog": "Close dialog",
-    "externalLinkTitle": "View {href}",
-    "externalLinkLabel": "Go to {href} in an external tab"
+    "defaultTag": "Default"
   },
   "Footer": {
     "agentView": "Agent view",
-    "language": "Language",
-    "santaCap": "Santa Claus cap:",
-    "santaCapLink": "Open the Santa cap icon on SVG Repo in a new tab"
+    "language": "Language"
   },
   "Navigation": {
     "selectedWorks": "Selected works",
@@ -41,12 +36,15 @@
   },
   "Brand": {
     "openWebsite": "Open {name} website",
-    "goExternal": "Go to external {name} website"
+    "listLoading": "Loading list…",
+    "listError": "The list did not load. Close this panel and open it again."
   },
   "Home": {
-    "principles": "Principles",
+    "aboutMe": "About me",
+    "principles": "Design Principles",
     "mainTools": "Main tools",
-    "mainTechnologies": "Main technologies"
+    "mainTechnologies": "Main technologies",
+    "designSystem": "Designing my system"
   },
   "Tools": {
     "open": "Open more tools",
@@ -61,39 +59,13 @@
     "close": "Close technologies"
   },
   "Theme": {
-    "open": "Open theme settings",
-    "close": "Close theme settings",
-    "title": "Theme settings",
-    "description": "Choose theme, appearance, color, font size, animations, radius and container width. Changes apply immediately.",
-    "sections": {
-      "base": "Base",
-      "typography": "Typography",
-      "animation": "Animation",
-      "border": "Border"
-    },
+    "switch": "Switch to {theme} theme",
     "labels": {
-      "theme": "Theme",
-      "appearance": "Appearance",
-      "color": "Color",
-      "fontSize": "Font size",
-      "animations": "Enable animations",
-      "radius": "Radius",
-      "containerWidth": "Container width",
-      "winter": "Winter scene"
-    },
-    "placeholders": {
-      "theme": "Select a theme",
-      "appearance": "Select an appearance",
-      "radius": "Select a radius"
+      "theme": "Theme"
     },
     "themes": {
       "default": "Default",
       "wireframe": "Wireframe"
-    },
-    "appearances": {
-      "light": "Light",
-      "dark": "Dark",
-      "system": "Auto"
     },
     "colors": {
       "foreground": "Set neutral accent color",
@@ -101,45 +73,20 @@
       "violett": "Set violet accent color",
       "orange": "Set orange accent color"
     },
-    "colorNames": {
-      "foreground": "Neutral",
-      "blue": "Blue",
-      "violett": "Violet",
-      "orange": "Orange"
-    },
-    "fontSizes": {
-      "sm": "Set small font size",
-      "md": "Set medium font size",
-      "lg": "Set large font size"
-    },
-    "fontSizeNames": {
-      "sm": "Small",
-      "md": "Medium",
-      "lg": "Large"
-    },
-    "radii": {
-      "none": "None",
-      "sm": "Small",
-      "md": "Medium",
-      "lg": "Large"
-    },
-    "containerWidths": {
-      "default": "Default",
-      "wide": "Wide",
-      "full": "Full"
-    },
     "on": "on",
     "off": "off"
   },
   "Intro": {
     "phrases": [
       "1 + 1 = 3",
+      "Intent leads to impact",
       "Connecting ...",
       "For the user!",
       "What you do today matters most.",
       "There are no coincidences.",
       "Setting everything up ...",
-      "Organizing ..."
+      "Organizing ...",
+      "Formatting ..."
     ]
   },
   "SelectedWorks": {
@@ -147,11 +94,27 @@
     "previewAlt": "{title} preview image",
     "view": "View {title}",
     "responsibleFields": "Responsible fields",
-    "ongoing": "Ongoing"
+    "ongoing": "Present",
+    "timeframe": "Timeframe",
+    "tools": "Tools & Resources",
+    "technologies": "Technologies",
+    "stack": {
+      "of": "of {title}",
+      "tools": {
+        "close": "Close tools and resources"
+      },
+      "technologies": {
+        "close": "Close technologies"
+      }
+    }
   },
   "NotFound": {
     "title": "Page not found",
     "description": "There is no page at this address.",
     "back": "Go to Introduction"
+  },
+  "FigmaEmbed": {
+    "title": "Portfolio design system in Figma",
+    "note": "This Figma file shows insights into my own working style, making sure to use Figma’s native features such as tokens, variables, modes and styles."
   }
 }

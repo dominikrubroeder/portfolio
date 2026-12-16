@@ -1,13 +1,17 @@
 import { projects } from './selected-works-data';
 
-import type { Project, ProjectResponsibility } from './selected-works-types';
+import type {
+  Project,
+  ProjectParagraph,
+  ProjectResponsibility
+} from './selected-works-types';
 import type { Locale } from 'next-intl';
 
 type ProjectTranslation = {
-  description?: string;
+  description?: ProjectParagraph[];
   timeframe?: string;
   responsibilities?: ProjectResponsibility[];
-  notes?: string;
+  notes?: ProjectParagraph[];
 };
 
 /**
@@ -19,109 +23,148 @@ export const translations: Partial<
   Record<Locale, Record<string, ProjectTranslation>>
 > = {
   de: {
-    'Weinmann & Schanz': {
-      description:
-        'Führender deutscher Großhändler für das Handwerk in den Bereichen Sanitär, Heizung und Klima (SHK) sowie Werkzeuge und Installationstechnik',
-      timeframe: 'Okt. 2026',
-      responsibilities: [
-        'Einen agentenbasierten Workflow für Design-System-Aufbau und Prototyping planen: Den Kunden befähigen, mit Claude Code, Codex oder dem nativen Figma-KI-Assistenten Ideen zu entwickeln und mit seiner eigenen UI in Figma zu prototypen',
+    'AI Cockpit': {
+      timeframe: 'September 2026',
+      description: [
         {
-          text: 'Diesen Prozess aus zwei Perspektiven betrachten:',
-          items: [
-            'Das Design System von Grund auf aufbauen',
-            'Das Design System aus einer bestehenden Codebasis aufbauen – per Reverse Engineering von Code nach Figma'
+          text: 'Das Zeitalter der Agenten ist da. Und mit ihm ihre Services, beispielsweise Agenten für individuelle Workflow-Szenarien, die einem oft kundenspezifischen Zweck dienen. Das AI Cockpit ist die Steuerzentrale für diese Services.'
+        },
+        {
+          text: 'Im Cockpit gestalte ich Flows, in denen Nutzer mit Produkt-, Sales- oder Beratungsagenten arbeiten.'
+        },
+        {
+          text: 'Ein weiterer großer Fokus ist ein ganzheitlicher Workflow: Der Kunde legt eine Idee mit spezifischem Kundenkontext an, und der Agent liefert passend zur Anfrage Vorschläge, um diese Idee zu untersuchen.'
+        },
+        {
+          text: 'Die übergreifende Aufgabe ist es, Nutzerführung, Begründung und Nachvollziehbarkeit der Agentenentscheidungen zu wahren und die Oberfläche trotz vieler dargestellter Informationen klar zu halten.'
+        }
+      ]
+    },
+    'Weinmann & Schanz': {
+      description: [
+        {
+          text: 'Der Kern ist ein ganzheitlicher, Agenten-unterstützter Prozess: Das Testen von Ideen in Figma und der Export in alle weiteren Touchpoints, wie beispielsweise das entsprechende Projektmanagement und Ticketing in Jira und der Export in Code.'
+        },
+        {
+          text: 'Hierbei ist das Problem, dass das Design System aktuell nur im Code existiert. Die Lösung: Reverse Engineering aus dem Code in Figma, um den Neugestaltungsaufwand so gering wie möglich zu halten.'
+        },
+        {
+          text: 'Das Design System wird agentenbasiert in Figma übersetzt und anschließend für Ideation und Prototyping bereitgestellt. Anschließend können diese Entwürfe sowohl in Jira als auch in den Code exportiert werden.'
+        }
+      ],
+      timeframe: 'Oktober 2026'
+    },
+    'Trachten Angermaier': {
+      description: [
+        {
+          text: 'Im Fokus war der Checkout. Drei klare Bestellabläufe mussten erstellt werden: Gast-Checkout, Checkout mit neuer Registrierung und der Checkout als bereits registrierter Kunde.'
+        },
+        {
+          text: 'Nach einer Recherche wurde klar, dass der Gast-Checkout die prominenteste Option sein musste, dafür mussten wir die Kundin erst überzeugen, denn ihre Anforderung war eigentlich, dass sich mehr Leute registrieren sollen.',
+          links: [
+            {
+              label: 'einer Recherche',
+              href: 'https://baymard.com/research-articles/make-guest-checkout-prominent'
+            }
+          ]
+        },
+        {
+          text: 'Aber warum? Der Wunsch war eigentlich, dass dadurch ein erhöhtes Bestellaufkommen entsteht und eine bessere Kundenbindung. An Warenkorbabbrüche oder frustrierte Nutzer durch unklare Benutzerführung, gedrängte Nutzerregistrierung oder Missverständnisse im Checkout-Flow wurde zuerst nicht gedacht.'
+        }
+      ],
+      timeframe: 'Oktober 2026 – Dezember 2026'
+    },
+    Trodat: {
+      description: [
+        {
+          text: "Wie gelingt es, die Designsprache und das Design System in Code zu übersetzen? Ein neues Format macht's möglich: DESIGN.md-Dateien.",
+          links: [
+            {
+              label: 'DESIGN.md-Dateien',
+              href: 'https://stitch.google.com/docs/design-md/overview'
+            }
+          ]
+        },
+        {
+          text: 'Sie beschreiben das Design System für Agenten, aber auch für die menschliche Überprüfung. Zudem beinhalten sie auch eine Änderungshistorie, welche optional der Datei hinzugefügt werden kann, um im Blick zu behalten, was, wann und wieso geändert worden ist. Neue Änderungen können dann noch zielgerichteter implementiert und alte Hürden gleich beachtet werden.'
+        },
+        {
+          text: 'Was passiert zudem mit dem Verhalten von Komponenten und ganzen Flows? Entweder man packt sie direkt mit in DESIGN.md oder alternativ wird eine UX_PRINCIPLES.md-Datei erstellt, die explizit das Verhalten und Muster des Produkts festhält.'
+        },
+        {
+          text: 'Benötigt wurden diese Änderungen für die agentische Gestaltung der PunchOut-Admin-Oberfläche im E-Commerce-Bereich für Trodat. Das Prototyping und Testing findet live im Code statt.'
+        }
+      ],
+      timeframe: 'September 2026',
+      notes: [
+        {
+          text: 'Hinweis: Die Admin-UI für den PunchOut-Prozess ist ein Trodat-internes System und nicht öffentlich zugänglich – daher kann ich keine Screenshots zeigen.'
+        },
+        {
+          text: 'Ein Beispiel für eine DESIGN.md-Datei oder eine UX_PRINCIPLES.md-Datei ist verlinkt.',
+          links: [
+            {
+              label: 'DESIGN.md-Datei',
+              href: 'https://github.com/dominikrubroeder/portfolio/blob/80052494d65bcebdda3fff144fa56525e38c440f/DESIGN.md'
+            },
+            {
+              label: 'UX_PRINCIPLES.md-Datei',
+              href: 'https://github.com/dominikrubroeder/portfolio/blob/80052494d65bcebdda3fff144fa56525e38c440f/UX_PRINCIPLES.md'
+            }
           ]
         }
       ]
     },
-    'Trachten Angermaier': {
-      description: 'Traditionelle bayerische Trachten seit 1948',
-      timeframe: 'Okt. 2026',
-      responsibilities: [
-        'Den Checkout-Flow in drei klare Checkout-Optionen neu strukturieren: Gast-Checkout, Checkout mit neuer Kontoerstellung und Checkout mit Konto-Login',
-        'Den Gast-Checkout zur auffälligsten Option machen, um Checkout-Abbrüche zu senken'
-      ]
-    },
-    Trodat: {
-      description: 'Stempel und Kennzeichnungslösungen',
-      timeframe: 'Sept. 2026',
-      responsibilities: [
-        'Eine Admin-UI für den PunchOut-Integrationsprozess mit spec-driven Engineering bauen',
-        'Ein `DESIGN.md`-Datei-Konzept etablieren: KI-Agenten bei generativer UI zur Nutzung des Design Systems und zur Designsprache der gesamten App anleiten. Designentscheidungen für Menschen und Agenten automatisch dokumentieren, dazu ein Entscheidungslog der Historie, damit die Umsetzung nachvollziehbar bleibt',
-        'Ein `UX_PRINCIPLES.md`-Datei-Konzept etablieren: KI-Agenten bei generativer UI darin anleiten, das Verhalten der gesamten App zu vereinheitlichen. Diese Prinzipien automatisch dokumentieren, damit sie app-weit verfügbar sind'
-      ],
-      notes:
-        'Hinweis: Die Admin-UI für den PunchOut-Prozess ist ein Trodat-internes System und nicht öffentlich zugänglich – deshalb kann ich keine Screenshots davon zeigen'
-    },
-    Uvex: {
-      description:
-        '„Protecting People“ – Die Mission der Marke Uvex mit ihrer Vision und ihren Produkten',
-      timeframe: '2025 – Mai 2026',
-      responsibilities: [
-        'Ein neues CMS-Komponentensystem in Storyblok planen und umsetzen'
-      ]
-    },
     sautershop: {
-      description:
-        'Hochwertige Holzbearbeitungswerkzeuge und Zubehör für DIY-Projekte',
-      timeframe: '2024 – Feb. 2026',
-      responsibilities: [
-        'Beratung beim Design eines 3D-Konfigurators in Figma',
-        'Das Headless-Frontend in Next.js mit Shopware, Storyblok, Meilisearch und React Instant Search bauen'
-      ]
+      description: [
+        {
+          text: 'Ein Redesign, ein Headless-Systemansatz und ein neues CMS. Die neue Toollandschaft bei sautershop hat einiges an Änderung mit sich gebracht.'
+        },
+        {
+          text: 'Die Architektur wurde moderner und zeitgemäßer gemacht, das Marketing Team kann Landingpages und Kategorieseiten eigenständig pflegen und aufbauen und im Kern des Projektes stand aus Experience Sicht die Bearbeitung von Content- und Commerceseiten aus einem CMS heraus.'
+        },
+        {
+          text: 'Zusätzlich wurde ein 3D-Konfigurator konzipiert, bei dem ich beratend zur Seite stand.',
+          links: [
+            {
+              label: '3D-Konfigurator',
+              href: 'https://www.sautershop.de/configurator/fraestisch/start'
+            }
+          ]
+        }
+      ],
+      timeframe: 'Dezember 2024 – Februar 2026'
     },
-    'Value Booster': {
-      description: 'Das Commerce OS – bereit für die Zukunft mit KI-Agenten',
-      responsibilities: [
-        'Das CMS-Komponentensystem in Storyblok aufbauen und pflegen',
-        'Das Design System in Figma aufbauen und pflegen',
-        'Das Headless-Frontend in Next.js bauen und zusammensetzen',
-        'Feature-Konzepte und UI-Prototypen für Projekt-Pitches entwerfen und präsentieren',
-        'Agent-Fokus: Die Design- und Engineering-Prozesse für die Auslieferung generativer UI etablieren'
+    'Value Booster Commerce OS': {
+      description: [
+        {
+          text: 'Das Design System wurde von Grund auf neu aufgebaut. Besonders wichtig waren hier die Angleichung von Design- und Code-Mustern und eine skalierbare Architektur.'
+        },
+        {
+          text: 'Ziel des Projektes ist es, einen B2B- und B2C-Blueprint für die E-Commerce-Branche aufzubauen: Neue Kundenprojekte starten mit einer flexiblen Einstiegslösung und einem anpassbaren Markenerscheinungsbild für ein Redesign oder Replatforming des Auftritts.'
+        }
       ]
     },
     'HD+': {
-      description:
-        'Fernsehen in HD – per Satellit oder Internet (IP), auf dem TV und Smartphone',
-      responsibilities: [
-        'Die Benutzeroberfläche in Figma gestalten und bauen',
-        'Das Headless-Frontend in Next.js mit Shopware, Storyblok, Meilisearch und React Instant Search bauen'
+      timeframe: 'November 2023 – Oktober 2024',
+      description: [
+        {
+          text: 'Die Markenidentität HD+ musste im Shop sichtbarer werden und die Systemlandschaft wurde überarbeitet.'
+        },
+        {
+          text: 'Die „Aktivierung“ oder „Verlängerung“ von HD+ ist der Kern-Use-Case des Shops. Daher wurde der Hero-Bereich auf der Startseite darauf zugeschnitten: Der Einstieg über die verschiedenen Produkttypen leitet anschließend zur Aktivierung oder Verlängerung.'
+        },
+        {
+          text: 'Dabei ist HD+ kein klassischer E-Commerce-Shop, sondern vielmehr eine Marketing- und Kampagnenplattform mit Commerce-Charakter.'
+        }
       ]
     },
     Segmüller: {
-      description:
-        'Bekanntes Einrichtungshaus für Wohnen und Möbel in Augsburg (Deutschland)',
-      responsibilities: ['Frontend-Features in Twig und SCSS bauen']
-    },
-    'alles.auto Service Portal': {
-      description: 'Service-Plattform für Autos',
-      responsibilities: ['Frontend-Features mit React bauen']
-    },
-    Locaboo: {
-      description: 'Buchungsplattform für Locations in Städten und Gemeinden',
-      responsibilities: [
-        'Printmedien und Ressourcen für die Marke Locaboo in Adobe Illustrator, Adobe Photoshop und Adobe InDesign erstellen',
-        'Mit dem CMS Contenido arbeiten'
-      ]
-    },
-    Welleat: {
-      description: 'Gesunde Nahrungsergänzungsmittel',
-      responsibilities: [
-        'Die Benutzeroberfläche in Adobe XD und Photoshop gestalten',
-        'Das Frontend in Twig und SCSS mit Shopware 5 bauen'
-      ]
-    },
-    Variasophia: {
-      description: 'Traditionelle bayerische Trachten',
-      responsibilities: [
+      timeframe: 'September 2021 – Oktober 2023',
+      description: [
         {
-          text: 'Einen „Dirndl“-Konfigurator gestalten',
-          link: {
-            label: 'Dirndl',
-            href: 'https://variasophia.de/dirndl-karussell'
-          }
-        },
-        'Die Benutzeroberfläche in Twig und SCSS mit Shopware 5 bauen'
+          text: 'Beim bekannten bayerischen Möbelhaus aus Augsburg habe ich das Frontend in Hinsicht auf die Benutzerfreundlichkeit optimiert, beispielsweise das responsive Verhalten auf der Produktdetailseite und den Checkout-Flow durch weitere Funktionen ergänzt.'
+        }
       ]
     }
   }

@@ -92,7 +92,7 @@ export const getWorksListJsonLd = ({
   description,
   works
 }: PageData & {
-  works: { name: string; url: string; description: string }[];
+  works: { name: string; url?: string; description?: string }[];
 }) => ({
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',

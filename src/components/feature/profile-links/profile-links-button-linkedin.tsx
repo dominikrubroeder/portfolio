@@ -7,7 +7,9 @@ import { cn } from '@/lib/utils';
 
 import type { BaseComponentProps } from '@/lib/types';
 
-export function ButtonLinkedin({ id, className }: BaseComponentProps) {
+export function ButtonLinkedin({
+  className
+}: Pick<BaseComponentProps, 'className'>) {
   const t = useTranslations('ProfileLinks');
   const linkedin = socials.find((social) => social.name === 'LinkedIn');
 
@@ -15,7 +17,6 @@ export function ButtonLinkedin({ id, className }: BaseComponentProps) {
 
   return (
     <BrandLink
-      brandLogoId={id || 'button-linkedin'}
       brand={linkedin}
       href="https://www.linkedin.com/in/dominik-rubröder-49a63817b"
       label={t('linkedin')}

@@ -7,7 +7,12 @@ import { ArrowUpRightIcon } from '@heroicons/react/16/solid';
 import { useTranslations } from 'next-intl';
 
 import type { ButtonProps } from '@/components/ui/button';
-import { extractEmail, extractPhoneNumber } from '@/components/ui/button';
+import {
+  extractEmail,
+  extractPhoneNumber,
+  getLinkKind,
+  ghostPill
+} from '@/components/ui/button';
 import { Tooltip } from '@/components/ui/tooltip';
 
 import { Link } from '@/i18n/navigation';
@@ -42,9 +47,8 @@ export function Button({
       'bg-muted text-foreground hover:bg-muted-hover',
     variant === 'contained-muted' &&
       'bg-muted text-muted-foreground hover:bg-muted-hover hover:text-foreground',
-    variant === 'contained-white' && 'bg-white text-primary',
-    variant?.includes('ghost') &&
-      "relative rounded-2xl z-10 after:absolute after:inset-0 after:-z-10 after:rounded-2xl after:will-change-transform after:motion-safe:scale-80 after:bg-primary/10 after:opacity-0 after:motion-safe:transition-[scale,opacity] after:motion-safe:duration-300 after:motion-safe:ease-interactive after:content-[''] in-data-[theme=wireframe]:after:rounded-(--sketch-button-outline-radius) in-data-[theme=wireframe]:after:border-2 in-data-[theme=wireframe]:after:border-foreground active:text-foreground active:after:scale-100 hover:after:scale-100 active:after:opacity-100 hover:after:opacity-100 active:text-foreground",
+    variant === 'contained-white' && 'bg-primary-foreground text-primary',
+    variant?.includes('ghost') && ghostPill,
     variant === 'ghost-primary' && 'text-primary-text',
     variant === 'ghost-foreground' && 'text-foreground',
     variant === 'ghost-muted' && 'text-muted-foreground hover:text-foreground',
@@ -70,10 +74,11 @@ export function Button({
     className
   );
 
-  const isMail = href?.includes('mailto');
-  const isPhone = href?.includes('tel');
+  const linkKind = getLinkKind(href);
+  const isMail = linkKind === 'mail';
+  const isPhone = linkKind === 'phone';
   const isDownload = !!download;
-  const isExternal = href?.includes('https') || href?.includes('.pdf');
+  const isExternal = linkKind === 'external';
 
   const email = isMail ? extractEmail({ input: href }) : undefined;
   const phoneNumber = isPhone ? extractPhoneNumber({ input: href }) : undefined;

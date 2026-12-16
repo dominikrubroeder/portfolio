@@ -49,11 +49,7 @@ export function Blockquote({
       {quotes && <span>&quot;</span>}
       {children}
       {quotes && <span>&quot;</span>}
-      {author && (
-        <p className="mt-2">
-          – <i>{author}</i>
-        </p>
-      )}
+      {author && <p className="mt-2 [&_a]:no-underline">– {author}</p>}
     </blockquote>
   );
 }

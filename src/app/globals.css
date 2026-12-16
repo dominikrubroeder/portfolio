@@ -18,6 +18,7 @@
   --animate-dot-bounce: dot-bounce 2.1s ease-in-out infinite;
 
   --leading-statement: 1.1;
+  --leading-h1: 1.05;
   --spacing-container: 90rem;
   --spacing-container-readable: 40rem;
   --spacing-container-panorama: 82rem;
@@ -71,12 +72,10 @@
   :root {
     --font-outfit: 'Outfit';
     --font-patrick-hand: 'Patrick Hand';
-    --font-jetbrains-mono: 'JetBrains Mono';
 
     --font-headline: 'Outfit';
     --font-body: 'Outfit';
     --font-sketch: var(--font-patrick-hand), 'Patrick Hand', cursive;
-    --font-code: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
 
     /* Text font roles. A theme remaps them (Wireframe: sketch); `font-heading` and `font-body` read them. */
     --font-role-heading: var(--font-outfit);
@@ -129,6 +128,13 @@
     --container: 108rem;
     --container-readable: 44rem;
     --container-panorama: 120rem;
+
+    /* Header below `lg`, where it is sticky. Fixed, so the headings that stick under it share the exact value. */
+    --header-height: 4.25rem;
+
+    @media (min-width: 40rem) {
+      --header-height: 4.75rem;
+    }
 
     --popover: var(--background);
     --popover-foreground: var(--foreground);
@@ -352,7 +358,6 @@
   --font-heading: var(--font-role-heading);
   --font-body: var(--font-role-body);
   --font-sketch: var(--font-sketch);
-  --font-code: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -461,7 +466,10 @@
   }
 
   h1:not(.h1) {
-    font-size: clamp(2rem, calc((100vw - 2.5rem) / 7.6), 3.75rem);
+    font-size: clamp(2rem, calc((100vw - 2.5rem) / 8.4), 3.375rem);
+    /* The home h1 also carries `text-statement`, which reads --leading-statement; remapping it here keeps one value. */
+    --leading-statement: var(--leading-h1);
+    line-height: var(--leading-h1);
     overflow-wrap: break-word;
   }
 
@@ -482,7 +490,18 @@
     @apply sticky-headline;
   }
 
-  h2:not(.h2),
+  /* Shrinks on narrow screens so the longest section label ("Wichtigste Technologien", 11.2 em) stays on one line
+     beside a drawer button. 4.5 rem is the page gutter plus the button and its gap. */
+  h2:not(.h2) {
+    font-size: min(1.875rem, calc((100vw - 4.5rem) / 11.2));
+    line-height: 2.25rem;
+
+    @media (min-width: 40rem) {
+      font-size: 2.25rem;
+      line-height: 2.5rem;
+    }
+  }
+
   .title {
     @apply text-3xl xs:text-4xl;
   }
@@ -588,7 +607,7 @@
   html[data-theme='wireframe']:not(
       [data-theme-color]:not([data-theme-color='foreground'])
     )
-    :is(img, svg) {
+    :is(img, svg, iframe) {
     filter: grayscale(1);
   }
 
@@ -614,7 +633,7 @@
 }
 
 @utility scroll-mt-responsive {
-  @apply scroll-mt-18 lg:scroll-mt-0;
+  @apply scroll-mt-(--header-height) lg:scroll-mt-0;
 }
 
 /* Home statements: as big as the longest word allows. 7.6 em is about 13 characters of Outfit semibold ("orchestration"),
@@ -725,7 +744,9 @@
 }
 
 @utility sticky-headline {
-  @apply sticky top-18 z-20 bg-background pt-5 pb-4 sm:top-0 sm:mb-2;
+  /* Tucked 1 px under the header: no seam can open between the two while scrolling. Its own compositor layer keeps the
+     background from repainting against the content that moves under it. */
+  @apply sticky top-[calc(var(--header-height)-1px)] z-20 bg-background pt-2 pb-3 will-change-transform sm:mb-2 lg:top-0 lg:pt-5;
 }
 
 /* ============================================

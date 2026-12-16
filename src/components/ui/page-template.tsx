@@ -29,7 +29,7 @@ export function PageTemplate({
             {heroIcon && (
               <IconLucide name={heroIcon} className="text-primary" />
             )}
-            <h1 className="leading-tight">{h1}</h1>
+            <h1>{h1}</h1>
           </div>
 
           {heroBlockquote && (

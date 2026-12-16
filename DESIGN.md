@@ -16,7 +16,7 @@ documented decisions. It should feel:
 - Confident — big type, few elements, clear hierarchy
 - Intentional — every element has a reason; nothing decorative for its own sake
 - Fast — responsive, no layout shift, motion that never blocks reading
-- Personal — handwritten accents (`Patrick Hand`), playful intro phrases, a seasonal winter scene
+- Personal — handwritten accents (`Patrick Hand`), playful intro phrases
 - Systematic — composed from `ui` building blocks and `feature` modules
 
 Root style values, in short: **modern, vibrant, themeable**. Modern: large type, few elements, rounded controls, depth
@@ -35,9 +35,9 @@ behavior principles in [UX_PRINCIPLES.md](./UX_PRINCIPLES.md) follow from them.
 
 | #   | Principle                  | What it asks                                                                                   | In this portfolio                                                                                                                         |
 | --- | -------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | **Design purposive**       | Serve a clear goal, action or higher intent                                                    | Every element has a reason: the goal of a view is named before its UI, and what serves no goal, action or intent is left out.             |
+| 1   | **Design purposive**       | Serve a clear goal, action or specific intent                                                  | Every element has a reason: the goal of a view is named before its UI, and what serves no goal, action or intent is left out.             |
 | 2   | **Design in context**      | Of the people, of the environment, of the brand                                                | People: keyboard, screen reader, agents. Environment: OS color scheme, reduced motion, font size, viewport, touch. Brand: tokens, themes. |
-| 3   | **Design in system**       | Streamline processes, principles, components as close as possible for one ecosystem            | `ui` + `feature` split, tokens first, one source per copy, code, docs and Figma kept in step. Same pattern, same behavior.                |
+| 3   | **Design in system**       | Streamline processes, principles, components as close as possible for one holistic ecosystem   | `ui` + `feature` split, tokens first, one source per copy, code, docs and Figma kept in step. Same pattern, same behavior.                |
 | 4   | **Design problem-focused** | Know the problem you are solving: the root problem, not its symptoms                           | State the problem before the UI. Fix a cause once (a token, a component) instead of overriding each symptom.                              |
 | 5   | **Design business-aware**  | Cover the business cases of the company and its users, so design rests on an economic ground   | The page serves a goal: show the value of a UX engineer and give access to my resume.                                                     |
 | 6   | **Design sustainable**     | Make maintainable systems that are documented, upgradeable, durable and efficient              | DESIGN.md and the decision log, registries, semantic HTML, native CSS first, lazy chunks, no dead code.                                   |
@@ -127,7 +127,7 @@ because the accents themselves measure only 3.3–3.8 : 1 on the dark surface: `
 `violett` `oklch(0.7 0.202 285.9)`, `orange` `oklch(0.7 0.19 31.3)` (6.2 : 1 or more on `background`, 4.9 : 1 or more
 on `muted`). The neutral accent uses `foreground`. `primary-text-hover` is `primary-hover` in light and 20 % `white`
 mixed in for dark, so a hover brightens on dark and darkens on light. Use `text-primary-text`, never `text-primary`,
-for accent text on `background`; `text-primary` stays for text on white fills such as `contained-white`.
+for accent text on `background`; `text-primary` stays for text on `primary-foreground` fills such as `contained-white`.
 
 | Accent                               | `--{name}`                 | `-foreground`       | `-hover`                                                        | `-border`                |
 | ------------------------------------ | -------------------------- | ------------------- | --------------------------------------------------------------- | ------------------------ |
@@ -159,48 +159,47 @@ both appearances (pure white / pure black, gray tone steps).
 
 ## 5. Typography
 
-| Role     | Font           | Token / utility |
-| -------- | -------------- | --------------- |
-| Headline | Outfit         | `font-heading`  |
-| Body     | Outfit         | `font-body`     |
-| Sketch   | Patrick Hand   | `font-sketch`   |
-| Code     | JetBrains Mono | `font-code`     |
+| Role     | Font         | Token / utility |
+| -------- | ------------ | --------------- |
+| Headline | Outfit       | `font-heading`  |
+| Body     | Outfit       | `font-body`     |
+| Sketch   | Patrick Hand | `font-sketch`   |
 
-| Token                   | Value                                                     |
-| ----------------------- | --------------------------------------------------------- |
-| `--font-outfit`         | `'Outfit'`                                                |
-| `--font-patrick-hand`   | `'Patrick Hand'`                                          |
-| `--font-jetbrains-mono` | `'JetBrains Mono'`                                        |
-| `--font-headline`       | `'Outfit'`                                                |
-| `--font-body`           | `'Outfit'`                                                |
-| `--font-sketch`         | `var(--font-patrick-hand), 'Patrick Hand', cursive`       |
-| `--font-code`           | `var(--font-jetbrains-mono), 'JetBrains Mono', monospace` |
-| `--font-role-heading`   | `var(--font-outfit)` (Wireframe: `var(--font-sketch)`)    |
-| `--font-role-body`      | `var(--font-outfit)` (Wireframe: `var(--font-sketch)`)    |
-| `--text-base`           | `1.125rem`                                                |
-| `--leading-statement`   | `1.1` (`@theme`, set by `text-statement`)                 |
+| Token                 | Value                                                  |
+| --------------------- | ------------------------------------------------------ |
+| `--font-outfit`       | `'Outfit'`                                             |
+| `--font-patrick-hand` | `'Patrick Hand'`                                       |
+| `--font-headline`     | `'Outfit'`                                             |
+| `--font-body`         | `'Outfit'`                                             |
+| `--font-sketch`       | `var(--font-patrick-hand), 'Patrick Hand', cursive`    |
+| `--font-role-heading` | `var(--font-outfit)` (Wireframe: `var(--font-sketch)`) |
+| `--font-role-body`    | `var(--font-outfit)` (Wireframe: `var(--font-sketch)`) |
+| `--text-base`         | `1.125rem`                                             |
+| `--leading-statement` | `1.1` (`@theme`, set by `text-statement`)              |
+| `--leading-h1`        | `1.05` (`@theme`, every `h1`, also the home `h1`)      |
 
-- Outfit is loaded through `next/font/google` (`display: swap`, CSS variable `--font-outfit`). JetBrains Mono loads the
-  same way (`--font-jetbrains-mono`, `preload: false`): the browser fetches it only when a `Code` renders.
+- Outfit is loaded through `next/font/google` (`display: swap`, CSS variable `--font-outfit`).
 - `font-heading` and `font-body` read the runtime role tokens `--font-role-heading` and `--font-role-body`. Default maps
-  both to Outfit; Wireframe maps both to Patrick Hand (`--font-sketch`, weight 400 only, so bold is synthesized). Code
-  keeps JetBrains Mono. Patrick Hand is already loaded for the sketch accents, so the switch adds no font request.
+  both to Outfit; Wireframe maps both to Patrick Hand (`--font-sketch`, weight 400 only, so bold is synthesized).
+  Patrick Hand is already loaded for the sketch accents, so the switch adds no font request.
 - Base text size is `1.125rem` (`--text-base`). The user can scale the whole UI via root font size: small 90 %,
   medium 100 %, large 110 %. **Always size with `rem`/Tailwind classes** so this scaling works.
 - Element defaults live in `globals.css` (`@layer base`). Use bare `h1`–`h6`, `p`, `ul`, `ol`, `small`, `b` when
-  possible; use the typography components (`H1`–`H6`, `Ul`, `Ol`) when you need props.
+  possible; use the typography components (`H2`, `Ul`, `Ol`) when you need props.
 
 | Level           | Size (mobile → desktop)                                                                                                                            | Weight   |
 | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
 | Statement       | `text-statement`: fluid `clamp(2rem, (100vw − 2.5rem) / 7.6, 4.5rem)`, fixed `4.5rem` from `sm`; line height `--leading-statement`, `text-balance` | semibold |
-| `h1`            | fluid `clamp(2rem, (100vw − 2.5rem) / 7.6, 3.75rem)`                                                                                               | semibold |
-| `h2`            | `text-3xl` → `xs:text-4xl`                                                                                                                         | semibold |
+| `h1`            | fluid `clamp(2rem, (100vw − 2.5rem) / 8.4, 3.375rem)`; line height `--leading-h1` (1.05), set globally for every `h1`                              | semibold |
+| `h2`            | `min(1.875rem, (100vw − 4.5rem) / 11.2)` below `sm` (line height `2.25rem`), `2.25rem` from `sm`                                                   | semibold |
 | `h3` / `.title` | `text-2xl`                                                                                                                                         | semibold |
 | Body            | `text-base` (1.125 rem)                                                                                                                            | normal   |
 | `small`         | `text-sm`, muted                                                                                                                                   | normal   |
 
 Rules: sentence case everywhere; `text-balance` on large statements; headings are `font-heading`; no more than two
 weights on a screen (normal, semibold/bold).
+
+The project call to action sits `mt-4` (16 px) under the copy, and the rows `mt-6` (24 px) under it. **Project facts** (below the call to action): first the timeframe as a label over its value, label `text-sm` normal, value `text-base` semibold, so size and weight carry the emphasis, not a fainter color; status ("Present") is plain text, never a pill. Below it, with `pb-2` (8 px) of air, the stack rows. Each row is one full-width button in an `h3` (headline left, plus right). The whole bar is clickable, but the bar itself has no hover: headline and plus hug their content and each shows the ghost pill (`ghostPill`, `ui/button`) only under the pointer. Their padding pulls the row out (`-mx-3`), so text and icon line up with the text column. A project stack (tools, technologies) is not listed on the card: each list is an `h3` row that is one button (`primary-foreground` text and pill on the `bg-primary` band) that opens its own `Drawer` with a `BrandRowList`, the vertical rows of the home drawers. A brand without a logo file in the repo gets a text wordmark in `currentColor` (W3C, GOV.UK, Laws of UX). Brand names stay short ("NN/g"), so labels do not collide.
 
 ## 6. Layout and spacing
 
@@ -225,8 +224,7 @@ Use `<Container>` (`ui/container`). Never hand-roll `max-w-*` on page sections.
 | `--container-panorama`         | `120rem` | `:root` runtime token                                |
 | `--breakpoint-xs`              | `375px`  | added to the Tailwind breakpoints                    |
 
-The reading column is intentionally narrow (40rem by default). A saved setting can widen it (the theme drawer has no
-control for it since 2026-10-22)
+The reading column is intentionally narrow (40rem by default). A saved setting can widen it (no control sets it since 2026-10-22)
 (`data-theme-container-width`: default 40rem, wide 64rem, full 90rem; it overrides `--spacing-container-readable`). It
 is the signature of the layout: one column, centered,
 scannable.
@@ -239,7 +237,13 @@ scannable.
 - The home page pulls its opening dot into the `main` top padding (`-mt-2`, `sm:-mt-4`, `lg:-mt-8`), so the first
   statement starts close to the header. Its bottom margin (`mb-3`, `sm:mb-4.5`, `lg:mb-4`) centers the dot optically:
   the visible gap to the avatar above equals the gap to the capitals of the statement below.
-- Sections are separated by `<DotsDivider />` (three `primary` dots) or an `hr` (`my-8`).
+- The home hero actions are part of the first statement's section: `mt-6` (24 px) under the description at every
+  width.
+- A still, horizontal `Divider` sits between `main` and the footer on every page (`mb-6`, `sm:mb-10` below it).
+- Sections are separated by `<Divider />` (three `primary` dots).
+  The gap above and below a divider looks equal. On the home page, a section that opens with a sticky `h2` takes back
+  the heading padding (`-mt-2`, `lg:-mt-5`), and a statement that follows a divider takes back part of its line box
+  (`-mt-1`, `sm:-mt-2`).
 - Headings: `h3`/`h4` get `mt-8 mb-3`; paragraphs `mb-3`; lists `my-4 space-y-2`.
 - The `bg-primary` statement band pads its content `py-10` (40 px), and `py-12` (48 px) from `sm`.
 - Spacing follows the Tailwind 4 px scale (1 unit = 0.25rem). Prefer even steps (2, 3, 4, 6, 8, 12).
@@ -256,6 +260,11 @@ drawer panels and popups. Do not invent other layers.
 | --------------- | ------ |
 | `--z-index-100` | `100`  |
 | `--z-index-max` | `1000` |
+
+Header height below `lg` is the runtime token `--header-height`: `4.25rem`, `4.75rem` from `sm`. The header is fixed to it
+and sticky `h2`s stick 1 px above its lower edge (`calc(var(--header-height) - 1px)`), so no seam shows content while
+scrolling. The `h2` sets `will-change-transform` and never sits inside an `Animate` reveal, which would fade and shift its
+background.
 
 ## 7. Shape
 
@@ -279,8 +288,7 @@ drawer panels and popups. Do not invent other layers.
   | `--radius-5xl` | `var(--radius) * 4.4` | 26.4px | 0px | 17.6px | 44px |
 
 - Interactive controls (buttons) use `rounded-2xl` and tighten to `rounded-xl` on hover.
-- Panels (drawers) use `rounded-5xl` (the largest radius token, 4.4 × `--radius`); badges are `rounded-full` (in
-  Wireframe they follow the radius token, `rounded-md`).
+- Panels (drawers) use `rounded-5xl` (the largest radius token, 4.4 × `--radius`).
 - `rounded-theme-*` utilities are plain aliases of `rounded-*` and follow the radius setting in every theme.
 - Borders are 1 px, `border` token, solid. Depth comes from borders and surface tone, not shadows.
 
@@ -297,7 +305,7 @@ Motion principles and behavior rules (including "Native CSS first") live in
 | `--animate-to-top`      | `to-top 1.1s cubic-bezier(0.22, 1, 0.36, 1) both`  | Entrance, `translateY(1.6rem)` → 0 |
 | `--animate-dot-bounce`  | `dot-bounce 2.1s ease-in-out infinite`             | Three-dot divider                  |
 | `--transition-duration` | `300ms`                                            | Hover and press transitions        |
-| `--ease-interactive`    | `cubic-bezier(0.22, 1, 0.36, 1)`                   | `Button` and ghost pill easing     |
+| `--ease-interactive`    | `cubic-bezier(0.22, 1, 0.36, 1)`                   | `Button`, ghost pill and tooltip   |
 
 Keyframes: `to-left`, `to-top` (opacity 0 → 1 with the translate), `dot-bounce` (25 %: `translateY(-0.3rem) scale(1.3)`,
 55 %: `scale(0.85)`).
@@ -317,9 +325,11 @@ Keyframes: `to-left`, `to-top` (opacity 0 → 1 with the translate), `dot-bounce
   from `scale-80`.
   `Button` fades color and background, tightens its radius and scales on press in one 300 ms `--ease-interactive`
   (`cubic-bezier(0.22, 1, 0.36, 1)`) transition, so none of them snaps; the ghost pill uses the same duration and curve.
+- Tooltip: opacity, `scale` 0.95 → 1 and a 4 px drift from the trigger side, 300 ms `--ease-interactive` in, 200 ms
+  `ease-in-out` out. Specs in §10.
 - Default animation setting: enabled (Default theme), spring, 0.24 s delay, 0.4 s duration. Users can switch animations
   off or on in every theme; the Wireframe theme starts with them off. Off means no reveal, no typewriter intro, no
-  bounce or pulse, no snowfall and no hover transitions. CSS (`html[data-theme-animations='off'] [data-animate]`) shows
+  bounce or pulse, and no hover transitions. CSS (`html[data-theme-animations='off'] [data-animate]`) shows
   reveal content in its final state before and after hydration; `AnimationsProvider` is only the JS fallback that
   stops `motion` from running. One base rule (`html[data-theme-animations='off']` on `*`, `::before`, `::after`) zeroes
   `transition-duration` and `transition-delay` with `!important`, so every hover, press and focus change (buttons, the
@@ -329,12 +339,14 @@ Keyframes: `to-left`, `to-top` (opacity 0 → 1 with the translate), `dot-bounce
 - Intro overlay (`TypewriterOverlay`): a full-viewport `background` layer at `z-100` above a page that is already
   rendered. It is skipped with reduced motion, with animations off and without scripting (`[data-intro-cover]` is hidden
   by CSS before first paint), and any key or pointer press dismisses it. `AnimateHold` keeps viewport reveals back while
-  it plays, so they still glide in afterwards. Length is unchanged. The agent switch `NEXT_PUBLIC_AGENT_MODE="true"` (in
+  it plays, so they still glide in afterwards. Length is unchanged. The frame and its corner marks enter on a
+  400 ms and leave on a 450 ms `cubic-bezier(0.22, 1, 0.36, 1)` tween (never a spring: no overshoot, no wobble), and scrolling stays locked until
+  that exit ends. The agent switch `NEXT_PUBLIC_AGENT_MODE="true"` (in
   `.env.local`) forces animations off before first paint (the animations-off rule above): no intro and no cover, and
   scroll reveals show their final state at once.
 
 Motion exists to guide attention and confirm interaction. Never for decoration, never looping in content areas (the
-winter snowfall and the three-dot divider bounce are the sanctioned ambient effects).
+three-dot divider bounce is the sanctioned ambient effect).
 
 ## 9. Themes
 
@@ -374,7 +386,7 @@ Wireframe sketch tokens (`:root[data-theme='wireframe']`). The rem-based ones sc
 Rules:
 
 - Wireframe media: every `img` and `svg` (photos, project previews, logos, interface icons) is grayscale
-  while the accent is the neutral one (the Wireframe start), through one filter rule in `globals.css`. A picked color
+  while the accent is the neutral one (the Wireframe start), through one filter rule in `globals.css` (`img`, `svg`, `iframe`). A picked color
   accent (blue, violett, orange) turns the filter off, so media show their colors. The accent shows on text, buttons
   and links. Never use
   `grayscale-0` or another filter utility on any other image: a utility beats the base rule.
@@ -409,50 +421,43 @@ file prefix (`npm run lint`, `npm run format`).
 
 ### UI (`src/components/ui`)
 
-Baseline, domain-free components: `Button`, `Badge`, `Code`, `Divider`, `Hr`, `Blockquote`, `ExternalLink`,
-`Icon*`, `Term`, `Menu` (Base UI menu: `Button` trigger, `bg-background` popup with a 1 px border like `Select`, rows
-are links
-with an optional icon, `newTab` adds `rel` and a hidden "(opens in a new tab)"), `Select` (Base UI listbox: `Button`
+Baseline, domain-free components: `Button`, `Blockquote`, `ExternalLink`,
+`Icon*`, `Term`, `Select` (Base UI listbox: `Button`
 trigger with chevron, `bg-background` popup with a 1 px border, check mark on the chosen row; options may carry an
-icon), `Toggle`, `Tooltip`, `DotsDivider`, `Typewriter`, `TypewriterOverlay`, `Animate`, `ButtonGroup`, `Drawer`,
-`Dialog`, `Container` and `PageTemplate` (h1, hero blockquote and content slot used by
+icon), `Tooltip`, `Divider`, `Typewriter`, `TypewriterOverlay`, `Animate`, `ButtonGroup`, `Drawer`, `Container` and `PageTemplate` (h1, hero blockquote and content slot used by
 inner pages).
 
-- **Button** — `variant` = `{contained|ghost|text|link}-{primary|foreground|muted}` (+ `contained-white`), `size` =
+- **Unused components** are deleted, not kept for later: no render left in the UI means the component, its exports and its docs go.
+- **Button** — `variant` = `{contained|ghost|text|link}-{primary|foreground|muted}` (+ `contained-white`, the inverted button on a `bg-primary` band: `primary-foreground` fill, `primary` text, so it is white on the color accents and black on the white band of the neutral accent in dark), `size` =
   `tiny | small | medium | large`. Minimum touch target 44 px for `medium`/`large`. The component picks `a`, `Link` or
   `button`, adds the external-link arrow, `rel`, `aria-label` and `title` automatically for `https`, `mailto:`, `tel:`
   and downloads. `prefetch={false}` (internal `href` only) stops Next.js from prefetching a target that is not a
   page, such as `/agent-view`; the prop goes to `Link` and never to the DOM.
-- **Tooltip** — Base UI popup, `bg-popover` with a `ring-foreground/10` border, `text-sm`, `rounded-xl`, `z-max`, 150 ms
-  opacity fade (`motion-safe:`). `centered` places it in the middle of a large image trigger (project previews), text centered, `pointer-events-none`. In Wireframe it takes the sketch box: `--sketch-button-radius` and a 1.5 px
+- **Tooltip** — Base UI popup, `bg-popover` with a `ring-foreground/10` border, `text-sm`, `rounded-xl`, `z-max`. Opens in 300 ms
+  on `--ease-interactive`: fades, grows from 95 % and drifts 4 px away from the trigger; closes the same way back in
+  200 ms (`ease-in-out`). The scale starts at the anchor (`--transform-origin`). All motion is `motion-safe:`. `centered` places it in the middle of a large image trigger (project previews), text centered, `pointer-events-none`, scaling from its own middle. In Wireframe it takes the sketch box: `--sketch-button-radius` and a 1.5 px
   `foreground` border instead of the ring, text in Patrick Hand. Used for `Button` with `iconOnly` + `label`. The text
   is an action: a verb plus its
-  object ("Open theme settings"), see UX_PRINCIPLES.md Tooltip.
-- **Blockquote** — accent bar on the left (`before:` element). In Wireframe the bar is a hand-drawn pencil stroke (CSS
+  object ("Switch to Wireframe theme"), see UX_PRINCIPLES.md Tooltip.
+- **Blockquote** — accent bar on the left (`before:` element). The author line is upright, never italic. A linked author has no underline; the arrow icon marks the link. In Wireframe the bar is a hand-drawn pencil stroke (CSS
   mask from `--sketch-quote-bar`) in the same accent color.
 - **Button in Wireframe** — `contained-*` buttons get uneven corners and a rotated `foreground` pencil outline
   (`before:` pseudo-element, tokens `--sketch-button-radius` and `--sketch-button-outline-radius`); ghost, text and link
   variants are unchanged.
-- **Toggle and color swatches in Wireframe** — swatches are wobbly blobs (`--sketch-blob-radius`) with a rotated
-  `foreground` pencil outline (`before:` pseudo-element, `--sketch-blob-outline-radius`). The toggle track is a slightly
-  uneven capsule with the same kind of outline (`--sketch-pill-radius`, `--sketch-pill-outline-radius`) and an uneven,
-  slightly tilted knob with a 2 px outline (`--sketch-knob-radius`, percentages that never clamp); colors, check mark
-  and the accent knob are unchanged.
+- **Color swatches in Wireframe** — swatches are wobbly blobs (`--sketch-blob-radius`) with a rotated
+  `foreground` pencil outline (`before:` pseudo-element, `--sketch-blob-outline-radius`). Colors and the check mark are unchanged.
 - **Sketch pattern in Wireframe (all controls)** — one pencil language: uneven corners plus a `foreground` outline.
-  Applied to contained and ghost-hover buttons, toggle track and knob, color swatches, the avatar photo,
-  the `DotsDivider`
-  dots, the typewriter frame, the drawer panel (2 px), the theme setting groups and the tools and technologies drawer
-  groups (1.5 px), the `Select`, `Menu` and `Tooltip` popups (1.5 px, `Select` and `Menu` rows with uneven corners), the
+  Applied to contained and ghost-hover buttons, color swatches, the avatar photo,
+  the `Divider`
+  dots, the typewriter frame, the drawer panel (2 px), the tools and technologies drawer
+  groups (1.5 px), the `Select` and `Tooltip` popups (1.5 px, `Select` rows with uneven corners), the
   `text-*` button hover
-  underline (the `Hr` pencil stroke) and the `Hr` rule (a masked pencil stroke in the parent's text
-  color; `--sketch-hr-line`). Tokens: `--sketch-button-*`, `--sketch-blob-*`, `--sketch-pill-*`, `--sketch-knob-radius`,
+  underline (a masked pencil stroke, `--sketch-hr-line`). Tokens: `--sketch-button-*`, `--sketch-blob-*`, `--sketch-pill-*`, `--sketch-knob-radius`,
   `--sketch-frame-radius`; the rem-based ones (button, frame) scale with `--sketch-scale`, the percentage and capsule
   ones already fill their box. Default is unchanged.
-- **Badge** — `primary | foreground | muted | white`; `sm | md | lg`; pill-shaped.
-- **Code** — inline code chip, like text in backticks in Slack or Claude: `font-code` at `0.85em`, `bg-muted`, 1 px
-  `border`, `text-foreground`, `rounded-md` (follows the radius setting), `px-1.5 py-0.5`, never wraps. Tone and a
-  hairline carry it, no color accent, so it works in every theme and accent. Project responsibilities write it as
-  `` `text` `` in the data.
+- **ExternalLink** — a link to another site inside text: underlined, `inline` so it wraps with the sentence, 1em arrow
+  icon that stays with the last word. `color` = `primary` (default) | `primary-foreground` (on `bg-primary`) |
+  `foreground` | `muted`. It takes the size of the surrounding text.
 - **Term** — inline word that carries an explanation: a round dotted `primary` underline and a `Tooltip` with the hint
   on hover, focus or click. The dots are a repeating `radial-gradient` tile (about 3 px circles, 6 px pitch, 0.34 × 0.17
   rem,
@@ -462,17 +467,15 @@ inner pages).
   "more here" without looking like a link (links are solid, on hover). Follows the accent in every theme (neutral in
   Wireframe). In Wireframe the dots become the pencil underline (`--sketch-hr-line` mask on an `after:` element,
   `bg-primary`, like the `text-*` button hover); the label does not wrap, so one stroke sits under the whole word.
-- **Divider** — `hr`, `dot`, `three-dotted`.
-- **DotsDivider** — `alignment` = `vertical` (default, stacked dots) | `horizontal` (dots in a row); `dots` = `1 | 3`;
+- **Divider** — the three-dot section break (`ui/divider`, formerly `DotsDivider`). `alignment` = `vertical` (default, stacked dots) | `horizontal` (dots in a row); `dots` = `1 | 3`;
   `animate={false}` turns the bounce off.
 
 ### Feature (`src/components/feature`)
 
-Domain and feature components, one folder per feature: `header`, `footer`, `page-navigation-bar`,
+Domain and feature components, one folder per feature: `header`, `footer`,
 `avatar`, `profile-links` (`ButtonFigma`, `ButtonGithub`,
 `ButtonLinkedin`), `brand`, `tools`, `technologies`, `selected-works`, `socials`, `intro`, `theme`
-(registry, store, hooks, tokens and settings UI), `typography` (`H2`, `Ul`, `Ol`), `logo` (`Logo*`), `events` (winter
-scene), `design-principles` (the seven core design principles as data), `introduction` (introduction page copy, statements
+(registry, store, hooks, tokens and settings UI), `typography` (`H2`, `Ul`, `Ol`), `logo` (`Logo*`), `design-principles` (the seven core design principles as data), `introduction` (introduction page copy, the "About me" copy `getAboutMe`, statements
 with optional paragraphs via `IntroductionStatementParagraphs` and the `/api/introduction` JSON builder), `agent-view`
 (`AgentViewLink`, markdown builder for `/agent-view`), `language-switcher` (`LanguageSwitcher`).
 
@@ -489,6 +492,11 @@ File naming: every file in a feature directory is prefixed with the directory na
   has no icons. Each language is named in itself ("Deutsch", "English") with its `lang` attribute, so no tooltip is
   needed. Looks the same in every theme; no extra tokens.
 
+- **FigmaEmbed** — the portfolio's Figma file in Figma's viewer, as wide as the reading column at 16:9, 1 px
+  `border`, `rounded-2xl`. In Wireframe the frame takes `--sketch-frame-radius` with a 1.5 px `foreground` stroke, and
+  the viewer is grayscale like other media. A `figcaption` below (`mt-3`, `text-sm`, muted) says what the file shows. The file URLs are exported there (`FIGMA_FILE_URL`, also used by
+  `ButtonFigma`).
+
 ### Agent view
 
 `/agent-view` is a route handler, not a styled page: it returns the introduction and selected works content as raw
@@ -496,13 +504,13 @@ markdown (`text/plain`) with no layout, theme, CSS or script. Its text comes fro
 (`introduction-content.ts`, `projects-content.ts`, the data files), so a copy edit shows in both.
 
 `AgentViewLink` (`Button` `ghost-foreground`, `small`: a quiet ghost button, the tinted pill grows on hover like the
-icon links in the navigation bar) is the only entry
-point. It sits in the footer, centered on its own line directly above the copyright line (in the winter season the Santa cap credit sits between them, and a small decorative Santa cap stands after the name in the copyright line), at every width and
+icon links in the home hero) is the only entry
+point. It sits in the footer, centered on its own line directly above the copyright line, at every width and
 container-width setting; the header has no link. It is `small` on purpose: a standalone link in a dense, non-primary
 context (rule 5); no other target sits within 24 px of it. The footer has no "Résumé" menu (removed; the home
-navigation bar links the PDF). The footer no longer shows the framework-version line (Next.js, React, Tailwind CSS) and
-uses `pb-6` / `space-y-4` (was `py-12` / `space-y-6`; the top padding is gone, the `main` bottom padding is the only gap
-above it).
+hero links the PDF). The footer no longer shows the framework-version line (Next.js, React, Tailwind CSS) and
+uses `pb-6` / `space-y-4` (was `py-12` / `space-y-6`; the top padding is gone, above it sit the `main` bottom padding and a still,
+horizontal `Divider`).
 
 ### Content API
 
@@ -520,7 +528,8 @@ passthrough is for layout (margin, width), not for restyling.
 
 - Project previews are wide wallpapers (`public/selected-works/*`), shown unframed; `width`/`height` always set; alt
   text
-  `"<Title> preview image"`. Hero imagery uses `preload`.
+  `"<Title> preview image"`. Every preview, hero or list, is as wide as the panorama width (full width below it); the list copy
+  stays in the reading column. Hero imagery uses `preload`.
 - In Wireframe all images and SVGs render grayscale while the neutral accent is active, and in color once the visitor
   picks a color accent (see §9). Do not rely on hue alone to tell logos apart.
 - Logos are SVG components in `feature/logo`; raster fallbacks sit in `feature/logo/img`. Logos must work in dark mode
@@ -641,7 +650,6 @@ within 3 lines; detail belongs in the sections above.
 | Projects release | Selected works: one full-bleed `bg-primary` hero project, the rest in a quiet list. `/projects` became `/selected-works` in 3.1                                                                                                                                                                                                                                     | One story first, accent held near 10 %. Title, folder, assets and URL share the same words (per language since 3.2.1).            |
 | 2.x              | Wireframe theme, "Sketch-based UI": black and white, Patrick Hand, uneven corners, no shadows, grayscale media while the accent is neutral. A picked color accent turns media and cursor to color                                                                                                                                                                   | Shows the structure under the skin and doubles as a high-contrast, no-motion mode. A color accent signals the wish for color.     |
 | 2.x              | Theme settings in a `Drawer` (bottom sheet, side panel from `xl`) opened from the header; the custom `Sidebar` is gone. Base UI `Drawer` in a shadcn-style wrapper                                                                                                                                                                                                  | One panel pattern with focus trap, `Esc` and inert background. Accessible primitives, token-driven styling.                       |
-| 2.x              | Seasonal winter scene (snowfall, Santa cap) behind a toggle                                                                                                                                                                                                                                                                                                         | Personality and delight that never costs usability.                                                                               |
 | 3.0              | Home as a sequence of large statements split by three dots; accent band on the last statement (`py-10`, `sm:py-12`)                                                                                                                                                                                                                                                 | Lead with the philosophy before any detail; the band marks the turning point.                                                     |
 | 3.0.x            | `Button` matrix `contained / ghost / text / link × primary / foreground / muted`; icon-only buttons take `iconOnly` + `label`                                                                                                                                                                                                                                       | A small orthogonal matrix instead of one-offs. Native `title` is unreachable by keyboard and touch.                               |
 | 3.0.x            | `DESIGN.md`, `UX_PRINCIPLES.md`, `CLAUDE.md` / `AGENTS.md` at the repo root                                                                                                                                                                                                                                                                                         | Humans and coding agents share one design source of truth.                                                                        |
@@ -650,7 +658,7 @@ within 3 lines; detail belongs in the sections above.
 | 3.0.6, 3.2       | `Drawer` floats inset from the edges and slides in 700 ms, with no scale, fade or height transition. Panel is `rounded-5xl` (new `--radius-5xl`)                                                                                                                                                                                                                    | Scale made the close button jiggle and height re-lays out every frame. A softer sheet matches the rounded controls.               |
 | 3.0.6, 3.2       | Custom cursor: accent dot with a paper ring in native CSS images; shape carries state. Wireframe follows the accent                                                                                                                                                                                                                                                 | No JS follower, no lag, no hydration. A shape stays legible where color alone would not.                                          |
 | 3.0.6            | Themes come from one registry (`theme-definitions.ts`); every setting is mirrored to `data-theme-*` on `<html>`; state lives in an external store                                                                                                                                                                                                                   | A new theme is one entry. CSS restyles in the same frame and only the control that shows a setting re-renders.                    |
-| 3.0.6, 3.2       | Animations are one switch in every theme (Wireframe starts off). Off means content at once, no intro, snowfall or bounce, and one base rule zeroes every CSS transition                                                                                                                                                                                             | Static by default, never locked. CSS is the source of truth, JS the fallback; new components inherit it.                          |
+| 3.0.6, 3.2       | Animations are one switch in every theme (Wireframe starts off). Off means content at once, no intro or bounce, and one base rule zeroes every CSS transition                                                                                                                                                                                                       | Static by default, never locked. CSS is the source of truth, JS the fallback; new components inherit it.                          |
 | 3.0.6, 3.2       | Radius and container width are visitor settings driven by one variable each; the width control left the drawer on 2026-10-22. Wireframe scales its sketch corners with `--sketch-scale`                                                                                                                                                                             | Personal control with no per-component work. The radius setting did nothing in Wireframe before.                                  |
 | 3.0.6, 3.2       | Dead options removed: `crazy-color`, `notes`, the Cornell background, persona. The neutral swatch joined the accents                                                                                                                                                                                                                                                | No dead styles, state or controls. Black and white is a real choice.                                                              |
 | 3.0.6, 3.2       | `Select` is a Base UI listbox with icons and a "Default" tag; its trigger keeps full size while pressed or open; popups use `z-max`                                                                                                                                                                                                                                 | Roles, arrow keys and typeahead for free. The list anchors on pointer down, so a scaled trigger left it narrow and offset.        |
@@ -658,7 +666,7 @@ within 3 lines; detail belongs in the sections above.
 | 3.0.6            | One Wireframe sketch pattern: uneven corners plus a `foreground` pencil outline on buttons, toggles, swatches, drawer, popups, tooltip, dots, `Hr`, `Term` and avatar                                                                                                                                                                                               | The theme reads as one hand-drawn UI. CSS only; percentage radii fit any size, so few tokens cover all controls.                  |
 | 3.0.6            | Orange accent darkened to `oklch(0.58 0.237 31.3)`                                                                                                                                                                                                                                                                                                                  | White text on the old orange measured 3.85 : 1; the new value reaches 4.8 : 1.                                                    |
 | 3.0.6            | `/agent-view` is a route handler returning raw markdown. Its only link is a small ghost button in the footer                                                                                                                                                                                                                                                        | No theme, CSS or script can reach it, so it stays plain. Shared content modules keep pages and agent view in step.                |
-| 3.0.6            | Swatches and the animation switch get a 44 px hit area through a transparent `::after`; swatches are 32 px                                                                                                                                                                                                                                                          | Touch target without changing the look. The 44 px targets overlap by 4 px inside the 8 px gap.                                    |
+| 3.0.6            | Swatches and the animation switch get a 44 px hit area through a transparent `::after`; swatches are 32 px from `sm`                                                                                                                                                                                                                                                | Touch target without changing the look. The 44 px targets overlap by 4 px inside the 8 px gap.                                    |
 | 3.0.6            | `Button` icons follow the label color; multi-color logos follow it only in Wireframe with the neutral accent. LinkedIn's glyph is a knockout                                                                                                                                                                                                                        | A descendant filter exemption had un-grayed multi-color logos in the neutral Wireframe.                                           |
 | 3.0.6            | `PageTemplate` pulls its title block up on `lg`+ (`lg:-mt-6`)                                                                                                                                                                                                                                                                                                       | The `h-24` header plus `pt-8` left the inner-page title about 80 px below the header.                                             |
 | 3.1              | Theme drawer chunk loads on idle (at most 2 s) and on hover, focus or press of the trigger. Since 3.2 it uses a plain `import()` and stays mounted closed (`keepMounted`)                                                                                                                                                                                           | `next/dynamic` held the reveal back about 300 ms. A mounted drawer only flips state and slides.                                   |
@@ -670,8 +678,8 @@ within 3 lines; detail belongs in the sections above.
 | 3.2              | Tooltips and icon-only labels are actions (verb + object). Every icon-only, image-only or 3-characters-or-fewer action gets one; no native `title`                                                                                                                                                                                                                  | A tooltip answers "what happens?". The same text is the accessible name.                                                          |
 | 3.2              | Key style values: modern, vibrant, themeable                                                                                                                                                                                                                                                                                                                        | One phrase every contributor and doc can repeat.                                                                                  |
 | 3.2              | The first statement is the home `h1`; titles follow `UX Engineer + <page>, Dominik Rubröder Portfolio` through one root `title.template`; links to `/` say "Introduction"                                                                                                                                                                                           | One heading serves sight and screen readers. One pattern per page title and one word per destination.                             |
-| 3.2              | Home `PageNavigationBar`: not sticky, once under the first statement. "Selected works" leads, then "Resume" and icon links (Figma, GitHub, LinkedIn, two certificates). Below `sm` buttons stack and icons center; it reveals as soon as any of it is visible                                                                                                       | The next step after the claim, with one dominant action. Certificates are proof beside the call to action. Fits 320 px.           |
-| 3.2              | Principles sit directly under the first statement and bar; statements may hold a blockquote; the intro text is plain paragraphs                                                                                                                                                                                                                                     | The working stance comes right after the claim, and the opening reads as one continuous story.                                    |
+| 3.2              | Home hero actions: part of the first statement section (no own component), not sticky. "Selected works" leads, then "Resume" and icon links (Figma, GitHub, LinkedIn, two certificates). Below `sm` buttons stack and icons center; they reveal with the statement                                                                                                  | The next step after the claim, with one dominant action. Certificates are proof beside the call to action. Fits 320 px.           |
+| 3.2              | "About me", then the principles, follow the first statement and its actions; statements may hold a blockquote; the intro text is plain paragraphs                                                                                                                                                                                                                   | The working stance comes right after the claim, and the opening reads as one continuous story.                                    |
 | 3.2              | `Term` (`ui`): round dotted `primary` underline with a tooltip on hover, focus or click; pencil underline in Wireframe; never wraps                                                                                                                                                                                                                                 | Explains a word in place and does not read as a link. A drawn dot tile keeps the dots round in every browser.                     |
 | 3.2              | Less vertical space: `main` is `pt-3 sm:pt-8` and `pb-8 sm:pb-12`; the footer has no border and only `pb-6`; the footer Résumé menu is gone (`/api/resume` stays). Home pulls its opening dot up                                                                                                                                                                    | The sticky header already adds 16 px, and the last section sat tight on the footer. The résumé is one click on home.              |
 | 3.2              | `Button` transitions color, background, radius and scale over 300 ms on `--ease-interactive`                                                                                                                                                                                                                                                                        | Only color transitioned (150 ms), so the radius change and press scale snapped.                                                   |
@@ -682,6 +690,7 @@ within 3 lines; detail belongs in the sections above.
 | 3.2.1            | Project cards are one `ProjectCard` (`hero`, `list`); preview links are named by a `Tooltip` ("Open <project> in a new tab"), no native `title`; images use the ratio of the real file                                                                                                                                                                              | The page repeated about 100 lines of card markup. Image links are image-only (rule 11). A wrong ratio moved the page by 912 px.   |
 | 3.2.1            | The seven core design principles (`purpose` listed first) are data in `feature/design-principles`, read by the home page, agent view, API and term hints; §1.1 and the UX checklist apply them                                                                                                                                                                      | One source for the words, so page, agent view, API and docs cannot drift. Generative UI gets the same rules as humans.            |
 | 3.2.1            | Languages come from `next-intl` (`src/i18n`, `messages/{de,en}.json`): German is the default and has no URL prefix and localized slugs (`/ausgewaehlte-projekte`), English lives under `/en`. Pages sit in `app/[locale]`; route handlers (`/api/*`, `/agent-view`) stay outside and take `?locale=en`. The footer `LanguageSwitcher` (a `Select`) changes language | German is the source language. Old URLs redirect. UI text sits in `messages`, long copy in locale-keyed modules (`get…(locale)`). |
+| 3.2.1            | Home "About me": plain `h2` and body paragraphs in the reading column below the first statement, no quote; focus points as a native disc list                                                                                                                                                                                                                       | The story needs words, not chrome; no second band or card.                                                                        |
 | 3.2.1            | Statements use line height 1.1 (`--leading-statement`, set by `text-statement`) instead of 1                                                                                                                                                                                                                                                                        | Long German statements read as a wall of text, and descenders could touch umlauts.                                                |
 | 3.2.1            | The closing statement, the philosophy blossom (`feature/philosophy`) and `ui` `Tabs` are removed; the accent band ends the statement sequence                                                                                                                                                                                                                       | Owner decision. Unused code goes with the section.                                                                                |
 | 3.2.1            | `DrawerTitle` is a `div` with the `.title` style (`text-2xl`), not a page `h2`; `DrawerBody` padding alone separates it from the content                                                                                                                                                                                                                            | The inherited page heading took about 130 px, wrapped, and outweighed the group headings.                                         |
@@ -689,13 +698,35 @@ within 3 lines; detail belongs in the sections above.
 | 3.2.1            | `BrandList` is a wrapping row at every width, no column grid below `md`                                                                                                                                                                                                                                                                                             | Owner decision: main tools and technologies read as one sequence.                                                                 |
 | 3.2.1            | The tools and technologies drawers share `BrandGroupList`: 8 px name to card, 24 px between groups, `rounded-xl` cards                                                                                                                                                                                                                                              | Group names floated between title and card, and the drawers differed from the theme settings.                                     |
 | 3.2.1            | Figma switches the home frames between German (default) and English through the `language` string variable collection (modes `de`, `en`); the hero term underlines are not drawn there                                                                                                                                                                              | One frame per viewport shows both languages. Character styles cannot differ per mode, and bound text drops them.                  |
+| 3.2.1            | Projects name no company; the meta data is the timeframe                                                                                                                                                                                                                                                                                                            | Owner decision. The work counts.                                                                                                  |
+| 3.2.1            | `DotsDivider` is renamed to `Divider`; the former `Divider` (`hr`, `dot`, `three-dotted`) is deleted                                                                                                                                                                                                                                                                | One section break in the system, so it takes the plain name.                                                                      |
+| 3.2.1            | Links in running text (project descriptions and bullets, footer) are one `ExternalLink`: underlined, inline, arrow icon, `primary-text` or `primary-foreground`                                                                                                                                                                                                     | One link style; the underline marks it without color alone.                                                                       |
+| 3.2.1            | The short rule under the project timeframe is gone, and `ui` `Hr` with it; `Divider` is the only separator component                                                                                                                                                                                                                                                | It separated nothing once cards lost their bullet lists. Unused code goes.                                                        |
+| 3.2.1            | The inline `Code` chip, backtick parsing, `--font-code` and the JetBrains Mono font are removed                                                                                                                                                                                                                                                                     | No project text uses inline code any more. Unused code goes.                                                                      |
+| 3.2.1            | Project stacks are two rows, headline plus a plus button, each with its own `Drawer`; ghost pill only on headline and plus, `logo-knockout` removed                                                                                                                                                                                                                 | Same pattern as the home sections: cards stay about the story, every project behaves the same.                                    |
+| 3.2.1            | Theme drawer rows: 8 px gap, ghost `Select` triggers pull to the edge (`-mr-3`), group cards `p-4` below `sm`                                                                                                                                                                                                                                                       | "Erscheinungsbild" with "Dunkel" wrapped on the side panel (by 0.3 px) and on phones.                                             |
+| 3.2.1            | Winter event removed: snowfall, Santa cap, its toggle, `events` feature, `react-snowfall` and the `dr-theme-event-winter` key                                                                                                                                                                                                                                       | Owner decision. Unused code goes with the feature.                                                                                |
+| 3.2.1            | The header palette button switches to the next theme with its defaults; the theme drawer, its controls, `Toggle` and the appearance, font size, radius and animation settings are removed                                                                                                                                                                           | Owner decision: theming in one click, no settings to manage. Unused code goes.                                                    |
+| 3.2.1            | Header is one row at every width. Below `sm`: avatar 36–40 px, smaller name, 20–24 px swatches, fixed `--header-height`; sticky headings tuck 1 px under it                                                                                                                                                                                                         | Owner decision. A second row cost sticky height. Small swatches keep a 44 px high, 26–32 px wide hit area.                        |
+| 3.2.1            | Sticky `h2`: `pt-2 pb-3` (`lg:pt-5`), fluid below `sm`; brand lists have no top margin; the drawer plus adds no heading height; every `h2` shrinks on narrow screens so the longest label fits one line                                                                                                                                                             | The sticky header already pads above, tools sat far from their heading, and headings wrapped on phones.                           |
+| 3.2.1            | The project timeframe sits with the stack below the CTA: small label over a semibold value, status as plain text; no disclosure                                                                                                                                                                                                                                     | The value is what visitors read; the label only names it.                                                                         |
+| 3.2.1            | Brand logos come from a typed registry keyed by brand name, with generated ids; home brand drawer lists load on demand                                                                                                                                                                                                                                              | Typos fail the build, SVG references stay valid, and logos stay out of the first load.                                            |
+| 3.2.1            | The Figma file is embedded below the principles with Figma's own iframe (`FigmaEmbed`), lazy and 16:9                                                                                                                                                                                                                                                               | Owner decision: the system is visible at once, without a click.                                                                   |
+| 3.2.1            | About me list items may open with a bold lead-in (`leads` in the copy data, `b`, semibold)                                                                                                                                                                                                                                                                          | The topic of a focus point is readable at a glance, without extra headings.                                                       |
+| 3.2.1            | Every `h1` has line height 1.05 (`--leading-h1`) from the base rule, the home `h1` included; other statements keep 1.1. `PageTemplate` no longer sets `leading-tight` (1.25)                                                                                                                                                                                        | Inner-page titles (60 px) sat looser than the home statement. One value in one place; owner asked for tighter h1 lines.           |
+| 3.2.1            | Every project preview on `/selected-works` has one width (panorama, full width below it); list copy stays in the reading column                                                                                                                                                                                                                                     | Owner decision: the work gets the same stage in every card.                                                                       |
+| 3.2.1            | Tooltips grow from the trigger: fade, 95 % scale and 4 px drift, 300 ms in and 200 ms out; only with motion allowed                                                                                                                                                                                                                                                 | A 150 ms fade popped on and off. The movement shows which control the hint belongs to.                                            |
+| 3.2.1            | Home hero is "Design and code speak the same language" again, with its actions below the text. "About me" follows as an `h2` section, then "UX is holistic…" and the principles                                                                                                                                                                                     | Owner decision: the claim leads, and no section is lost.                                                                          |
+| 3.2.1            | Home: the gap around a divider is matched to what is visible; sticky `h2` padding and statement line boxes are taken back with negative margins                                                                                                                                                                                                                     | Equal boxes (48 px) still looked larger below the dots.                                                                           |
+| 3.2.1            | The `Blockquote` author line is upright, not italic; an author link has no underline                                                                                                                                                                                                                                                                                | Owner decision. The leading dash already marks the attribution.                                                                   |
+| 3.2.1            | `h1` is about 10 % smaller: `/ 8.4`, max `3.375rem` (was `/ 7.6`, `3.75rem`); statements keep their size                                                                                                                                                                                                                                                            | Owner decision.                                                                                                                   |
+| 3.2.1            | All four corner marks of the intro typewriter frame are filled `primary` dots, `rounded-full` (two were hollow)                                                                                                                                                                                                                                                     | Owner decision.                                                                                                                   |
 
 > When you make a lasting design decision, add a row: _version · decision · why_. Keep Decision and Why within 3 lines
 > each, and merge a row into an earlier one it supersedes.
 
 ## 16. Known gaps
 
-- Theme drawer: changes are announced through a polite live region, not by moving focus.
 - axe (best practice): `region` on the portaled select list and the bottom bar. It predates this feature.
 - Figma variable limits: `color/primary-hover` of the neutral accent aliases `foreground` (CSS mixes 82 % foreground
   into `background`); `color/primary-muted` is a fixed sRGB blend of the accent at 10 % over the Default background
@@ -703,21 +734,22 @@ within 3 lines; detail belongs in the sections above.
   Figma stores sRGB, so out-of-gamut accents (violett, orange, blue) are slightly less saturated than in the browser.
   `viewport` `Size/width` and `Size/height` are device frame sizes (1728, 1512, 744, 320), not code tokens, and
   `size/min-width` and `min-width` (300) have no counterpart in `globals.css`.
+- Figma is behind the code: `selected-works-hero` still has the `showDetails` "More" disclosure and a company,
+  `selected-works-item` shows a company, `Button` has a `text-white` variant, and `hr`, `code`, `dots-divider` and `divider` keep
+  their old names and roles.
 - Figma text without a style, on purpose: the "UI" glyph of the `uicolors` brand logo (Inter ExtraBold 80), the cover
   title, the moodboard specimens ("Aa", the Patrick Hand line).
 - Figma text in the Wireframe mode is always weight 400: Patrick Hand has one weight and the browser synthesizes bold,
-  which Figma cannot do, so headings lose their faux bold there. `H4` to `H6` (`typography-h4.tsx` to
-  `typography-h6.tsx`) still exist in code, unused; the Figma styles and components are removed.
+  which Figma cannot do, so headings lose their faux bold there.
 - Figma approximates the Wireframe sketch shapes with per-corner circular radii and an outline (see the 3.2 sketch row);
   it does not model the percentage blob, pill and knob radii, the 1 to 6° tilt of the outlines and the knob, the wobble
   blobs of the typewriter corner marks, the pencil crop marks or grayscale media, motion (the `motion` variables hold
   the durations and curves as
-  values, but nothing binds to them), the avatar hover scale (drawn as a 106 % size), the canvas snowfall, and the
-  non-visual modules (`Animate`, `ScrollToTop`, intro and home copy). The theme, tools and technologies drawers are
-  copies of the `drawer` variants, because instances cannot take new children. The theme and appearance selects use
-  Lucide icons, the code uses Heroicons solid. The `term` underline is a dotted text decoration in Figma, which cannot
+  values, but nothing binds to them), the avatar hover scale (drawn as a 106 % size), and the
+  non-visual modules (`Animate`, `ScrollToTop`, intro and home copy). The tools and technologies drawers are
+  copies of the `drawer` variants, because instances cannot take new children. The `term` underline is a dotted text decoration in Figma, which cannot
   draw the round dot tile; the home frames differ from the page by a few pixels (hero 488 vs 496 on desktop). Project cards are the code component `ProjectCard` (`feature/selected-works`, `variant` `hero | list`)
   and the Figma components `selected-works-item` and
-  `selected-works-hero` on `↪ features`. The selected-works frames do not model the `scale-105` bleed of the project
-  images (the list images are the real wallpapers at the loaded 1.75 ratio, 640 × 366), and set the Trodat inline code
+  `selected-works-hero` on `↪ features`. The selected-works frames still draw the list images in
+  the reading column at 640 × 366 (code: panorama width), and set the Trodat inline code
   as per-word text nodes.

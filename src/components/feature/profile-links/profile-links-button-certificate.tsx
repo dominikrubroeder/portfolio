@@ -30,7 +30,6 @@ export function ButtonCertificate({
 
   return (
     <BrandLink
-      brandLogoId={logoId}
       brand={{ name, href: certificate.href, logo: logos[name] }}
       size="small"
       label={

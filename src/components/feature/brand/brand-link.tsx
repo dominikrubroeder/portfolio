@@ -9,7 +9,6 @@ import type { Brand } from '@/components/feature/brand';
 import { cn } from '@/lib/utils';
 
 export function BrandLink({
-  brandLogoId,
   brand,
   size = 'medium',
   showLabel,
@@ -18,7 +17,6 @@ export function BrandLink({
   label,
   className
 }: {
-  brandLogoId: string;
   brand: Brand;
   size?: 'small' | 'medium';
   showLabel?: boolean;
@@ -54,11 +52,7 @@ export function BrandLink({
       {!!brand.logo ? (
         brand.logo
       ) : (
-        <BrandLogo
-          id={brandLogoId}
-          brand={brand.name}
-          className="mx-auto flex"
-        />
+        <BrandLogo brand={brand.name} className="mx-auto flex" />
       )}
 
       <div

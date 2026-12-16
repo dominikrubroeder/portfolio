@@ -36,7 +36,7 @@ const copy: Record<Locale, Record<DesignPrincipleId, DesignPrincipleCopy>> = {
     context: {
       title: 'Gestalte im Kontext',
       description: 'der Nutzer, der Umgebung, der Marke',
-      hint: 'Für wen ist das Design vorgesehen? In welcher Umgebung ist es vorgesehen? In welchem Markenkontext gestalten wir?'
+      hint: 'Für wen ist das Design vorgesehen? In welcher Umgebung findet es statt? In welchem Markenkontext gestalten wir?'
     },
     system: {
       title: 'Gestalte ein System',
@@ -74,13 +74,14 @@ const copy: Record<Locale, Record<DesignPrincipleId, DesignPrincipleCopy>> = {
   en: {
     context: {
       title: 'Design in context',
-      description: 'of the people, of the environment, of the brand',
+      description:
+        'of the people, of the environment, of the brand. For whom is the design intended? Where does it happen? In which brand context are we designing?',
       hint: 'For whom is the design intended? In which environment is it intended? In which brand context are we designing?'
     },
     system: {
       title: 'Design in system',
       description:
-        'streamline processes, principles, components as close as possible for one ecosystem'
+        'streamline processes, principles, components as close as possible for one holistic ecosystem'
     },
     problem: {
       title: 'Design problem-focused',
@@ -95,7 +96,7 @@ const copy: Record<Locale, Record<DesignPrincipleId, DesignPrincipleCopy>> = {
     sustainable: {
       title: 'Design sustainable',
       description:
-        'make maintainable systems that are documented, upgradeable, durable and efficient',
+        'make maintainable systems that are documented, reusable, durable and efficient',
       hint: 'Is the system maintainable, documented, upgradable, testable, verifiable, durable and efficient?'
     },
     experience: {
@@ -105,7 +106,7 @@ const copy: Record<Locale, Record<DesignPrincipleId, DesignPrincipleCopy>> = {
     },
     purpose: {
       title: 'Design purposive',
-      description: 'serving a clear goal, action or higher intent',
+      description: 'serve a clear goal, action or specific intent',
       hint: 'Does it fulfil a clear goal, purpose or specific intent?'
     }
   }

@@ -6,6 +6,7 @@ import {
   getProjectsHeroBlockquote,
   HERO_PROJECT_TITLE
 } from './selected-works-content';
+import { getParagraphsText } from './selected-works-helper';
 import { getProjects } from './selected-works-translations';
 
 import type { Project, ProjectResponsibility } from './selected-works-types';
@@ -33,27 +34,28 @@ const toResponsibilityApi = (
 // The logo is a React node and stays out; the preview image becomes a URL.
 const toProjectApi = (project: Project) => ({
   title: project.title,
-  ...(project.subline && { subline: project.subline }),
   featured: project.title === HERO_PROJECT_TITLE,
   category: project.category,
-  url: project.url,
+  ...(project.url && { url: project.url }),
   isCurrent: project.isCurrent,
   isActive: project.isActive,
-  description: project.description,
+  description: getParagraphsText(project.description),
+  ...(project.description?.some(({ links }) => links?.length) && {
+    descriptionLinks: project.description.flatMap(({ links }) => links ?? [])
+  }),
   ...(project.timeframe && { timeframe: project.timeframe }),
   ...(project.role && { role: project.role }),
   responsibilities: (project.responsibilities ?? []).map(toResponsibilityApi),
   tools: (project.tools ?? []).map(toBrandApi),
   technologies: (project.technologies ?? []).map(toBrandApi),
-  companies: (project.companies ?? []).map(({ label, href }) => ({
-    label,
-    ...(href && { href })
-  })),
   ...(project.demoUrls?.length && { demoUrls: project.demoUrls }),
   ...(project.previewImage && {
     previewImage: absoluteUrl(encodeURI(project.previewImage.src))
   }),
-  ...(project.notes && { notes: project.notes })
+  ...(project.notes && { notes: getParagraphsText(project.notes) }),
+  ...(project.notes?.some(({ links }) => links?.length) && {
+    notesLinks: project.notes.flatMap(({ links }) => links ?? [])
+  })
 });
 
 export function buildSelectedWorksApi(locale: Locale) {

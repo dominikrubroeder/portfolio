@@ -1,7 +1,7 @@
 import { useLocale } from 'next-intl';
 
 import { getBrandGroupLabel } from './brand-group-labels';
-import { BrandRow } from './brand-row';
+import { BrandRowList } from './brand-row-list';
 
 import type { Brand } from './brand-types';
 
@@ -22,17 +22,11 @@ export function BrandGroupList({
 
   return (
     <ul className="my-0 grid list-none gap-6 space-y-0">
-      {sorted.map(({ group, label, children }, index) => (
+      {sorted.map(({ group, label, children }) => (
         <li key={group} className="space-y-2">
           <b className="block">{label}</b>
 
-          <ul className="my-0 list-none space-y-5 rounded-xl border bg-background p-4 in-data-[theme=wireframe]:rounded-(--sketch-button-radius)! in-data-[theme=wireframe]:border-[1.5px] in-data-[theme=wireframe]:border-foreground">
-            {children.map((brand) => (
-              <li key={brand.name}>
-                <BrandRow brand={brand} index={index} showDescription={false} />
-              </li>
-            ))}
-          </ul>
+          <BrandRowList brands={children} />
         </li>
       ))}
     </ul>

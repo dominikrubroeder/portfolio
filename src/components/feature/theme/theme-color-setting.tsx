@@ -33,13 +33,7 @@ const colors = [
   }
 ] as const;
 
-export function ThemeColorSetting({
-  className,
-  includeNeutral = true
-}: BaseComponentProps & {
-  /** The neutral (foreground/background) swatch belongs in the theme drawer, not the header. */
-  includeNeutral?: boolean;
-}) {
+export function ThemeColorSetting({ className }: BaseComponentProps) {
   const themeColor = useThemeSetting('themeColor');
   const isInitialized = useThemeSetting('isInitialized');
   const { setThemeColor } = useThemeActions();
@@ -48,7 +42,7 @@ export function ThemeColorSetting({
   return (
     <ButtonGroup className={className}>
       {colors
-        .filter((color) => includeNeutral || color.value !== 'foreground')
+        .filter((color) => color.value !== 'foreground')
         .map((color) => {
           const selected = isInitialized && themeColor === color.value;
 
@@ -61,14 +55,14 @@ export function ThemeColorSetting({
                   type="button"
                   aria-label={t(color.value)}
                   aria-pressed={selected}
-                  className={`relative flex size-8 shrink-0 items-center justify-center rounded-full after:absolute after:-inset-[7px] after:content-[''] hover:scale-110 active:scale-100 in-data-[theme=wireframe]:rounded-(--sketch-blob-radius) in-data-[theme=wireframe]:before:pointer-events-none in-data-[theme=wireframe]:before:absolute in-data-[theme=wireframe]:before:-inset-0.5 in-data-[theme=wireframe]:before:-rotate-2 in-data-[theme=wireframe]:before:rounded-(--sketch-blob-outline-radius) in-data-[theme=wireframe]:before:border-2 in-data-[theme=wireframe]:before:border-foreground in-data-[theme=wireframe]:before:content-[''] [html[data-theme-animations=on]_&]:motion-safe:interactive ${color.className}`}
+                  className={`relative flex size-5 shrink-0 items-center justify-center rounded-full after:absolute after:-inset-x-1 after:-inset-y-[13px] after:content-[''] hover:scale-110 active:scale-100 in-data-[theme=wireframe]:rounded-(--sketch-blob-radius) in-data-[theme=wireframe]:before:pointer-events-none in-data-[theme=wireframe]:before:absolute in-data-[theme=wireframe]:before:-inset-0.5 in-data-[theme=wireframe]:before:-rotate-2 in-data-[theme=wireframe]:before:rounded-(--sketch-blob-outline-radius) in-data-[theme=wireframe]:before:border-2 in-data-[theme=wireframe]:before:border-foreground in-data-[theme=wireframe]:before:content-[''] xs:size-6 xs:after:-inset-x-[5px] xs:after:-inset-y-[11px] sm:size-8 sm:after:-inset-[7px] [html[data-theme-animations=on]_&]:motion-safe:interactive ${color.className}`}
                   onClick={() => setThemeColor(color.value)}
                 />
               }
             >
               {selected && (
                 <CheckIcon
-                  className={`size-4 shrink-0 ${color.checkClassName}`}
+                  className={`size-3 shrink-0 xs:size-3.5 sm:size-4 ${color.checkClassName}`}
                 />
               )}
             </Tooltip>

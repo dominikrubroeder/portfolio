@@ -3,11 +3,15 @@ import type { Brand } from '@/components/feature/brand';
 import { getDesignPrinciples } from '@/components/feature/design-principles';
 import { footerCertifications } from '@/components/feature/footer';
 import { headerIdentity } from '@/components/feature/header';
-import { getIntroductionStatements } from '@/components/feature/introduction';
+import {
+  getAboutMe,
+  getIntroductionStatements
+} from '@/components/feature/introduction';
 import type { IntroductionParagraph } from '@/components/feature/introduction';
 import {
   getProjects,
   getProjectsHeroBlockquote,
+  getParagraphsMarkdown,
   getResponsibilityMarkdown,
   HERO_PROJECT_TITLE
 } from '@/components/feature/selected-works';
@@ -28,12 +32,15 @@ const LABELS: Record<Locale, Record<string, string>> = {
   de: {
     back: 'Zurück zur Website',
     introduction: 'Vorstellung',
+    aboutMe: 'Über mich',
     principles: 'Prinzipien',
     mainTools: 'Wichtigste Tools',
     mainTechnologies: 'Wichtigste Technologien',
     moreTools: 'Weitere Tools',
     moreTechnologies: 'Weitere Technologien',
-    ongoing: 'Laufend',
+    ongoing: 'heute',
+    tools: 'Tools & Ressourcen',
+    technologies: 'Technologien',
     fields: 'Verantwortungsbereiche',
     selectedWorks: 'Ausgewählte Projekte',
     certifications: 'Zertifikate'
@@ -41,12 +48,15 @@ const LABELS: Record<Locale, Record<string, string>> = {
   en: {
     back: 'Back to the site',
     introduction: 'Introduction',
+    aboutMe: 'About me',
     principles: 'Principles',
     mainTools: 'Main tools',
     mainTechnologies: 'Main technologies',
     moreTools: 'More tools',
     moreTechnologies: 'More technologies',
-    ongoing: 'Ongoing',
+    ongoing: 'Present',
+    tools: 'Tools & Resources',
+    technologies: 'Technologies',
     fields: 'Fields',
     selectedWorks: 'Selected works',
     certifications: 'Certifications'
@@ -93,13 +103,28 @@ const termMarkdown = (text: string, terms: Record<string, string> = {}) =>
 const paragraphMarkdown = (
   paragraph: IntroductionParagraph,
   terms?: Record<string, string>
-): string =>
-  typeof paragraph === 'string'
-    ? termMarkdown(paragraph, terms)
-    : [
-        `> ${paragraph.quote}`,
-        ...(paragraph.author ? [`>`, `> – ${paragraph.author}`] : [])
-      ].join('\n');
+): string => {
+  if (typeof paragraph === 'string') return termMarkdown(paragraph, terms);
+
+  if ('list' in paragraph) {
+    return list(
+      paragraph.list.map((item) => {
+        const text = (paragraph.links ?? []).reduce(
+          (result, { label, href }) => result.replace(label, link(label, href)),
+          termMarkdown(item, terms)
+        );
+        const lead = paragraph.leads?.find((label) => text.startsWith(label));
+
+        return lead ? `**${lead}**${text.slice(lead.length)}` : text;
+      })
+    );
+  }
+
+  return [
+    `> ${paragraph.quote}`,
+    ...(paragraph.author ? [`>`, `> – ${paragraph.author}`] : [])
+  ].join('\n');
+};
 
 const principlesMarkdown = (locale: Locale) =>
   `### ${LABELS[locale].principles}\n\n${getDesignPrinciples(locale)
@@ -108,6 +133,11 @@ const principlesMarkdown = (locale: Locale) =>
         `${index + 1}. **${title}** — ${description}`
     )
     .join('\n')}`;
+
+const aboutMeMarkdown = (locale: Locale) =>
+  `### ${LABELS[locale].aboutMe}\n\n${getAboutMe(locale)
+    .map((paragraph) => paragraphMarkdown(paragraph))
+    .join('\n\n')}`;
 
 const introductionSection = (locale: Locale): string[] => [
   `## ${LABELS[locale].introduction}`,
@@ -119,8 +149,10 @@ const introductionSection = (locale: Locale): string[] => [
           paragraphMarkdown(paragraph, terms)
         )
       ].join('\n\n'),
-      // Same order as the page: principles follow the first statement.
-      ...(index === 0 ? [principlesMarkdown(locale)] : [])
+      // Same order as the page: "About me" follows the hero statement, and the
+      // principles follow the second statement.
+      ...(index === 0 ? [aboutMeMarkdown(locale)] : []),
+      ...(index === 1 ? [principlesMarkdown(locale)] : [])
     ]
   ),
   `### ${LABELS[locale].mainTools}\n\n${brandList(mainTools)}`,
@@ -135,27 +167,29 @@ const projectSection = (
   project: ReturnType<typeof getProjects>[number],
   locale: Locale
 ): string => {
-  const companies = (project.companies ?? []).map((company) =>
-    company.href ? link(company.label, company.href) : company.label
-  );
   const meta = [
-    companies.join(', '),
     project.timeframe,
     project.isActive ? LABELS[locale].ongoing : undefined
   ]
     .filter(Boolean)
-    .join(' · ');
+    .join(' – ');
 
   return [
     `### ${project.title}`,
     meta,
-    project.description,
-    project.subline,
+    getParagraphsMarkdown(project.description),
+    ...(['tools', 'technologies'] as const).map((key) =>
+      project[key]?.length
+        ? `${LABELS[locale][key]}: ${project[key].map(({ name }) => name).join(', ')}`
+        : undefined
+    ),
     project.responsibilities?.length
       ? `${LABELS[locale].fields}:\n\n${list(project.responsibilities.map(getResponsibilityMarkdown))}`
       : undefined,
-    link(viewProject(locale, project.title), project.url),
-    project.notes
+    project.url
+      ? link(viewProject(locale, project.title), project.url)
+      : undefined,
+    getParagraphsMarkdown(project.notes)
   ]
     .filter(Boolean)
     .join('\n\n');

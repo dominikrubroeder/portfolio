@@ -1,60 +1,62 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps } from 'react';
 
 import { ArrowUpRightIcon } from '@heroicons/react/16/solid';
 import { useTranslations } from 'next-intl';
 
 import { cn } from '@/lib/utils';
 
-import type { ColorProp, SizeProp } from '@/lib/types';
-
+// Link to another site inside running text. It stays `inline`, so it wraps with
+// the sentence, and its visible text is its accessible name.
 export function ExternalLink({
   href,
-  variant = 'underline',
-  size = 'md',
-  color = 'foreground',
+  color = 'primary',
   className,
   showExternalIndicator = true,
   children,
   ...rest
 }: {
   href: string;
-  variant?: 'underline' | 'text';
-  size?: SizeProp;
-  color?: ColorProp;
-  className?: string;
+  color?: 'primary' | 'primary-foreground' | 'foreground' | 'muted';
   showExternalIndicator?: boolean;
-  children: ReactNode;
-} & React.HTMLAttributes<HTMLAnchorElement>) {
+  children: string;
+} & Omit<ComponentProps<'a'>, 'href' | 'children' | 'color'>) {
   const t = useTranslations('Ui');
+
+  // The last word and the icon stay together, so the icon never wraps alone.
+  const lastWordStart = children.lastIndexOf(' ') + 1;
 
   return (
     <a
+      {...rest}
       href={href}
-      className={cn(
-        'group relative items-center rounded px-1 hover:bg-muted active:bg-muted [&_img]:inline-block [&_img]:align-middle [&_svg]:inline-block [&_svg]:align-text-top [&_svg:first-child]:mb-1 [&_svg:first-child]:align-middle',
-        variant === 'underline',
-        color === 'primary' &&
-          'text-primary-text hover:text-primary-text-hover',
-        color === 'primary-foreground' &&
-          'text-primary-foreground hover:text-primary-hover',
-        color === 'foreground' && 'text-foreground',
-        color === 'muted' && 'text-muted-foreground hover:text-foreground',
-        color === 'current' && 'text-current',
-        size === 'xs' && 'space-x-0.5 text-xs [&_img]:size-3 [&_svg]:size-3',
-        size === 'sm' && 'space-x-0.5 text-sm [&_img]:size-3 [&_svg]:size-3',
-        size === 'md' && 'space-x-1 text-base [&_img]:size-4 [&_svg]:size-4',
-        size === 'lg' && 'space-x-1 text-lg [&_img]:size-5 [&_svg]:size-5',
-        className
-      )}
       target="_blank"
       rel="noopener noreferrer"
-      title={rest.title || t('externalLinkTitle', { href })}
-      aria-label={rest['aria-label'] || t('externalLinkLabel', { href })}
-      {...rest}
+      className={cn(
+        'rounded-sm underline underline-offset-4',
+        color === 'primary' &&
+          'text-primary-text hover:text-primary-text-hover',
+        // On a `bg-primary` band the color stays; the underline marks hover.
+        color === 'primary-foreground' &&
+          'text-primary-foreground hover:text-primary-foreground hover:no-underline',
+        color === 'foreground' && 'text-foreground hover:text-primary-text',
+        color === 'muted' && 'text-muted-foreground hover:text-foreground',
+        className
+      )}
     >
-      {children}
+      {children.slice(0, lastWordStart)}
 
-      {showExternalIndicator && <ArrowUpRightIcon />}
+      <span className="whitespace-nowrap">
+        {children.slice(lastWordStart)}
+
+        {showExternalIndicator && (
+          <ArrowUpRightIcon
+            aria-hidden
+            className="ml-0.5 inline size-[1em] align-[-0.125em]"
+          />
+        )}
+      </span>
+
+      <span className="sr-only"> {t('opensInNewTab')}</span>
     </a>
   );
 }

@@ -7,10 +7,11 @@ import { preload } from 'react-dom';
 
 import { Blockquote } from '@/components/ui/blockquote';
 import { Container } from '@/components/ui/container';
-import { DotsDivider } from '@/components/ui/dots-divider';
+import { Divider } from '@/components/ui/divider';
 import { PageTemplate } from '@/components/ui/page-template';
 
 import {
+  getParagraphsText,
   getProject,
   getProjectImageSize,
   getProjects,
@@ -51,44 +52,29 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// Number of list images (after the hero) preloaded in the server HTML.
-// The rest load lazily, so the 3-6 MB wallpapers do not compete with the hero.
-const PRELOADED_LIST_IMAGES = 1;
-
 // The images render inside client reveal wrappers, so `preload` on <Image>
-// emits no <link> in the server HTML. Preload the above-the-fold ones here.
-function preloadProjectImages(locale: Locale) {
-  const projects = getProjects(locale);
-  const listProjects = projects.filter(
-    (project) => project.title !== HERO_PROJECT_TITLE && project.previewImage
-  );
-  const heroProject = getProject({ title: HERO_PROJECT_TITLE, locale });
+// emits no <link> in the server HTML. Preload the hero image here; the list
+// images sit below the fold and load lazily.
+function preloadHeroImage(locale: Locale) {
+  const image = getProject({
+    title: HERO_PROJECT_TITLE,
+    locale
+  })?.previewImage;
 
-  const targets = [
-    ...(heroProject?.previewImage
-      ? [{ project: heroProject, isHero: true }]
-      : []),
-    ...listProjects
-      .slice(0, PRELOADED_LIST_IMAGES)
-      .map((project) => ({ project, isHero: false }))
-  ];
+  if (!image) return;
 
-  for (const { project, isHero } of targets) {
-    if (!project.previewImage) continue;
+  const { props } = getImageProps({
+    src: image,
+    alt: '',
+    ...getProjectImageSize(image)
+  });
 
-    const { props } = getImageProps({
-      src: project.previewImage,
-      alt: '',
-      ...getProjectImageSize(project.previewImage, isHero ? 'hero' : 'list')
-    });
-
-    preload(props.src, {
-      as: 'image',
-      imageSrcSet: props.srcSet,
-      imageSizes: props.sizes,
-      fetchPriority: isHero ? 'high' : 'auto'
-    });
-  }
+  preload(props.src, {
+    as: 'image',
+    imageSrcSet: props.srcSet,
+    imageSizes: props.sizes,
+    fetchPriority: 'high'
+  });
 }
 
 export default async function SelectedWorksPage() {
@@ -97,7 +83,7 @@ export default async function SelectedWorksPage() {
   const projects = getProjects(locale);
   const projectsHeroHighlight = getProjectsHeroHighlight(locale);
 
-  preloadProjectImages(locale);
+  preloadHeroImage(locale);
 
   const heroProject = getProject({ title: HERO_PROJECT_TITLE, locale });
   const listProjects = projects.filter(
@@ -118,7 +104,7 @@ export default async function SelectedWorksPage() {
             (project) => ({
               name: project.title,
               url: project.url,
-              description: project.description
+              description: getParagraphsText(project.description)
             })
           )
         })}
@@ -140,20 +126,20 @@ export default async function SelectedWorksPage() {
             )
         )}
       >
-        <DotsDivider />
+        <Divider />
 
         {heroProject && <ProjectCard project={heroProject} variant="hero" />}
 
-        <DotsDivider />
+        <Divider />
 
-        <Container as="section">
+        <Container as="section" size="full-width">
           <Ul className="space-y-10 sm:space-y-12">
             {listProjects.map((project, index) => (
               // The dots divider sits inside the item, so the list holds items only.
               <li key={project.title} className="space-y-10 sm:space-y-12">
                 <ProjectCard project={project} />
 
-                {index + 1 !== listProjects.length && <DotsDivider />}
+                {index + 1 !== listProjects.length && <Divider />}
               </li>
             ))}
           </Ul>

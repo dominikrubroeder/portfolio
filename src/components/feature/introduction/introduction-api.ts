@@ -9,6 +9,7 @@ import {
 } from '@/components/feature/technologies';
 import { mainTools, moreTools } from '@/components/feature/tools';
 
+import { getAboutMe } from './introduction-about-me';
 import { getIntroductionStatements } from './introduction-content';
 
 import type { Locale } from 'next-intl';
@@ -16,6 +17,7 @@ import type { Locale } from 'next-intl';
 export function buildIntroductionApi(locale: Locale) {
   return {
     statements: getIntroductionStatements(locale),
+    aboutMe: getAboutMe(locale),
     principles: getDesignPrinciples(locale).map(toDesignPrincipleApi),
     tools: {
       main: mainTools.map(toBrandApi),

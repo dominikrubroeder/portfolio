@@ -3,14 +3,11 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 import { Animate } from '@/components/ui/animate';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
-import { Divider } from '@/components/ui/divider';
-import { ExternalLink } from '@/components/ui/external-link';
-import { Hr } from '@/components/ui/hr';
 import { Tooltip } from '@/components/ui/tooltip';
 
+import { BrandRowList } from '@/components/feature/brand';
 import { H2, Ul } from '@/components/feature/typography';
 
 import { cn } from '@/lib/utils';
@@ -19,7 +16,12 @@ import {
   getProjectImageSize,
   getResponsibilityText
 } from './selected-works-helper';
+import {
+  ProjectLinkedText,
+  ProjectParagraphText
+} from './selected-works-paragraph';
 import { ProjectResponsibilityItem } from './selected-works-responsibility';
+import { ProjectStackDrawer } from './selected-works-stack-drawer';
 
 import type { Project, ProjectCardVariant } from './selected-works-types';
 
@@ -41,8 +43,8 @@ export function ProjectCard({
     <Image
       src={project.previewImage}
       alt={t('previewAlt', { title: project.title })}
-      {...getProjectImageSize(project.previewImage, variant)}
-      className={cn(!isHero && 'block w-full scale-105')}
+      {...getProjectImageSize(project.previewImage)}
+      className="block w-full"
       draggable={false}
       placeholder="blur"
       preload={isHero}
@@ -53,7 +55,7 @@ export function ProjectCard({
     </div>
   );
 
-  const visualLink = (
+  const visualLink = project.url && (project.previewImage || project.logo) && (
     <Tooltip
       content={openLabel}
       centered
@@ -64,12 +66,7 @@ export function ProjectCard({
           target="_blank"
           rel="noopener noreferrer"
           // The large image keeps its size on press, unlike other links.
-          className={cn(
-            'active:scale-100',
-            isHero
-              ? 'relative mx-auto block max-w-container-panorama space-y-2 sm:space-y-0'
-              : 'space-y-2'
-          )}
+          className="relative mx-auto block max-w-container-panorama active:scale-100"
         />
       }
     >
@@ -87,48 +84,16 @@ export function ProjectCard({
       >
         {project.title}
       </H2>
-
-      <small className="flex flex-wrap items-center gap-2">
-        <ul className="my-0 -mr-1">
-          {project.companies?.map((company, index) => (
-            <li
-              key={`Project ${project.title} company ${company.label} ${index}`}
-            >
-              {company.href ? (
-                <ExternalLink
-                  variant={isHero ? undefined : 'text'}
-                  href={company.href}
-                  size="sm"
-                  color={isHero ? 'primary-foreground' : 'muted'}
-                  className="mr-0 -ml-1"
-                >
-                  <span>{company.label}</span>
-                </ExternalLink>
-              ) : (
-                <span className={cn(isHero && 'text-primary-foreground')}>
-                  {company.label}
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-
-        <Divider variant="dot" className={cn(isHero && 'bg-white')} />
-
-        <span className={cn(isHero && 'text-primary-foreground')}>
-          {project.timeframe}
-          {project.isActive && (
-            <>
-              {' – '}
-              <Badge size="sm" variant={isHero ? 'white' : 'muted'}>
-                {t('ongoing')}
-              </Badge>
-            </>
-          )}
-        </span>
-      </small>
     </div>
   );
+
+  const description = project.description?.map((paragraph) => (
+    <ProjectParagraphText
+      key={paragraph.text}
+      paragraph={paragraph}
+      onPrimary={isHero}
+    />
+  ));
 
   const responsibilities = project.responsibilities?.length ? (
     <Ul
@@ -147,13 +112,65 @@ export function ProjectCard({
     </Ul>
   ) : null;
 
-  const cta = (
-    <Button
-      variant={isHero ? 'contained-white' : 'text-primary'}
-      href={project.url}
-    >
-      {t('view', { title: project.title })}
-    </Button>
+  // Set apart from the copy above, but still close enough to belong to it.
+  const cta = project.url && (
+    <div className="mt-4">
+      <Button
+        variant={isHero ? 'contained-white' : 'text-primary'}
+        href={project.url}
+      >
+        {t('view', { title: project.title })}
+      </Button>
+    </div>
+  );
+
+  // Tools and technologies are detail: a headline each, the list waits in its drawer.
+  const stack = (['tools', 'technologies'] as const).flatMap((key) =>
+    project[key]?.length ? [{ key, brands: project[key] }] : []
+  );
+
+  // The timeframe is a small label over its value; each list is a headline row
+  // that opens its drawer.
+  const stackRows = (project.timeframe || stack.length > 0) && (
+    <div className={cn('mt-6', isHero && 'text-primary-foreground')}>
+      {project.timeframe && (
+        // The value carries the emphasis.
+        <dl className={cn('py-1', stack.length > 0 && 'pb-2')}>
+          <dt className="text-sm">{t('timeframe')}</dt>
+          <dd className="font-semibold">
+            {project.timeframe}
+            {project.isActive && ` – ${t('ongoing')}`}
+          </dd>
+        </dl>
+      )}
+
+      {stack.map(({ key, brands }) => (
+        <div key={key} className="py-1">
+          <ProjectStackDrawer
+            title={t(key)}
+            projectTitle={project.title}
+            projectSuffix={t('stack.of', { title: project.title })}
+            closeLabel={t(`stack.${key}.close`)}
+            onPrimary={isHero}
+          >
+            <BrandRowList brands={brands} />
+          </ProjectStackDrawer>
+        </div>
+      ))}
+    </div>
+  );
+
+  const notes = project.notes && (
+    <div className="mt-3 space-y-1">
+      {project.notes.map((note) => (
+        <small
+          key={note.text}
+          className={cn('block', isHero && 'text-primary-foreground')}
+        >
+          <ProjectLinkedText paragraph={note} onPrimary={isHero} />
+        </small>
+      ))}
+    </div>
   );
 
   if (isHero) {
@@ -169,25 +186,15 @@ export function ProjectCard({
           <Container as="div">
             {header}
 
-            {project.description && (
-              <p className="mt-2 text-primary-foreground">
-                {project.description}
-              </p>
-            )}
-
-            <p className="mt-2">{project.subline}</p>
-
-            <Hr className="my-3 w-4 border-primary-foreground/16 text-primary-foreground" />
+            {description}
 
             {responsibilities}
 
             {cta}
 
-            {project.notes && (
-              <small className="mt-3 block text-primary-foreground">
-                {project.notes}
-              </small>
-            )}
+            {notes}
+
+            {stackRows}
           </Container>
         </Container>
       </Animate>
@@ -196,28 +203,25 @@ export function ProjectCard({
 
   return (
     <Animate>
-      <div className="grid gap-4">
+      <div className="space-y-4">
+        {/* The image is as wide as the hero image, the copy stays in the reading column. */}
         {visualLink}
 
-        <div className="flex-1">
+        <Container as="div">
           <div className="space-y-2">
             {header}
 
-            <p className="text-foreground">{project.description}</p>
-
-            <p className="text-foreground">{project.subline}</p>
-
-            <Hr className="my-3 w-4" />
+            {description}
 
             {responsibilities}
           </div>
 
           {cta}
 
-          {project.notes && (
-            <small className="mt-3 block">{project.notes}</small>
-          )}
-        </div>
+          {notes}
+
+          {stackRows}
+        </Container>
       </div>
     </Animate>
   );

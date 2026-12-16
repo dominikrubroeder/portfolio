@@ -275,6 +275,18 @@ export const tools: Tools = [
     group: 'Research + Studies + Statistics',
     children: [
       {
+        name: 'W3C',
+        href: 'https://www.w3.org'
+      },
+      {
+        name: 'GOV.UK',
+        href: 'https://design-system.service.gov.uk'
+      },
+      {
+        name: 'Laws of UX',
+        href: 'https://lawsofux.com'
+      },
+      {
         name: 'Baymard Institute',
         href: 'https://baymard.com'
       },
@@ -283,7 +295,7 @@ export const tools: Tools = [
         href: 'https://developer.apple.com/design/human-interface-guidelines'
       },
       {
-        name: 'Nielsen Norman Group',
+        name: 'NN/g',
         href: 'https://www.nngroup.com'
       },
       {

@@ -5,13 +5,14 @@ import { getTools } from '@/components/feature/tools';
 
 import type { BaseComponentProps } from '@/lib/types';
 
-export function ButtonGithub({ id, className }: BaseComponentProps) {
+export function ButtonGithub({
+  className
+}: Pick<BaseComponentProps, 'className'>) {
   const t = useTranslations('ProfileLinks');
   const github = getTools({ names: ['GitHub'] })?.[0];
 
   return (
     <BrandLink
-      brandLogoId={id || 'button-github'}
       brand={github}
       size="small"
       href="https://github.com/dominikrubroeder"

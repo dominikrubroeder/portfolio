@@ -5,6 +5,7 @@ import {
   toDesignPrincipleApi
 } from '@/components/feature/design-principles';
 
+import { getAboutMe } from './introduction-about-me';
 import { buildIntroductionApi } from './introduction-api';
 import { getIntroductionStatements } from './introduction-content';
 
@@ -13,6 +14,7 @@ const api = buildIntroductionApi('en');
 describe('buildIntroductionApi', () => {
   it('carries the page copy unchanged', () => {
     expect(api.statements).toEqual(getIntroductionStatements('en'));
+    expect(api.aboutMe).toEqual(getAboutMe('en'));
     expect(api.principles).toEqual(
       getDesignPrinciples('en').map(toDesignPrincipleApi)
     );

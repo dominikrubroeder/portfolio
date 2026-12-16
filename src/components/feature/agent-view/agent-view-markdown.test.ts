@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
 import { getBrandGroupLabel } from '@/components/feature/brand';
+import { getDesignPrinciples } from '@/components/feature/design-principles';
 import { footerCertifications } from '@/components/feature/footer';
-import { getIntroductionStatements } from '@/components/feature/introduction';
+import {
+  getAboutMe,
+  getIntroductionStatements
+} from '@/components/feature/introduction';
 import {
   getProjects,
-  getProjectsHeroBlockquote
+  getProjectsHeroBlockquote,
+  HERO_PROJECT_TITLE
 } from '@/components/feature/selected-works';
 import {
   mainTechnologies,
@@ -84,6 +89,34 @@ describe.each(['en', 'de'] as const)(
       });
     });
 
+    it('lists the about me copy and the principles in page order', () => {
+      const [first] = getAboutMe(locale);
+      const [principle] = getDesignPrinciples(locale);
+      const [hero, second, third] = getIntroductionStatements(locale);
+      const positions = [
+        `### ${hero.text}`,
+        first as string,
+        `### ${second.text}`,
+        principle.title,
+        `### ${third.text}`
+      ].map((part) => markdown.indexOf(part));
+
+      expect(positions).not.toContain(-1);
+      expect(positions).toEqual([...positions].sort((a, b) => a - b));
+      expect(markdown).toContain('> ');
+    });
+
+    it('writes the lead-ins of the about me list in bold', () => {
+      const leads = getAboutMe(locale).flatMap((paragraph) =>
+        typeof paragraph !== 'string' && 'list' in paragraph
+          ? (paragraph.leads ?? [])
+          : []
+      );
+
+      expect(leads.length).toBeGreaterThan(0);
+      for (const lead of leads) expect(markdown).toContain(`- **${lead}**`);
+    });
+
     it('lists the introduction before projects, hero project first', () => {
       const selectedWorksAt = markdown.indexOf(`## ${selectedWorksHeading}`);
 
@@ -91,9 +124,9 @@ describe.each(['en', 'de'] as const)(
         selectedWorksAt
       );
       expect(markdown).toContain(`> ${getProjectsHeroBlockquote(locale)}`);
-      expect(markdown.indexOf('### Value Booster')).toBeLessThan(
+      expect(markdown.indexOf(`### ${HERO_PROJECT_TITLE}`)).toBeLessThan(
         markdown.indexOf(
-          `### ${projects.find((p) => p.title !== 'Value Booster')?.title}`
+          `### ${projects.find((p) => p.title !== HERO_PROJECT_TITLE)?.title}`
         )
       );
 
@@ -101,7 +134,7 @@ describe.each(['en', 'de'] as const)(
         expect(markdown.indexOf(`### ${project.title}`)).toBeGreaterThan(
           selectedWorksAt
         );
-        expect(markdown).toContain(`(${project.url})`);
+        if (project.url) expect(markdown).toContain(`(${project.url})`);
       });
     });
 
