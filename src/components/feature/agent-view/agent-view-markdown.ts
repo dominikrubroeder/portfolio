@@ -14,6 +14,7 @@ import {
   HERO_PROJECT_TITLE,
   projects
 } from '@/components/feature/selected-works';
+import { getSkills } from '@/components/feature/skills';
 import { socials } from '@/components/feature/socials';
 import {
   mainTechnologies,
@@ -29,6 +30,7 @@ const LABELS = {
   back: 'Back to the site',
   introduction: 'Introduction',
   aboutMe: 'About me',
+  skills: 'Custom skills',
   principles: 'Principles',
   mainTools: 'Main tools',
   mainTechnologies: 'Main technologies',
@@ -39,6 +41,8 @@ const LABELS = {
   technologies: 'Technologies',
   fields: 'Fields',
   selectedWorks: 'Selected works',
+  customerProjects: 'Customer projects',
+  personalProjects: 'Personal projects',
   certifications: 'Certifications'
 };
 
@@ -112,6 +116,14 @@ const aboutMeMarkdown = () =>
     .map((paragraph) => paragraphMarkdown(paragraph))
     .join('\n\n')}`;
 
+const skillsMarkdown = () =>
+  `#### ${LABELS.skills}\n\n${list(
+    getSkills().map(
+      ({ name, description, href }) =>
+        `${href ? link(name, href) : name}: ${description}`
+    )
+  )}`;
+
 const introductionSection = (): string[] => [
   `## ${LABELS.introduction}`,
   ...getIntroductionStatements().flatMap(
@@ -122,8 +134,7 @@ const introductionSection = (): string[] => [
           paragraphMarkdown(paragraph, terms)
         )
       ].join('\n\n'),
-      // Same order as the page: "About me" follows the hero statement, and the
-      // principles follow the second statement.
+      // Same order as the page: "About me" follows the hero statement, and the principles follow the second statement.
       ...(index === 0 ? [aboutMeMarkdown()] : []),
       ...(index === 1 ? [principlesMarkdown()] : [])
     ]
@@ -145,7 +156,7 @@ const projectSection = (project: (typeof projects)[number]): string => {
     .join(' – ');
 
   return [
-    `### ${project.title}`,
+    `#### ${project.title}`,
     meta,
     getParagraphsMarkdown(project.description),
     ...(['tools', 'technologies'] as const).map((key) =>
@@ -172,9 +183,12 @@ const selectedWorksSection = (): string[] => {
   return [
     `## ${LABELS.selectedWorks}`,
     `> ${getProjectsHeroBlockquote()}`,
+    `### ${LABELS.customerProjects}`,
     ...[...(hero ? [hero] : []), ...others].map((project) =>
       projectSection(project)
-    )
+    ),
+    `### ${LABELS.personalProjects}`,
+    skillsMarkdown()
   ];
 };
 

@@ -7,7 +7,7 @@ Read these before changing or adding any UI:
 - @DESIGN.md — design language: tokens, color, typography, layout, motion, themes, components, dos/don'ts, decision log.
 - @UX_PRINCIPLES.md — UX principles, component behavior and interaction patterns.
 
-Apply the seven core design principles (DESIGN.md §1.1: purposive, context, system, problem-focused, business-aware, sustainable, the experience) to every UI decision, generated or hand-written. Their wording lives in `src/components/feature/design-principles`; reuse it, never retype it.
+Apply the seven core design principles (DESIGN.md §1.1: context, purposive, system, problem-focused, business-aware, sustainable, the experience) to every UI decision, generated or hand-written. Their wording lives in `src/components/feature/design-principles`; reuse it, never retype it.
 
 Update both files in the same change when a design or behavior decision changes.
 

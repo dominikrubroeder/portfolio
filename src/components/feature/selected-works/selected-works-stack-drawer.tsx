@@ -49,14 +49,14 @@ export function ProjectStackDrawer({
 
   return (
     <Drawer showSwipeHandle>
-      <h3 className="my-0">
+      <h4 className="my-0">
         <DrawerTrigger
           render={
             <button
               type="button"
               // Pulled out by the padding of the parts, so text and icon stay on
               // the column.
-              className="-mx-3 flex w-[calc(100%+1.5rem)] cursor-pointer items-center justify-between gap-4 rounded-2xl text-left text-2xl font-semibold select-none"
+              className="-mx-3 flex w-[calc(100%+1.5rem)] cursor-pointer items-center justify-between gap-4 rounded-2xl text-left text-xl font-semibold select-none"
             >
               <span className={part}>
                 {title}
@@ -69,7 +69,7 @@ export function ProjectStackDrawer({
             </button>
           }
         />
-      </h3>
+      </h4>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>{title}</DrawerTitle>

@@ -1,4 +1,5 @@
 import { toBrandApi } from '@/components/feature/brand';
+import { getSkills } from '@/components/feature/skills';
 
 import { absoluteUrl } from '@/lib/routing';
 
@@ -67,6 +68,11 @@ export function buildSelectedWorksApi() {
 
   return {
     intro: getProjectsHeroBlockquote(),
-    projects: [...hero, ...others].map(toProjectApi)
+    projects: [...hero, ...others].map(toProjectApi),
+    skills: getSkills().map(({ name, description, href }) => ({
+      name,
+      description,
+      href
+    }))
   };
 }

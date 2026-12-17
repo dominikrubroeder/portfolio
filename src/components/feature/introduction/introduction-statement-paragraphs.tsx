@@ -144,7 +144,10 @@ export function IntroductionStatementParagraphs({
             key={paragraph.quote}
             author={
               paragraph.authorHref && paragraph.author ? (
-                <ExternalLink href={paragraph.authorHref}>
+                <ExternalLink
+                  href={paragraph.authorHref}
+                  className="text-primary"
+                >
                   {paragraph.author}
                 </ExternalLink>
               ) : (

@@ -1,4 +1,5 @@
 export const headerIdentity = {
   name: 'Dominik Rubröder',
-  role: 'UX Engineer'
+  role: 'UX Engineer',
+  email: 'dominik.rubroeder@icloud.com'
 };

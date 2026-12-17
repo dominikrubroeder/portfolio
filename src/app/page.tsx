@@ -15,19 +15,13 @@ import {
   getDesignPrinciples,
   getDesignPrincipleText
 } from '@/components/feature/design-principles';
-import { FigmaEmbed } from '@/components/feature/figma-embed';
 import { RESUME_PDF_HREF } from '@/components/feature/footer';
 import {
   getAboutMe,
   getIntroductionStatements,
   IntroductionStatementParagraphs
 } from '@/components/feature/introduction';
-import {
-  ButtonCertificate,
-  ButtonFigma,
-  ButtonGithub,
-  ButtonLinkedin
-} from '@/components/feature/profile-links';
+import { ProfileLinkGroups } from '@/components/feature/profile-links';
 import {
   DrawerTechnologies,
   mainTechnologies
@@ -39,6 +33,7 @@ import { ROUTING_PUBLIC_DOMAIN } from '@/lib/routing';
 import { getProfilePageJsonLd, JsonLd, seoTitle } from '@/lib/seo';
 import { pageAlternates } from '@/lib/seo/alternates';
 import { SEO_SITE_DESCRIPTION } from '@/lib/seo/constants';
+import { cn } from '@/lib/utils';
 
 export const instant = false;
 
@@ -90,32 +85,31 @@ export default function IntroductionPage() {
             terms={hero.terms}
           />
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-              <Button href="/selected-works" className="whitespace-nowrap">
-                Selected works
-                <ArrowRightIcon />
-              </Button>
-              <Button
-                href={RESUME_PDF_HREF}
-                variant="ghost-foreground"
-                className="whitespace-nowrap"
-              >
-                Resume
-              </Button>
-            </div>
-
-            <div className="flex w-full justify-center sm:ml-auto sm:w-auto">
-              <ButtonFigma />
-              <ButtonGithub />
-              <ButtonLinkedin />
-              <ButtonCertificate
-                name="Atomic Design"
-                id="header-atomic-design"
-              />
-              <ButtonCertificate name="Subatomic" id="header-subatomic" />
-            </div>
+          <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+            <Button href="/selected-works" className="whitespace-nowrap">
+              Selected works
+              <ArrowRightIcon />
+            </Button>
+            <Button
+              href={RESUME_PDF_HREF}
+              variant="ghost-foreground"
+              className="whitespace-nowrap"
+            >
+              Resume
+            </Button>
           </div>
+        </Container>
+      </Animate>
+
+      <Divider />
+
+      <Animate>
+        <Container as="section">
+          {/* Keeps the heading order: the groups below are `h3`. */}
+          <h2 className="sticky-none sr-only">
+            Certifications, insights and contact
+          </h2>
+          <ProfileLinkGroups />
         </Container>
       </Animate>
 
@@ -145,16 +139,6 @@ export default function IntroductionPage() {
               <li key={principle.id}>{getDesignPrincipleText(principle)}</li>
             ))}
           </Ol>
-        </Animate>
-      </Container>
-
-      <Divider />
-
-      <Container as="section" className={HEADED_SECTION}>
-        <h2>Designing my system</h2>
-
-        <Animate>
-          <FigmaEmbed />
         </Animate>
       </Container>
 
@@ -211,7 +195,8 @@ export default function IntroductionPage() {
         </Animate>
       </Container>
 
-      <Container as="section" className={HEADED_SECTION}>
+      {/* No divider between tools and technologies, so extra room keeps them apart. */}
+      <Container as="section" className={cn(HEADED_SECTION, 'pt-8 lg:pt-11')}>
         <H2 className="flex items-center justify-between gap-2 [&>button]:-my-1 [&>button]:-mr-3">
           Main technologies <DrawerTechnologies />
         </H2>

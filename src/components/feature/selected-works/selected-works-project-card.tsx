@@ -6,7 +6,7 @@ import { Container } from '@/components/ui/container';
 import { Tooltip } from '@/components/ui/tooltip';
 
 import { BrandRowList } from '@/components/feature/brand';
-import { H2, Ul } from '@/components/feature/typography';
+import { Ul } from '@/components/feature/typography';
 
 import { cn } from '@/lib/utils';
 
@@ -78,14 +78,9 @@ export function ProjectCard({
 
   const header = (
     <div>
-      <H2
-        className={cn(
-          'sticky-none',
-          isHero ? 'mb-0 text-primary-foreground' : 'mb-2'
-        )}
-      >
+      <h3 className={isHero ? 'mb-0 text-primary-foreground' : 'mb-2'}>
         {project.title}
-      </H2>
+      </h3>
     </div>
   );
 
@@ -140,7 +135,7 @@ export function ProjectCard({
           <dt className="text-sm">Timeframe</dt>
           <dd className="font-semibold">
             {project.timeframe}
-            {project.isActive && ` – $Present`}
+            {project.isActive && ' – Present'}
           </dd>
         </dl>
       )}
@@ -180,7 +175,7 @@ export function ProjectCard({
         <Container
           as="section"
           size="full-width"
-          className="z-100 animate-in-to-left-100 space-y-5 bg-primary py-12"
+          className="animate-in-to-left-100 space-y-5 bg-primary py-12"
         >
           {project.previewImage && visualLink}
 

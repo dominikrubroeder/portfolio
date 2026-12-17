@@ -22,6 +22,7 @@
   --spacing-container: 90rem;
   --spacing-container-readable: 40rem;
   --spacing-container-panorama: 82rem;
+  --spacing-container-embed: 120rem;
 
   @keyframes to-left {
     0% {

@@ -20,8 +20,8 @@ export type DesignPrinciple = {
 type DesignPrincipleCopy = Omit<DesignPrinciple, 'id'>;
 
 const designPrincipleIds: DesignPrincipleId[] = [
-  'purpose',
   'context',
+  'purpose',
   'system',
   'problem',
   'business',
@@ -39,7 +39,7 @@ const copy: Record<DesignPrincipleId, DesignPrincipleCopy> = {
   system: {
     title: 'Design in system',
     description:
-      'streamline processes, principles, components as close as possible for one holistic ecosystem'
+      'streamline principles, workflows, components as close as possible for one cohesive ecosystem'
   },
   problem: {
     title: 'Design problem-focused',

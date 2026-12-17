@@ -7,7 +7,7 @@ see [DESIGN.md](./DESIGN.md).
 
 ## 1. Principles
 
-The seven core design principles (purpose, context, system, problem, business, sustainable, experience) come first; see [DESIGN.md §1.1](./DESIGN.md#11-core-design-principles). The principles below apply them to behavior.
+The seven core design principles (context, purpose, system, problem, business, sustainable, experience) come first; see [DESIGN.md §1.1](./DESIGN.md#11-core-design-principles). The principles below apply them to behavior.
 
 1. **Content first, chrome second.** The reading column, statements and project work lead. Controls stay small and
    peripheral.
@@ -35,11 +35,11 @@ The seven core design principles (purpose, context, system, problem, business, s
 ## 2. Information architecture
 
 ```
-/                       Introduction (first statement with its actions, about me, second statement, principles, Figma file, statements, tools, technologies)
-/selected-works          Selected works 2021–2026
+/                       Introduction (first statement with its actions, link groups, about me, second statement, principles, statements, tools, technologies)
+/selected-works          Selected works 2021–2026: customer projects, then personal projects (custom skills, Figma file)
 /agent-view             The introduction and selected works content as plain markdown (no styling)
 /api/introduction      The introduction content as JSON (same copy, tools and technologies as the page)
-/api/selected-works    The selected works as JSON (projects, featured one first; same data as the page)
+/api/selected-works    The selected works as JSON (projects, featured one first, and custom skills; same data as the page)
 /api/resume            The résumé as JSON (static route handler; not linked from the site)
 /robots.txt            Allows all crawlers and names the sitemap
 /sitemap.xml           Every page
@@ -50,10 +50,9 @@ The seven core design principles (purpose, context, system, problem, business, s
 
 - Navigation is **content-led**: `HeroNavigation` ("More" list at the end of a page) links to the other top-level pages
   and hides the current page. There is no persistent main menu.
-- The header carries identity (avatar, name, role), the theme switch
-  button (an arrows left-right icon, labelled "Switch to <theme> theme", visible at every width) and three accent swatches
-  (blue, violett, orange). Identity and all actions share one row at every width; below `sm` avatar, text and controls are smaller (below 320 px the name may wrap).
-- **Agent view** (`/agent-view`) is a text document for AI agents and readers who want the content without design. It lists identity and profile links, then the introduction content (first statement, about me, second statement, principles, the other statements, all tools and technologies, main lists first, then the drawer content), then the selected works, then the certifications. It is not part of `HeroNavigation`; the only link lives in the footer, centered on its own line above the copyright line, at every width. It is a small `ghost-foreground` button (renders as an anchor). Same tab, no prefetch (`Button` accepts `prefetch={false}`, passed to the Next.js `Link`). The page has a "Back to the site" link and ignores all theme settings.
+- The header carries identity (avatar, name, role), an email icon button (`mailto:`, tooltip "Contact me via …") and
+  three accent swatches (blue, violett, orange). Identity and all actions share one row at every width; below `sm` avatar, text and controls are smaller (below 320 px the name may wrap).
+- **Agent view** (`/agent-view`) is a text document for AI agents and readers who want the content without design. It lists identity and profile links, then the introduction content (first statement, about me, second statement, principles, the other statements, all tools and technologies, main lists first, then the drawer content), then the selected works (customer projects, then custom skills as personal projects), then the certifications. It is not part of `HeroNavigation`; the only link lives in the footer, centered on its own line above the copyright line, at every width. It is a small `ghost-foreground` button (renders as an anchor). Same tab, no prefetch (`Button` accepts `prefetch={false}`, passed to the Next.js `Link`). The page has a "Back to the site" link and ignores all theme settings.
 - Deep links to sections use `scroll-mt-responsive` so sticky bars never cover the target.
 - `ScrollToTop` resets the scroll position on route change.
 
@@ -76,7 +75,7 @@ This keeps context on long pages. Opt out with the `sticky-none` class where the
 
 ### Hero actions
 
-The hero section on the home page ends with a plain action row under the first statement (not sticky, not on other pages); the "About me" section follows it. The row holds one primary link, "Selected works", a quiet "Resume" button (`ghost-foreground`, opens the résumé PDF in a new tab) and five icon links: the Figma design system, GitHub and LinkedIn, then the two certificates (Atomic Design, Subatomic; PDFs) at the end of the row. Each opens in a new tab and is named by its tooltip ("Certified in Atomic Design", "Certified in Subatomic Design", "Open my GitHub profile", …). Below `sm` the two buttons stack, each full width, and the icon links sit centered below them; from `sm` the buttons share one row and the icon links sit at the right. All five icons show at every width (220 px, centered below `sm`). `/selected-works` has no such row; the avatar in the header links back to the introduction. The row reveals together with the hero statement, as part of the same section (`Animate`, 0.16 s delay).
+The hero section on the home page ends with a plain action row under the first statement (not sticky, not on other pages); the link section follows it. The row holds one primary link, "Selected works", and a quiet "Resume" button (`ghost-foreground`, opens the résumé PDF in a new tab). Below `sm` the two buttons stack, each full width; from `sm` they share one row. `/selected-works` has no such row; the avatar in the header links back to the introduction. The row reveals together with the hero statement, as part of the same section (`Animate`, 0.16 s delay).
 
 ### Intro
 
@@ -92,13 +91,21 @@ On first load a typewriter overlay shows a random short phrase (`IntroProvider`,
 
 The home page lists the seven core design principles as a numbered list below the second statement, split from it and from the Figma file by a `Divider`. Each entry reads "Design … — …" and comes from `feature/design-principles`, as do the copy in `/agent-view` (bold title, then the description), the `/api/introduction` `principles` array (`id`, `title`, `description`) and the tooltips of the marked terms "context-based", "sustainable" and "purposive". Change the words in that module only.
 
+### Link section
+
+Between the hero and "About me", its own section between two dividers (`ProfileLinkGroups`, `feature/profile-links`): three `h3` groups, "Certifications" (both certificate PDFs), "Get insights" (Figma file, GitHub skills repository) and "Get in touch" (email, LinkedIn). Each link is a `ghost-foreground` button with its brand or certificate icon (email: the header envelope) and a visible label to its right; no tooltip, no external arrow. Links wrap to the next line. A screen-reader-only `h2` keeps the heading order. Page-only, not in `/agent-view` or the API.
+
 ### About me section
 
-The home page shows an "About me" section (`h2`, `getAboutMe` in `feature/introduction`) below the first statement and its actions, split from them and from the second statement by a `Divider`: a short personal story as one bullet list, without a quote. It is not an accordion and has no extra action. The same copy is in `/agent-view` (`### About me`, after the first statement) and in `/api/introduction` as `aboutMe`, in the same paragraph shape as statements (strings, `{ quote }` and `{ list, leads?, links? }`). A list item that starts with one of `leads` shows that lead-in bold (`b`); `/agent-view` writes it as `**…**`.
+The home page shows an "About me" section (`h2`, `getAboutMe` in `feature/introduction`) below the first statement and its actions, split from them and from the second statement by a `Divider`: a short personal story as one bullet list, without a quote. It is not an accordion. The same copy is in `/agent-view` (`### About me`, after the first statement) and in `/api/introduction` as `aboutMe`, in the same paragraph shape as statements (strings, `{ quote }` and `{ list, leads?, links? }`). A list item that starts with one of `leads` shows that lead-in bold (`b`); `/agent-view` writes it as `**…**`.
 
-### Design system embed
+### Selected works sections
 
-Below the principles, split by a `Divider`, the home page shows a "Designing my system" section (`FigmaEmbed`, `feature/figma-embed`): Figma's embedded viewer with the portfolio's file. It loads by itself once the visitor scrolls near it (`loading="lazy"`), without a notice or button; Figma then receives the visitor's IP address and may set cookies. Over the viewer, scrolling and touch gestures move the Figma canvas; the page scrolls beside it. The frame is named for screen readers ("Portfolio design system in Figma") and the viewer can go full screen. A short note below the viewer says what the file shows (the working style, and the goal: a tokenized, componentized and documented design system).
+`/selected-works` has two sections split by a `Divider`, each under a sticky `h2`: "Customer projects" (featured project, then the list) and "Personal projects" (custom skills, then the Figma file, each under an `h3`). Project titles are `h3`, their stack rows `h4`. Above them, a table of contents (`nav`, "Table of contents") lists both section titles as jump links in the default unordered list, each with a muted down arrow after the title that says the link scrolls down this page. A click scrolls to the section, below the sticky header.
+
+Custom skills (`SkillsList`, `feature/skills`): name as `h4`, then muted text with the description, wrapping over as many lines as it needs, never cut. A published skill is one link to its GitHub folder (whole row, new tab, GitHub logo in its own column left of the name and description, arrow after the name, name underlines on hover). The row does not shrink on press (`interactive-none`): the area is too large for that effect. An unpublished skill is plain text without logo or arrow. `/agent-view` (`#### Custom skills`) and `/api/selected-works` (`skills`) read the same data.
+
+"Designing my system" (`FigmaEmbed`, `feature/figma-embed`): Figma's embedded viewer with the portfolio's file, wider than the reading column (up to 1920 px). It loads by itself once the visitor scrolls near it (`loading="lazy"`), without a notice or button; Figma then receives the visitor's IP address and may set cookies. Over the viewer, scrolling and touch gestures move the Figma canvas; the page scrolls beside it. The frame is named for screen readers ("Portfolio design system in Figma") and the viewer can go full screen. A short note below the viewer says what the file shows.
 
 ### Statement sequence
 
@@ -190,7 +197,7 @@ A longer project description is split into short paragraphs. In the data, `descr
 
 Short metadata is always visible, never folded away. Each project card on `/selected-works` shows "Timeframe" as the first row below the call to action and notes: a small label over its value ("2024 – Present", plain text), left-aligned; the value stands out (DESIGN.md §5). Projects name no company.
 
-Every project with tools or technologies shows, below the timeframe row, one row per list: the headline "Tools & Resources" or "Technologies" with a plus on the right. The whole row is one button (inside the `h3`): a click or tap anywhere on the bar opens its drawer. The hover pill shows only on the headline or the plus, each hugging its content; the space between has the clickable cursor but no pill. Keyboard focus rings the whole row. Each row has its own drawer, titled like the row, with the project name below the title and one row per brand in a card (`BrandRowList`, as in the home page drawers), in data order; every row links to the product website in a new tab. The visible headline names the button; a hidden suffix adds the project ("Technologies of HD+"), so it needs no tooltip. A list without entries has no row. `/agent-view` prints the same two lines for every such project; the API always holds `tools` and `technologies`.
+Every project with tools or technologies shows, below the timeframe row, one row per list: the headline "Tools & Resources" or "Technologies" with a plus on the right. The whole row is one button (inside the `h4`): a click or tap anywhere on the bar opens its drawer. The hover pill shows only on the headline or the plus, each hugging its content; the space between has the clickable cursor but no pill. Keyboard focus rings the whole row. Each row has its own drawer, titled like the row, with the project name below the title and one row per brand in a card (`BrandRowList`, as in the home page drawers), in data order; every row links to the product website in a new tab. The visible headline names the button; a hidden suffix adds the project ("Technologies of HD+"), so it needs no tooltip. A list without entries has no row. `/agent-view` prints the same two lines for every such project; the API always holds `tools` and `technologies`.
 
 ### Drawer
 
@@ -227,7 +234,7 @@ Inline word with a round dotted `primary` underline (a pencil stroke in Wirefram
 
 ### Theme switch
 
-The header button (an arrows left-right icon, first control in the header) selects the next theme on every click, looping through the registry (Default, Wireframe). There is no drawer and no further setting: each theme applies its own defaults for accent, animations, radius and container width, at once.
+Hidden for now (`SHOW_THEME_SWITCH` in `header.tsx`). When shown, the header button (an arrows left-right icon, first control in the header) selects the next theme on every click, looping through the registry (Default, Wireframe). There is no drawer and no further setting: each theme applies its own defaults for accent, animations, radius and container width, at once.
 
 - Its tooltip and accessible name name the action and the target: "Switch to Wireframe theme".
 - A polite live region announces the result ("Theme: Wireframe") for screen readers.
@@ -242,7 +249,7 @@ The header button (an arrows left-right icon, first control in the header) selec
 
 **Global rule:** every actionable element (button, link, swatch, trigger) that is icon-only, image-only or shows 3 characters or fewer has a tooltip. Longer visible text already names the action and needs none. Use `Button` with `iconOnly` + `label`; for a non-`Button` element (swatch, avatar link, project preview link, custom button) wrap it in `Tooltip` with `render`. A preview link reads "Open <project> in a new tab"; its tooltip sits centered over the image (`centered`) and lets clicks pass through. The image does not shrink on press. Never rely on a native `title`: it is unreachable by keyboard and touch.
 
-Short text on hover and keyboard focus that explains an icon-only action. The text names the action, not the object: a verb plus what it acts on, in sentence case ("Switch to Wireframe theme", "Set blue accent color", "Close dialog", "Open my GitHub profile"). "Open" for panels and external pages, "Go to" for internal navigation, "Set" for choices, "Close" for dismissing, "Enable"/"Disable" for switches. No "Click to", no bare nouns. It is also the accessible name, so it must make sense read alone. Opens after a short delay, closes on `Esc`
+Short text on hover and keyboard focus that explains an icon-only action. The text names the action, not the object: a verb plus what it acts on, in sentence case ("Switch to Wireframe theme", "Set blue accent color", "Close dialog", "Open my GitHub skills repository"). "Open" for panels and external pages, "Go to" for internal navigation, "Set" for choices, "Close" for dismissing, "Enable"/"Disable" for switches. No "Click to", no bare nouns. It is also the accessible name, so it must make sense read alone. Opens after a short delay, closes on `Esc`
 or blur, never holds interactive content. Fades and grows out of its trigger, and goes back the same way, faster; with
 reduced motion or animations off it appears and disappears at once. Touch has no hover, so the `aria-label` carries
 the same text.
@@ -379,4 +386,4 @@ primary action sits in the first screen, below the opening statement.
 9. Did I run the accessibility checks (contrast, focus, keyboard, accessible names, landmarks, reduced motion) while building, and fix or report every violation?
 10. Only if a Figma sync was requested: is the matching component created or updated (variants, states, tokens as variables)?
 11. Is every icon-only, image-only or 3-characters-or-fewer action named by a tooltip (verb + object)?
-12. Do the seven core design principles hold ([DESIGN.md §1.1](./DESIGN.md#11-core-design-principles)): a clear goal, action or intent for each element; context of people, environment and brand; reuse of the system; the root problem; the business case; maintainability; the experience as a whole?
+12. Do the seven core design principles hold ([DESIGN.md §1.1](./DESIGN.md#11-core-design-principles)): context of people, environment and brand; a clear goal, action or intent for each element; reuse of the system; the root problem; the business case; maintainability; the experience as a whole?
