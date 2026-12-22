@@ -1,12 +1,12 @@
 import { getDesignPrincipleHint } from '@/components/feature/design-principles';
 
-/** A link inside list copy: the first occurrence of `label` becomes an external link. */
+/** A link inside paragraph or list copy: the first occurrence of `label` becomes an external link. */
 export type IntroductionLink = { label: string; href: string };
 
 /** A body paragraph (plain string), a blockquote with an optional author, or a bullet list. A list item that starts with one of `leads` shows it bold. */
 export type IntroductionParagraph =
   | string
-  | { text: string; bold?: string[] }
+  | { text: string; bold?: string[]; links?: IntroductionLink[] }
   | { quote: string; author?: string; authorHref?: string; bold?: string[] }
   | { list: string[]; leads?: string[]; links?: IntroductionLink[] };
 
@@ -26,10 +26,17 @@ export const getIntroductionStatements = (): IntroductionStatement[] => [
     paragraphs: [
       {
         quote:
-          'Design Systems are a set of standards for managing design at scale, reducing redundancy and creating a shared language and visual consistency across channels.',
-        author: 'NN/G',
-        authorHref: 'https://www.nngroup.com/articles/design-systems-101/',
-        bold: ['Design Systems']
+          'When all touchpoints work seamlessly and effortlessly together, there is an optimal result.'
+      },
+      {
+        text: 'Design Systems are a set of standards for managing design at scale, reducing redundancy and creating a shared language and visual consistency across channels. – NN/G',
+        bold: ['Design Systems'],
+        links: [
+          {
+            label: 'NN/G',
+            href: 'https://www.nngroup.com/articles/design-systems-101/'
+          }
+        ]
       },
       'Product, marketing and content teams rely on the design system to create content-rich landing pages and commerce pages.',
       {

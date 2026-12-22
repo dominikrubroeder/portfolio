@@ -47,26 +47,28 @@ function TermText({
 
 function BoldText({
   text,
-  phrases = []
+  phrases = [],
+  links
 }: {
   text: string;
   phrases?: string[];
+  links?: IntroductionLink[];
 }) {
   const match = phrases
     .map((phrase) => ({ phrase, index: text.indexOf(phrase) }))
     .filter(({ index }) => index >= 0)
     .sort((a, b) => a.index - b.index)[0];
 
-  if (!match) return text;
+  if (!match) return <LinkedText text={text} links={links} />;
 
   const before = text.slice(0, match.index);
   const after = text.slice(match.index + match.phrase.length);
 
   return (
     <>
-      {before}
+      <LinkedText text={before} links={links} />
       <strong>{match.phrase}</strong>
-      <BoldText text={after} phrases={phrases} />
+      <BoldText text={after} phrases={phrases} links={links} />
     </>
   );
 }
@@ -118,7 +120,11 @@ export function IntroductionStatementParagraphs({
           </p>
         ) : 'text' in paragraph ? (
           <p key={paragraph.text}>
-            <BoldText text={paragraph.text} phrases={paragraph.bold} />
+            <BoldText
+              text={paragraph.text}
+              phrases={paragraph.bold}
+              links={paragraph.links}
+            />
           </p>
         ) : 'list' in paragraph ? (
           <Ul key={paragraph.list[0]} className="my-0 space-y-2">
