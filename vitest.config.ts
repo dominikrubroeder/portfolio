@@ -9,7 +9,9 @@ const dirname =
     : path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  resolve: { alias: { '@': path.join(dirname, 'src') } },
+  resolve: {
+    alias: [{ find: '@', replacement: path.join(dirname, 'src') }]
+  },
   test: {
     name: 'unit',
     environment: 'node',

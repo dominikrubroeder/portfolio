@@ -1,3 +1,4 @@
+import { getOtherBrandGroups } from '@/components/feature/brand';
 import type { Brand } from '@/components/feature/brand';
 
 import { getTools } from './tools-helper';
@@ -154,6 +155,10 @@ export const tools: Tools = [
     group: 'Docs + Notes',
     children: [
       {
+        name: 'Confluence',
+        href: 'https://www.atlassian.com/software/confluence'
+      },
+      {
         name: 'Craft',
         href: 'https://www.craft.do'
       },
@@ -271,8 +276,20 @@ export const tools: Tools = [
     ]
   },
   {
-    group: 'Research + Study + Data',
+    group: 'Research + Studies + Statistics',
     children: [
+      {
+        name: 'W3C',
+        href: 'https://www.w3.org'
+      },
+      {
+        name: 'GOV.UK',
+        href: 'https://design-system.service.gov.uk'
+      },
+      {
+        name: 'Laws of UX',
+        href: 'https://lawsofux.com'
+      },
       {
         name: 'Baymard Institute',
         href: 'https://baymard.com'
@@ -282,7 +299,7 @@ export const tools: Tools = [
         href: 'https://developer.apple.com/design/human-interface-guidelines'
       },
       {
-        name: 'Nielsen Norman Group',
+        name: 'NN/G',
         href: 'https://www.nngroup.com'
       },
       {
@@ -336,3 +353,6 @@ export const mainTools: Brand[] = getTools({
   names: ['Figma', 'WebStorm', 'Craft', 'Claude', 'Codex'],
   sortBy: 'A-Z'
 });
+
+/** What the drawer, agent view and API list next to `mainTools`. */
+export const moreTools = getOtherBrandGroups(tools, mainTools);

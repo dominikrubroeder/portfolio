@@ -1,12 +1,11 @@
 import { toBrandApi } from '@/components/feature/brand';
+import { getSkills } from '@/components/feature/skills';
 
 import { absoluteUrl } from '@/lib/routing';
 
-import {
-  HERO_PROJECT_TITLE,
-  projectsHeroBlockquote
-} from './selected-works-content';
+import { getProjectsHeroBlockquote } from './selected-works-content';
 import { projects } from './selected-works-data';
+import { getParagraphsText } from './selected-works-helper';
 
 import type { Project, ProjectResponsibility } from './selected-works-types';
 
@@ -32,39 +31,40 @@ const toResponsibilityApi = (
 // The logo is a React node and stays out; the preview image becomes a URL.
 const toProjectApi = (project: Project) => ({
   title: project.title,
-  ...(project.subline && { subline: project.subline }),
-  featured: project.title === HERO_PROJECT_TITLE,
+  ...(project.displayTitle && { displayTitle: project.displayTitle }),
+  ...(project.customer && { customer: project.customer }),
   category: project.category,
-  url: project.url,
+  ...(project.url && { url: project.url }),
   isCurrent: project.isCurrent,
   isActive: project.isActive,
-  description: project.description,
+  description: getParagraphsText(project.description),
+  ...(project.description?.some(({ links }) => links?.length) && {
+    descriptionLinks: project.description.flatMap(({ links }) => links ?? [])
+  }),
   ...(project.timeframe && { timeframe: project.timeframe }),
   ...(project.role && { role: project.role }),
   responsibilities: (project.responsibilities ?? []).map(toResponsibilityApi),
   tools: (project.tools ?? []).map(toBrandApi),
+  resources: (project.resources ?? []).map(toBrandApi),
   technologies: (project.technologies ?? []).map(toBrandApi),
-  companies: (project.companies ?? []).map(({ label, href }) => ({
-    label,
-    ...(href && { href })
-  })),
   ...(project.demoUrls?.length && { demoUrls: project.demoUrls }),
   ...(project.previewImage && {
     previewImage: absoluteUrl(encodeURI(project.previewImage.src))
   }),
-  ...(project.notes && { notes: project.notes })
+  ...(project.notes && { notes: getParagraphsText(project.notes) }),
+  ...(project.notes?.some(({ links }) => links?.length) && {
+    notesLinks: project.notes.flatMap(({ links }) => links ?? [])
+  })
 });
 
 export function buildSelectedWorksApi() {
-  const hero = projects.filter(
-    (project) => project.title === HERO_PROJECT_TITLE
-  );
-  const others = projects.filter(
-    (project) => project.title !== HERO_PROJECT_TITLE
-  );
-
   return {
-    intro: projectsHeroBlockquote,
-    projects: [...hero, ...others].map(toProjectApi)
+    intro: getProjectsHeroBlockquote(),
+    projects: projects.map(toProjectApi),
+    skills: getSkills().map(({ name, description, href }) => ({
+      name,
+      description,
+      href
+    }))
   };
 }

@@ -1,3 +1,5 @@
+import { AGENT_MODE } from '@/lib/agent-mode';
+
 import {
   THEME_ANIMATION_SETTINGS_DEFAULT,
   THEME_APPEARANCE_DEFAULT,
@@ -7,7 +9,6 @@ import {
   THEME_KEY_APPEARANCE,
   THEME_KEY_COLOR,
   THEME_KEY_CONTAINER_WIDTH,
-  THEME_KEY_EVENT_WINTER,
   THEME_KEY_FONT_SIZE,
   THEME_KEY_RADIUS
 } from './theme-constants';
@@ -49,11 +50,11 @@ const INITIAL_STATE: ThemeState = {
   themeAppearance: THEME_APPEARANCE_DEFAULT,
   themeAnimationSettings: {
     ...THEME_ANIMATION_SETTINGS_DEFAULT,
-    isEnabled: THEME_DEFINITION_DEFAULT.defaults.animationsEnabled
+    isEnabled:
+      !AGENT_MODE && THEME_DEFINITION_DEFAULT.defaults.animationsEnabled
   },
   themeRadius: THEME_DEFINITION_DEFAULT.defaults.radius,
   themeContainerWidth: THEME_DEFINITION_DEFAULT.defaults.containerWidth,
-  isEventWinterEnabled: true,
   isInitialized: false
 };
 
@@ -151,100 +152,9 @@ function setThemeColor(themeColor: ThemeColor) {
   update({ themeColor });
 }
 
-function setThemeFontSize(themeFontSize: ThemeFontSize) {
-  applyFontSize(themeFontSize);
-  writeStorage(THEME_KEY_FONT_SIZE, themeFontSize);
-  update({ themeFontSize });
-}
-
-function setThemeAppearance(themeAppearance: ThemeAppearance) {
-  applyAppearance(themeAppearance);
-  writeStorage(THEME_KEY_APPEARANCE, themeAppearance);
-  update({ themeAppearance });
-}
-
-function toggleThemeAppearance() {
-  const { themeAppearance } = state;
-  setThemeAppearance(
-    themeAppearance === 'light'
-      ? 'dark'
-      : themeAppearance === 'dark'
-        ? 'system'
-        : 'light'
-  );
-}
-
-function setThemeRadius(themeRadius: ThemeRadius) {
-  applyRadius(themeRadius);
-  writeStorage(THEME_KEY_RADIUS, themeRadius);
-  update({ themeRadius });
-}
-
-function setThemeContainerWidth(themeContainerWidth: ThemeContainerWidth) {
-  applyContainerWidth(themeContainerWidth);
-  writeStorage(THEME_KEY_CONTAINER_WIDTH, themeContainerWidth);
-  update({ themeContainerWidth });
-}
-
-const setThemeAnimationSettings: ThemeActions['setThemeAnimationSettings'] = (
-  action
-) => {
-  const themeAnimationSettings: ThemeAnimationSettings =
-    typeof action === 'function'
-      ? action(state.themeAnimationSettings)
-      : action;
-
-  applyAnimations(themeAnimationSettings.isEnabled);
-  writeStorage(THEME_KEY_ANIMATION, String(themeAnimationSettings.isEnabled));
-  update({ themeAnimationSettings });
-};
-
-/** Selecting a theme applies that theme's defaults. Appearance and font size stay. */
-function setTheme(option: ThemeOption) {
-  const { defaults } = getThemeDefinition(option.key);
-  const theme = getThemeOption(option.key);
-  const themeAnimationSettings: ThemeAnimationSettings = {
-    ...THEME_ANIMATION_SETTINGS_DEFAULT,
-    isEnabled: defaults.animationsEnabled
-  };
-
-  applyTheme(theme);
-  applyColor(defaults.color);
-  applyAnimations(defaults.animationsEnabled);
-  applyRadius(defaults.radius);
-  applyContainerWidth(defaults.containerWidth);
-
-  writeStorage(THEME_KEY, theme.key);
-  writeStorage(THEME_KEY_COLOR, defaults.color);
-  writeStorage(THEME_KEY_ANIMATION, String(defaults.animationsEnabled));
-  writeStorage(THEME_KEY_RADIUS, defaults.radius);
-  writeStorage(THEME_KEY_CONTAINER_WIDTH, defaults.containerWidth);
-
-  update({
-    theme,
-    themeColor: defaults.color,
-    themeAnimationSettings,
-    themeRadius: defaults.radius,
-    themeContainerWidth: defaults.containerWidth
-  });
-}
-
-function setIsEventWinterEnabled(isEventWinterEnabled: boolean) {
-  writeStorage(THEME_KEY_EVENT_WINTER, JSON.stringify(isEventWinterEnabled));
-  update({ isEventWinterEnabled });
-}
-
 /** One stable object: calling a setter never causes a render by itself. */
 export const themeActions: ThemeActions = {
-  setTheme,
-  setThemeColor,
-  setThemeFontSize,
-  setThemeAppearance,
-  toggleThemeAppearance,
-  setThemeAnimationSettings,
-  setThemeRadius,
-  setThemeContainerWidth,
-  setIsEventWinterEnabled
+  setThemeColor
 };
 
 /** Restore the saved settings once after hydration. Invalid values fall back to the theme's defaults. */
@@ -274,14 +184,13 @@ export function initThemeStore() {
   );
   const themeAnimationSettings: ThemeAnimationSettings = {
     ...THEME_ANIMATION_SETTINGS_DEFAULT,
-    isEnabled: parseThemeAnimationsEnabled(
-      readStorage(THEME_KEY_ANIMATION),
-      defaults.animationsEnabled
-    )
+    isEnabled:
+      !AGENT_MODE &&
+      parseThemeAnimationsEnabled(
+        readStorage(THEME_KEY_ANIMATION),
+        defaults.animationsEnabled
+      )
   };
-  const storedWinter = readStorage(THEME_KEY_EVENT_WINTER);
-  const isEventWinterEnabled =
-    storedWinter === null ? true : storedWinter !== 'false';
 
   applyTheme(theme);
   applyColor(themeColor);
@@ -299,7 +208,6 @@ export function initThemeStore() {
     themeAnimationSettings,
     themeRadius,
     themeContainerWidth,
-    isEventWinterEnabled,
     isInitialized: true
   });
 }

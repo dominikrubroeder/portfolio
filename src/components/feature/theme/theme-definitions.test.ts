@@ -11,20 +11,10 @@ import {
 } from './theme-definitions';
 
 describe('theme registry', () => {
-  it('offers exactly two themes', () => {
+  it('offers exactly one theme', () => {
     expect(THEME_DEFINITIONS.map((definition) => definition.id)).toEqual([
-      'default',
-      'wireframe'
+      'default'
     ]);
-  });
-
-  it('starts wireframe neutral, still and square', () => {
-    expect(getThemeDefinition('wireframe').defaults).toEqual({
-      color: 'foreground',
-      animationsEnabled: false,
-      radius: 'none',
-      containerWidth: 'default'
-    });
   });
 
   it('keeps the current look as the default theme', () => {
@@ -48,10 +38,7 @@ describe('theme options', () => {
     expect(THEME_OPTIONS.map((option) => option.key)).toEqual(
       THEME_DEFINITIONS.map((definition) => definition.id)
     );
-    expect(THEME_OPTIONS.map((option) => option.value)).toEqual([
-      'Default',
-      'Wireframe'
-    ]);
+    expect(THEME_OPTIONS.map((option) => option.value)).toEqual(['Default']);
   });
 });
 
@@ -60,13 +47,15 @@ describe('validators', () => {
     expect(parseThemeRadius('huge', 'md')).toBe('md');
     expect(parseThemeContainerWidth(null, 'default')).toBe('default');
     expect(parseThemeColor('pink', 'blue')).toBe('blue');
+    // The neutral accent was removed; a saved one falls back.
+    expect(parseThemeColor('foreground', 'blue')).toBe('blue');
     expect(parseThemeAnimationsEnabled('maybe', true)).toBe(true);
   });
 
   it('accepts valid values', () => {
     expect(parseThemeRadius('none', 'md')).toBe('none');
     expect(parseThemeContainerWidth('full', 'default')).toBe('full');
-    expect(parseThemeColor('foreground', 'blue')).toBe('foreground');
+    expect(parseThemeColor('violett', 'blue')).toBe('violett');
     expect(parseThemeAnimationsEnabled('false', true)).toBe(false);
   });
 

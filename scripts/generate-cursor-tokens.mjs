@@ -6,7 +6,6 @@ import { writeFileSync } from 'node:fs';
 
 const OUTPUT = new URL('../src/app/cursor-tokens.css', import.meta.url);
 
-const BLACK = '#000';
 const WHITE = '#fff';
 const SIZE = 32;
 const CENTER = SIZE / 2;
@@ -16,8 +15,7 @@ const ACCENTS = {
   primary: [0.582, 0.231, 288.6],
   blue: [0.546, 0.245, 262.9],
   violett: [0.543, 0.252, 285.9],
-  orange: [0.58, 0.237, 31.3],
-  wireframe: [0, 0, 0]
+  orange: [0.58, 0.237, 31.3]
 };
 
 // Keep in sync with --background in globals.css. The ring between core and outer
@@ -27,25 +25,12 @@ const BACKGROUNDS = {
   dark: [0.193, 0, 0]
 };
 
-// Wireframe is pure black and white (see :root[data-theme='wireframe'] in globals.css).
-const WIREFRAME_BACKGROUNDS = {
-  light: [1, 0, 0],
-  dark: [0, 0, 0]
-};
-
 const SELECTORS = {
   primary: ':root',
   blue: ":root[data-theme-color='blue']",
   violett: ":root[data-theme-color='violett']",
-  orange: ":root[data-theme-color='orange']",
-  // Neutral accent only: a picked color accent keeps its own cursor (see WIREFRAME_COLOR_ACCENTS).
-  wireframe:
-    ":root[data-theme='wireframe']:not([data-theme-color='blue']):not([data-theme-color='violett']):not([data-theme-color='orange'])"
+  orange: ":root[data-theme-color='orange']"
 };
-
-// Wireframe with a picked color accent: the accent color on Wireframe's own (pure black) dark
-// background. Light needs no block, its background equals the Default one.
-const WIREFRAME_COLOR_ACCENTS = ['blue', 'violett', 'orange'];
 
 // Set per block before drawing: ring = page background, glyph = color on the core.
 let ring = WHITE;
@@ -151,28 +136,14 @@ function toUrl(body) {
   return `url("data:image/svg+xml,${encoded}")`;
 }
 
-function block(name, appearance, onWireframe = false) {
-  const isWireframe = name === 'wireframe';
-  const background = oklchToHex(
-    (isWireframe || onWireframe ? WIREFRAME_BACKGROUNDS : BACKGROUNDS)[
-      appearance
-    ]
-  );
-  // Wireframe accent is the foreground: black on light, white on dark.
-  const accent = isWireframe
-    ? appearance === 'dark'
-      ? WHITE
-      : BLACK
-    : oklchToHex(ACCENTS[name]);
-  ring = background;
-  glyph = isWireframe && appearance === 'dark' ? BLACK : WHITE;
-  let selector =
+function block(name, appearance) {
+  const accent = oklchToHex(ACCENTS[name]);
+  ring = oklchToHex(BACKGROUNDS[appearance]);
+  glyph = WHITE;
+  const selector =
     appearance === 'dark'
       ? SELECTORS[name].replace(/^:root/, ':root.theme-appearance-dark')
       : SELECTORS[name];
-  if (onWireframe) {
-    selector = selector.replace(']', "][data-theme='wireframe']");
-  }
   const declarations = Object.entries(states(accent))
     .map(
       ([state, [body, fallback]]) =>
@@ -182,14 +153,9 @@ function block(name, appearance, onWireframe = false) {
   return `${selector} {\n${declarations}\n}`;
 }
 
-// Wireframe's neutral block excludes the color accents, so order no longer decides. The
-// wireframe + color dark blocks are more specific than the plain color dark blocks.
-const blocks = ['light', 'dark'].flatMap((appearance) => [
-  ...Object.keys(SELECTORS).map((name) => block(name, appearance)),
-  ...(appearance === 'dark'
-    ? WIREFRAME_COLOR_ACCENTS.map((name) => block(name, appearance, true))
-    : [])
-]);
+const blocks = ['light', 'dark'].flatMap((appearance) =>
+  Object.keys(SELECTORS).map((name) => block(name, appearance))
+);
 
 writeFileSync(
   OUTPUT,

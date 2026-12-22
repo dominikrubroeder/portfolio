@@ -6,7 +6,7 @@ export function Ul({
   headline,
   headlineClassName,
   offsetLeft,
-  listStyle = 'none',
+  listStyle = 'marker',
   className,
   containerClassName,
   children,
@@ -14,7 +14,7 @@ export function Ul({
 }: {
   headline?: string | ReactNode;
   offsetLeft?: boolean;
-  listStyle?: 'disc' | 'none';
+  listStyle?: 'marker' | 'none';
   headlineClassName?: string;
   className?: string;
   containerClassName?: string;
@@ -30,10 +30,9 @@ export function Ul({
 
       <ul
         className={cn(
-          '[&>li]:text-current [&>li::marker]:text-current',
+          '[&>li]:text-current',
           offsetLeft && 'pl-4',
-          listStyle === 'disc' &&
-            'list-disc pl-5 leading-7 [ul:not(.list-none)>li_&]:list-[circle]',
+          listStyle === 'marker' && 'leading-7',
           listStyle === 'none' && 'list-none',
           className
         )}

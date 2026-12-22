@@ -1,44 +1,60 @@
-import { DotsDivider } from '@/components/ui/dots-divider';
+import type { CSSProperties, ReactNode } from 'react';
 
 import { cn } from '@/lib/utils';
 
+const dotBaseClassName =
+  'size-2 shrink-0 rounded-full border-primary bg-primary';
+
+const dotClassNames = [
+  'animate-dot-bounce-0',
+  'animate-dot-bounce-250',
+  'animate-dot-bounce-500'
+] as const;
+
 export function Divider({
-  variant = 'hr',
-  indented,
-  spacing = 'wider',
   className,
-  animate = true
+  alignment = 'vertical',
+  animate = true,
+  dots = 3,
+  delay = 0,
+  children
 }: {
-  variant?: 'hr' | 'three-dotted' | 'dot';
-  indented?: boolean;
-  spacing?: 'wider' | 'widest';
   className?: string;
+  alignment?: 'vertical' | 'horizontal';
   animate?: boolean;
+  dots?: 1 | 3;
+  delay?: number;
+  children?: ReactNode;
 }) {
-  if (variant === 'dot') {
-    return (
-      <span
-        className={cn(
-          'size-1 shrink-0 rounded-full border-muted-foreground bg-muted-foreground',
-          className
-        )}
-      />
-    );
-  }
-
-  if (variant === 'three-dotted') {
-    return <DotsDivider className={className} animate={animate} />;
-  }
-
   return (
-    <hr
+    <div
       className={cn(
-        'my-4 w-full',
-        spacing === 'wider' && 'my-8',
-        spacing === 'widest' && 'my-12',
-        indented && 'ml-16',
+        'grid w-full items-center justify-center gap-3',
+        alignment === 'horizontal' && 'grid-flow-col',
         className
       )}
-    />
+    >
+      {dots === 1 ? (
+        <div className="peer flex size-4 items-center justify-center">
+          <span
+            className={cn(dotBaseClassName, animate && dotClassNames[0])}
+            style={
+              delay
+                ? ({ animationDelay: `${delay}ms` } as CSSProperties)
+                : undefined
+            }
+          />
+        </div>
+      ) : (
+        dotClassNames.map((dotClassName) => (
+          <span
+            key={dotClassName}
+            className={cn(dotBaseClassName, animate && dotClassName)}
+          />
+        ))
+      )}
+
+      {children}
+    </div>
   );
 }

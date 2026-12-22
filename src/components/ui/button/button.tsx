@@ -6,7 +6,12 @@ import Link from 'next/link';
 import { ArrowUpRightIcon } from '@heroicons/react/16/solid';
 
 import type { ButtonProps } from '@/components/ui/button';
-import { extractEmail, extractPhoneNumber } from '@/components/ui/button';
+import {
+  extractEmail,
+  extractPhoneNumber,
+  getLinkKind,
+  ghostPill
+} from '@/components/ui/button';
 import { Tooltip } from '@/components/ui/tooltip';
 
 import { cn } from '@/lib/utils';
@@ -27,30 +32,28 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const classNames = cn(
-    'interactive select-none group [&>svg]:shrink-0 [html[data-theme=wireframe][data-theme-color=foreground]_&>svg]:text-current decoration-none relative inline-flex shrink-0 items-center justify-center motion-safe:transition-[color,background-color,border-radius,scale] motion-safe:duration-300 motion-safe:ease-interactive',
-    variant.includes('contained') &&
-      "in-data-[theme=wireframe]:rounded-(--sketch-button-radius)! in-data-[theme=wireframe]:before:pointer-events-none in-data-[theme=wireframe]:before:absolute in-data-[theme=wireframe]:before:-inset-0.5 in-data-[theme=wireframe]:before:-rotate-1 in-data-[theme=wireframe]:before:rounded-(--sketch-button-outline-radius) in-data-[theme=wireframe]:before:border-2 in-data-[theme=wireframe]:before:border-foreground in-data-[theme=wireframe]:before:content-['']",
+    'interactive select-none group [&>svg]:shrink-0 decoration-none relative inline-flex shrink-0 items-center justify-center motion-safe:transition-[color,background-color,border-radius,scale] motion-safe:duration-300 motion-safe:ease-interactive',
     variant === 'contained-primary' &&
       'bg-primary text-primary-foreground hover:bg-primary-hover',
     variant === 'contained-foreground' &&
       'bg-muted text-foreground hover:bg-muted-hover',
     variant === 'contained-muted' &&
       'bg-muted text-muted-foreground hover:bg-muted-hover hover:text-foreground',
-    variant === 'contained-white' && 'bg-white text-primary',
-    variant?.includes('ghost') &&
-      "relative rounded-2xl z-10 after:absolute after:inset-0 after:-z-10 after:rounded-2xl after:will-change-transform after:motion-safe:scale-80 after:bg-primary/10 after:opacity-0 after:motion-safe:transition-[scale,opacity] after:motion-safe:duration-300 after:motion-safe:ease-interactive after:content-[''] in-data-[theme=wireframe]:after:rounded-(--sketch-button-outline-radius) in-data-[theme=wireframe]:after:border-2 in-data-[theme=wireframe]:after:border-foreground active:text-foreground active:after:scale-100 hover:after:scale-100 active:after:opacity-100 hover:after:opacity-100 active:text-foreground",
-    variant === 'ghost-primary' && 'text-primary',
+    variant === 'contained-white' && 'bg-primary-foreground text-primary',
+    variant?.includes('ghost') && ghostPill,
+    variant === 'ghost-primary' && 'text-primary-text',
     variant === 'ghost-foreground' && 'text-foreground',
     variant === 'ghost-muted' && 'text-muted-foreground hover:text-foreground',
-    variant.includes('text') &&
-      "p-0! min-h-0! in-data-[theme=wireframe]:after:pointer-events-none in-data-[theme=wireframe]:after:absolute in-data-[theme=wireframe]:after:inset-x-0 in-data-[theme=wireframe]:after:-bottom-1 in-data-[theme=wireframe]:after:h-2 in-data-[theme=wireframe]:after:bg-current in-data-[theme=wireframe]:after:opacity-0 in-data-[theme=wireframe]:after:[mask-image:var(--sketch-hr-line)] in-data-[theme=wireframe]:after:[mask-size:100%_100%] in-data-[theme=wireframe]:after:motion-safe:transition-opacity in-data-[theme=wireframe]:after:content-[''] in-data-[theme=wireframe]:hover:after:opacity-100",
-    variant === 'text-primary' && 'text-primary hover:text-primary-hover',
-    variant === 'text-foreground' && 'text-foreground hover:text-primary',
+    variant.includes('text') && 'p-0! min-h-0!',
+    variant === 'text-primary' &&
+      'text-primary-text hover:text-primary-text-hover',
+    variant === 'text-foreground' && 'text-foreground hover:text-primary-text',
     variant === 'text-muted' && 'text-muted-foreground hover:text-foreground',
     variant.includes('link') && 'underline p-0! min-h-0!',
     variant === 'link-muted' && 'text-muted-foreground hover:text-foreground',
-    variant === 'link-foreground' && 'text-foreground hover:text-primary',
-    variant === 'link-primary' && 'text-primary hover:text-primary-hover',
+    variant === 'link-foreground' && 'text-foreground hover:text-primary-text',
+    variant === 'link-primary' &&
+      'text-primary-text hover:text-primary-text-hover',
     size === 'tiny' &&
       'min-h-6 min-w-6 rounded-2xl hover:rounded-xl text-xs py-1 px-1 gap-1 [&>svg]:size-3.5',
     size === 'small' &&
@@ -62,17 +65,18 @@ export function Button({
     className
   );
 
-  const isMail = href?.includes('mailto');
-  const isPhone = href?.includes('tel');
+  const linkKind = getLinkKind(href);
+  const isMail = linkKind === 'mail';
+  const isPhone = linkKind === 'phone';
   const isDownload = !!download;
-  const isExternal = href?.includes('https') || href?.includes('.pdf');
+  const isExternal = linkKind === 'external';
 
   const email = isMail ? extractEmail({ input: href }) : undefined;
   const phoneNumber = isPhone ? extractPhoneNumber({ input: href }) : undefined;
   const contactLabel = isMail
-    ? `Write email to ${email}`
+    ? `Write email to ${email ?? ''}`
     : isPhone
-      ? `Call ${phoneNumber}`
+      ? `Call ${phoneNumber ?? ''}`
       : undefined;
 
   // Icon-only: `label` is the accessible name and the tooltip text. Buttons

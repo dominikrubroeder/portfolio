@@ -1,15 +1,19 @@
+import type { BrandLogoName } from '@/components/feature/brand';
+
 import { tools } from './tools-data';
 
 export function getTools({
   names,
   sortBy = 'like-input'
 }: {
-  names: string[];
+  names: BrandLogoName[];
   sortBy?: 'A-Z' | 'Z-A' | 'like-input';
 }) {
   const allTools = tools.map((group) => group.children).flat();
 
-  const filteredTools = allTools.filter((tool) => names.includes(tool.name));
+  const filteredTools = allTools.filter((tool) =>
+    names.includes(tool.name as BrandLogoName)
+  );
 
   switch (sortBy) {
     case 'A-Z':

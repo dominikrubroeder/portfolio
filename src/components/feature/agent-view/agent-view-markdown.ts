@@ -1,34 +1,50 @@
 import type { Brand } from '@/components/feature/brand';
+import { getDesignPrinciples } from '@/components/feature/design-principles';
 import { footerCertifications } from '@/components/feature/footer';
 import { headerIdentity } from '@/components/feature/header';
 import {
-  introductionPrinciples,
-  introductionStatements
+  getAboutMe,
+  getIntroductionStatements
 } from '@/components/feature/introduction';
 import type { IntroductionParagraph } from '@/components/feature/introduction';
-// Direct file import: the philosophy barrel exports a client component.
 import {
-  NAVIGATION_LEVELS_ENABLED,
-  philosophyTabs,
-  philosophyTopicGroups,
-  philosophyTopics
-} from '@/components/feature/philosophy';
-import {
+  getProjectsHeroBlockquote,
+  getParagraphsMarkdown,
   getResponsibilityMarkdown,
-  HERO_PROJECT_TITLE,
-  projectsHeroBlockquote
+  projects
 } from '@/components/feature/selected-works';
-import { projects } from '@/components/feature/selected-works';
+import { getSkills } from '@/components/feature/skills';
 import { socials } from '@/components/feature/socials';
 import {
   mainTechnologies,
-  technologies
+  moreTechnologies
 } from '@/components/feature/technologies';
-import { mainTools, tools } from '@/components/feature/tools';
+import { mainTools, moreTools } from '@/components/feature/tools';
 
 import { ROUTING_PUBLIC_DOMAIN } from '@/lib/routing';
 
 const PROFILE_LINK_NAMES = ['GitHub', 'LinkedIn'];
+
+const LABELS = {
+  back: 'Back to the site',
+  introduction: 'Introduction',
+  aboutMe: 'About me',
+  skills: 'Custom skills',
+  principles: 'Principles',
+  mainTools: 'Main tools',
+  mainTechnologies: 'Main technologies',
+  moreTools: 'More tools',
+  moreTechnologies: 'More technologies',
+  ongoing: 'Present',
+  tools: 'Tools',
+  resources: 'Research & Guidelines',
+  technologies: 'Technologies',
+  fields: 'Fields',
+  selectedWorks: 'Selected works',
+  customerProjects: 'Customer projects',
+  personalProjects: 'Personal projects',
+  certifications: 'Certifications'
+};
 
 const absolute = (href: string) =>
   href.startsWith('/') ? `${ROUTING_PUBLIC_DOMAIN}${href}` : href;
@@ -44,13 +60,12 @@ const groupedBrands = (
   groups: { group: string; children: Brand[] }[]
 ): string[] =>
   groups
-    .slice()
-    .sort((a, b) => a.group.localeCompare(b.group))
+    .toSorted((a, b) => a.group.localeCompare(b.group, 'en'))
     .map(
       ({ group, children }) =>
-        `#### ${group}\n\n${brandList(
-          children.slice().sort((a, b) => a.name.localeCompare(b.name))
-        )}`
+        `#### ${group}
+
+${brandList(children.toSorted((a, b) => a.name.localeCompare(b.name)))}`
     );
 
 // A marked term keeps its tooltip text in the markdown: "term (hint)".
@@ -63,87 +78,110 @@ const termMarkdown = (text: string, terms: Record<string, string> = {}) =>
 const paragraphMarkdown = (
   paragraph: IntroductionParagraph,
   terms?: Record<string, string>
-): string =>
-  typeof paragraph === 'string'
-    ? termMarkdown(paragraph, terms)
-    : [
-        `> ${paragraph.quote}`,
-        ...(paragraph.author ? [`>`, `> – ${paragraph.author}`] : [])
-      ].join('\n');
+): string => {
+  if (typeof paragraph === 'string') return termMarkdown(paragraph, terms);
 
-const principlesMarkdown = `### Principles\n\n${introductionPrinciples
-  .map((principle, index) => `${index + 1}. ${principle}`)
-  .join('\n')}`;
+  if ('text' in paragraph) return termMarkdown(paragraph.text, terms);
+
+  if ('list' in paragraph) {
+    return list(
+      paragraph.list.map((item) => {
+        const text = (paragraph.links ?? []).reduce(
+          (result, { label, href }) => result.replace(label, link(label, href)),
+          termMarkdown(item, terms)
+        );
+        const lead = paragraph.leads?.find((label) => text.startsWith(label));
+
+        return lead ? `**${lead}**${text.slice(lead.length)}` : text;
+      })
+    );
+  }
+
+  return [
+    `> ${paragraph.quote}`,
+    ...(paragraph.author ? [`>`, `> – ${paragraph.author}`] : [])
+  ].join('\n');
+};
+
+const principlesMarkdown = () =>
+  `### ${LABELS.principles}\n\n${getDesignPrinciples()
+    .map(
+      ({ title, description }, index) =>
+        `${index + 1}. **${title}** — ${description}`
+    )
+    .join('\n')}`;
+
+const aboutMeMarkdown = () =>
+  `### ${LABELS.aboutMe}\n\n${getAboutMe()
+    .map((paragraph) => paragraphMarkdown(paragraph))
+    .join('\n\n')}`;
+
+const skillsMarkdown = () =>
+  `#### ${LABELS.skills}\n\n${list(
+    getSkills().map(
+      ({ name, description, href }) =>
+        `${href ? link(name, href) : name}: ${description}`
+    )
+  )}`;
 
 const introductionSection = (): string[] => [
-  '## Introduction',
-  ...introductionStatements.flatMap(({ text, paragraphs, terms }, index) => [
-    [
-      `### ${text}`,
-      ...(paragraphs ?? []).map((paragraph) =>
-        paragraphMarkdown(paragraph, terms)
-      )
-    ].join('\n\n'),
-    // Same order as the page: principles follow the first statement.
-    ...(index === 0 ? [principlesMarkdown] : [])
-  ]),
-  ...philosophyTabs.map(
-    ({ title, labels, core }) =>
-      `### ${title}\n\nCore: ${core}\n\n${list(labels)}`
+  `## ${LABELS.introduction}`,
+  ...getIntroductionStatements().flatMap(
+    ({ text, paragraphs, usp, terms }, index) => [
+      [
+        `### ${text}`,
+        ...[...(paragraphs ?? []), ...(usp ?? [])].map((paragraph) =>
+          paragraphMarkdown(paragraph, terms)
+        )
+      ].join('\n\n'),
+      // Same order as the page: "About me" follows the hero statement, and the principles follow the second statement.
+      ...(index === 0 ? [aboutMeMarkdown()] : []),
+      ...(index === 1 ? [principlesMarkdown()] : [])
+    ]
   ),
-  ...(NAVIGATION_LEVELS_ENABLED ? Object.entries(philosophyTopics) : []).map(
-    ([topic, details]) =>
-      `### ${topic}\n\n${philosophyTopicGroups
-        .map(({ key, title }) => `${title}:\n\n${list(details[key])}`)
-        .join('\n\n')}`
-  ),
-  `### Main tools\n\n${brandList(mainTools)}`,
-  `### Main technologies\n\n${brandList(mainTechnologies)}`,
-  '### More tools',
-  ...groupedBrands(tools),
-  '### More technologies',
-  ...groupedBrands(technologies)
+  `### ${LABELS.mainTools}\n\n${brandList(mainTools)}`,
+  `### ${LABELS.mainTechnologies}\n\n${brandList(mainTechnologies)}`,
+  `### ${LABELS.moreTools}`,
+  ...groupedBrands(moreTools),
+  `### ${LABELS.moreTechnologies}`,
+  ...groupedBrands(moreTechnologies)
 ];
 
 const projectSection = (project: (typeof projects)[number]): string => {
-  const companies = (project.companies ?? []).map((company) =>
-    company.href ? link(company.label, company.href) : company.label
-  );
   const meta = [
-    companies.join(', '),
     project.timeframe,
-    project.isActive ? 'Ongoing' : undefined
+    project.isActive ? LABELS.ongoing : undefined
   ]
     .filter(Boolean)
-    .join(' · ');
+    .join(' – ');
 
   return [
-    `### ${project.title}`,
+    `#### ${project.title}`,
     meta,
-    project.description,
-    project.subline,
+    getParagraphsMarkdown(project.description),
+    ...(['tools', 'resources', 'technologies'] as const).map((key) =>
+      project[key]?.length
+        ? `${LABELS[key]}: ${project[key].map(({ name }) => name).join(', ')}`
+        : undefined
+    ),
     project.responsibilities?.length
-      ? `Fields:\n\n${list(project.responsibilities.map(getResponsibilityMarkdown))}`
+      ? `${LABELS.fields}:\n\n${list(project.responsibilities.map(getResponsibilityMarkdown))}`
       : undefined,
-    link(`View ${project.title}`, project.url),
-    project.notes
+    project.url ? link(`View ${project.title}`, project.url) : undefined,
+    getParagraphsMarkdown(project.notes)
   ]
     .filter(Boolean)
     .join('\n\n');
 };
 
-const selectedWorksSection = (): string[] => {
-  const hero = projects.find((project) => project.title === HERO_PROJECT_TITLE);
-  const others = projects.filter(
-    (project) => project.title !== HERO_PROJECT_TITLE
-  );
-
-  return [
-    '## Selected works',
-    `> ${projectsHeroBlockquote}`,
-    ...[...(hero ? [hero] : []), ...others].map(projectSection)
-  ];
-};
+const selectedWorksSection = (): string[] => [
+  `## ${LABELS.selectedWorks}`,
+  `> ${getProjectsHeroBlockquote().join('\n>\n> ')}`,
+  `### ${LABELS.customerProjects}`,
+  ...projects.map(projectSection),
+  `### ${LABELS.personalProjects}`,
+  skillsMarkdown()
+];
 
 export function buildAgentViewMarkdown(): string {
   const profileLinks = socials.filter((social) =>
@@ -152,11 +190,11 @@ export function buildAgentViewMarkdown(): string {
 
   const blocks = [
     `# ${headerIdentity.name}, ${headerIdentity.role}`,
-    link('Back to the site', '/'),
+    link(LABELS.back, '/'),
     brandList(profileLinks),
     ...introductionSection(),
     ...selectedWorksSection(),
-    '## Certifications',
+    `## ${LABELS.certifications}`,
     brandList(
       footerCertifications.map(({ name, href }) => ({ name, href }) as Brand)
     )

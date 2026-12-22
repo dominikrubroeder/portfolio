@@ -1,35 +1,29 @@
 import { toBrandApi, toBrandGroupsApi } from '@/components/feature/brand';
 import {
-  NAVIGATION_LEVELS_ENABLED,
-  philosophyTabs,
-  philosophyTopics
-} from '@/components/feature/philosophy';
+  getDesignPrinciples,
+  toDesignPrincipleApi
+} from '@/components/feature/design-principles';
 import {
   mainTechnologies,
-  technologies
+  moreTechnologies
 } from '@/components/feature/technologies';
-import { mainTools, tools } from '@/components/feature/tools';
+import { mainTools, moreTools } from '@/components/feature/tools';
 
-import {
-  introductionPrinciples,
-  introductionStatements
-} from './introduction-content';
+import { getAboutMe } from './introduction-about-me';
+import { getIntroductionStatements } from './introduction-content';
 
 export function buildIntroductionApi() {
   return {
-    statements: introductionStatements,
-    philosophy: {
-      tabs: philosophyTabs,
-      ...(NAVIGATION_LEVELS_ENABLED ? { topics: philosophyTopics } : {})
-    },
-    principles: introductionPrinciples,
+    statements: getIntroductionStatements(),
+    aboutMe: getAboutMe(),
+    principles: getDesignPrinciples().map(toDesignPrincipleApi),
     tools: {
       main: mainTools.map(toBrandApi),
-      groups: toBrandGroupsApi(tools)
+      groups: toBrandGroupsApi(moreTools)
     },
     technologies: {
       main: mainTechnologies.map(toBrandApi),
-      groups: toBrandGroupsApi(technologies)
+      groups: toBrandGroupsApi(moreTechnologies)
     }
   };
 }

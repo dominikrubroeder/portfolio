@@ -2,32 +2,28 @@ import Link from 'next/link';
 
 import { ArrowUpRightIcon } from '@heroicons/react/16/solid';
 
+import { Tooltip } from '@/components/ui/tooltip';
+
 import { BrandLogo } from '@/components/feature/brand';
 import type { Brand } from '@/components/feature/brand';
 
 export function BrandRow({
   brand,
-  showDescription = true,
-  index
+  showDescription = true
 }: {
   brand: Brand;
   showDescription?: boolean;
-  index: number;
 }) {
-  return (
-    <Link
-      href={brand.href}
-      title={`Go to external ${brand.name} website`}
-      aria-label={`Click to go to external ${brand.name} website`}
-      target="_blank"
-      className="group relative flex items-center justify-between gap-3 rounded-2xl p-2 hover:bg-muted motion-safe:transition xs:gap-4 xl:gap-8"
-    >
+  const content = (
+    <>
       <div className="flex items-center gap-6 sm:gap-8">
-        <BrandLogo
-          id={`brand-row-${brand.name}-${index}`}
-          brand={brand.name}
-          className="size-8 shrink-0 xs:size-11 sm:size-12 [&>svg]:size-8 xs:[&>svg]:size-11"
-        />
+        {/* The name next to it says what the logo says. */}
+        <span aria-hidden className="contents">
+          <BrandLogo
+            brand={brand.name}
+            className="size-8 shrink-0 xs:size-11 sm:size-12 [&>svg]:size-8 xs:[&>svg]:size-11"
+          />
+        </span>
 
         <div className="break-words">
           <b>{brand.name}</b>
@@ -37,6 +33,8 @@ export function BrandRow({
               {brand.description}
             </p>
           )}
+
+          <span className="sr-only"> (opens in a new tab)</span>
         </div>
       </div>
 
@@ -44,6 +42,27 @@ export function BrandRow({
         aria-hidden
         className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground"
       />
-    </Link>
+    </>
+  );
+
+  const linkProps = {
+    href: brand.href,
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    className:
+      'group relative flex items-center justify-between gap-3 rounded-2xl p-2 hover:bg-muted motion-safe:transition xs:gap-4 xl:gap-8'
+  };
+
+  // The visible name is the accessible name. A name of 3 characters or fewer
+  // ("X", "v0") also gets a tooltip that says what the row does.
+  return brand.name.length <= 3 ? (
+    <Tooltip
+      content={`Open ${brand.name} website`}
+      render={<Link {...linkProps} />}
+    >
+      {content}
+    </Tooltip>
+  ) : (
+    <Link {...linkProps}>{content}</Link>
   );
 }

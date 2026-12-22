@@ -1,13 +1,11 @@
 export const footerCertifications = [
   {
     name: 'Atomic Design',
-    href: '/certificates/atomic-design.pdf',
-    label: 'Certified in Atomic Design'
+    href: '/certificates/atomic-design.pdf'
   },
   {
     name: 'Subatomic',
-    href: '/certificates/subatomic.pdf',
-    label: 'Certified in Subatomic Design'
+    href: '/certificates/subatomic.pdf'
   }
 ];
 

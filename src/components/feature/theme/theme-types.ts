@@ -1,15 +1,10 @@
-import type { Dispatch, SetStateAction } from 'react';
-
-export type Theme = 'default' | 'wireframe';
+export type Theme = 'default';
 export type ThemeOption = { key: Theme; value: string };
-export type ThemeColor = 'violett' | 'blue' | 'orange' | 'foreground';
+export type ThemeColor = 'violett' | 'blue' | 'orange';
 export type ThemeFontSize = 'sm' | 'md' | 'lg';
 export type ThemeAppearance = 'light' | 'dark' | 'system';
 export type ThemeRadius = 'none' | 'sm' | 'md' | 'lg';
 export type ThemeContainerWidth = 'default' | 'wide' | 'full';
-export type ThemeEvents = {
-  isEventWinterEnabled: boolean;
-};
 export type ThemeAnimationDuration = 0 | 0.2 | 0.4 | 0.6 | 0.8;
 export type ThemeAnimationDelay = 0 | 0.24 | 0.4 | 0.8;
 export type ThemeAnimationType = 'spring' | 'linear';
@@ -20,7 +15,7 @@ export type ThemeAnimationSettings = {
   type: ThemeAnimationType;
 };
 
-/** Starting values a theme applies whenever it is selected. */
+/** The starting values of a theme. */
 export type ThemeDefinition = {
   id: Theme;
   label: string;
@@ -42,19 +37,11 @@ export type ThemeState = {
   themeRadius: ThemeRadius;
   themeContainerWidth: ThemeContainerWidth;
   isInitialized: boolean;
-} & ThemeEvents;
+};
 
 /** Setters. One stable object, see `useThemeActions`. */
 export type ThemeActions = {
-  setTheme: (themeOption: ThemeOption) => void;
   setThemeColor: (themeColor: ThemeColor) => void;
-  setThemeFontSize: (themeFontSize: ThemeFontSize) => void;
-  setThemeAppearance: (themeAppearance: ThemeAppearance) => void;
-  toggleThemeAppearance: () => void;
-  setThemeAnimationSettings: Dispatch<SetStateAction<ThemeAnimationSettings>>;
-  setThemeRadius: (themeRadius: ThemeRadius) => void;
-  setThemeContainerWidth: (themeContainerWidth: ThemeContainerWidth) => void;
-  setIsEventWinterEnabled: (isEventWinterEnabled: boolean) => void;
 };
 
 export type ThemeContextType = ThemeState & ThemeActions;

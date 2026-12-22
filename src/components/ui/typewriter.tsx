@@ -29,7 +29,7 @@ export function Typewriter({
   phrases,
   className,
   cursorClassName,
-  typeSpeed = 56,
+  typeSpeed = 44,
   deleteSpeed = 40,
   deleteLastPhrase = true,
   pauseDuration = 2000,

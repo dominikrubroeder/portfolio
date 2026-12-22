@@ -141,7 +141,7 @@ function DrawerContent({
           data-snap-points={hasSnapPoints ? '' : undefined}
           className={cn(
             // Base.
-            'group/drawer-popup pointer-events-auto fixed z-max flex h-(--drawer-content-height) max-h-(--drawer-content-max-height,none) min-h-0 w-(--drawer-content-width,auto) transform-[translate3d(var(--translate-x,0px),var(--translate-y,0px),0)_scale(var(--stack-scale))] flex-col rounded-5xl border bg-popover text-popover-foreground transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform outline-none select-none [--drawer-inset:0.75rem] [interpolate-size:allow-keywords] in-data-[theme=wireframe]:rounded-(--sketch-frame-radius)! in-data-[theme=wireframe]:border-2 in-data-[theme=wireframe]:border-foreground data-nested-drawer-open:transition-[transform,height,opacity,filter] motion-reduce:transition-none sm:[--drawer-inset:1rem]',
+            'group/drawer-popup pointer-events-auto fixed z-max flex h-(--drawer-content-height) max-h-(--drawer-content-max-height,none) min-h-0 w-(--drawer-content-width,auto) transform-[translate3d(var(--translate-x,0px),var(--translate-y,0px),0)_scale(var(--stack-scale))] flex-col rounded-5xl border bg-popover text-popover-foreground transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform outline-none select-none [--drawer-inset:0.75rem] [interpolate-size:allow-keywords] data-nested-drawer-open:transition-[transform,height,opacity,filter] motion-reduce:transition-none sm:[--drawer-inset:1rem]',
             // Nested.
             'data-nested-drawer-open:overflow-hidden data-nested-drawer-open:brightness-95',
             // Sizing.
@@ -186,7 +186,24 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="drawer-header"
       className={cn(
-        'flex shrink-0 flex-col gap-0.5 p-4 pb-0 text-left xl:p-6 xl:pb-0',
+        'flex shrink-0 flex-col gap-0.5 px-6 pt-4 text-left xl:pt-6',
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+/**
+ * Scrollable content below the header. The first child, and its first child (list wrappers), drop their top
+ * margin, so the title gap is the padding alone.
+ */
+function DrawerBody({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="drawer-body"
+      className={cn(
+        'flex-1 space-y-4 px-6 py-4 *:first:mt-0 [&>:first-child>:first-child]:mt-0',
         className
       )}
       {...props}
@@ -199,7 +216,7 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="drawer-footer"
       className={cn(
-        'sticky bottom-0 z-20 mt-auto flex shrink-0 flex-col gap-2 bg-popover p-4 xl:px-6 xl:py-2',
+        'sticky bottom-0 z-20 mt-auto flex shrink-0 flex-col gap-2 bg-popover px-6 py-4 xl:py-2',
         className
       )}
       {...props}
@@ -207,14 +224,13 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
+/** A `div`, not a heading: page heading styles stay out, and `aria-labelledby` still names the dialog. */
 function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props) {
   return (
     <DrawerPrimitive.Title
       data-slot="drawer-title"
-      className={cn(
-        'title mb-0 font-heading text-foreground xl:mb-4',
-        className
-      )}
+      render={<div />}
+      className={cn('title mb-0 font-heading text-foreground', className)}
       {...props}
     />
   );
@@ -242,6 +258,7 @@ export {
   DrawerClose,
   DrawerContent,
   DrawerHeader,
+  DrawerBody,
   DrawerFooter,
   DrawerTitle,
   DrawerDescription

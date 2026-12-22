@@ -1,20 +1,27 @@
+import { Fragment } from 'react';
+
+import type { Metadata } from 'next';
+
+import { ArrowRightIcon } from '@heroicons/react/16/solid';
+
 import { Animate } from '@/components/ui/animate';
+import { Button } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
-import { DotsDivider } from '@/components/ui/dots-divider';
+import { Divider } from '@/components/ui/divider';
 import { ScrollToTop } from '@/components/ui/scroll-to-top';
 
 import { BrandList } from '@/components/feature/brand';
 import {
-  EVENTS_WINTER_SCENE_ENABLED,
-  Snowfall
-} from '@/components/feature/events';
+  getDesignPrinciples,
+  getDesignPrincipleText
+} from '@/components/feature/design-principles';
+import { RESUME_PDF_HREF } from '@/components/feature/footer';
 import {
-  introductionPrinciples,
-  IntroductionStatementParagraphs,
-  introductionStatements
+  getAboutMe,
+  getIntroductionStatements,
+  IntroductionStatementParagraphs
 } from '@/components/feature/introduction';
-import { PageNavigationBar } from '@/components/feature/page-navigation-bar';
-import { PhilosophyCore } from '@/components/feature/philosophy';
+import { ProfileLinkGroups } from '@/components/feature/profile-links';
 import {
   DrawerTechnologies,
   mainTechnologies
@@ -22,185 +29,187 @@ import {
 import { DrawerTools, mainTools } from '@/components/feature/tools';
 import { H2, Ol } from '@/components/feature/typography';
 
+import { ROUTING_PUBLIC_DOMAIN } from '@/lib/routing';
+import { getProfilePageJsonLd, JsonLd, seoTitle } from '@/lib/seo';
+import { pageAlternates } from '@/lib/seo/alternates';
+import { SEO_SITE_DESCRIPTION } from '@/lib/seo/constants';
+import { cn } from '@/lib/utils';
+
 export const instant = false;
 
-export default async function IntroductionPage() {
+export const metadata: Metadata = { alternates: pageAlternates('/') };
+
+/** Stagger for the middle statements. */
+const MIDDLE_DELAYS = [0.32, 0.44];
+
+/* The space around a divider is measured to what is visible. These take back what a
+   heading adds above its letters: the sticky `h2` padding, or a statement's line box. */
+const HEADED_SECTION = '-mt-2 lg:-mt-5';
+const STATEMENT =
+  '-mt-1 text-statement font-semibold text-balance text-foreground sm:-mt-2';
+
+export default function IntroductionPage() {
+  // Roles come from the position at either end, so adding or removing a statement
+  // in the content never leaves the page reading past the list.
+  const [hero, claim, ...statements] = getIntroductionStatements();
+  const middle = statements.slice(0, -1);
+  const [band] = statements.slice(-1);
+  const designPrinciples = getDesignPrinciples();
+
   return (
     <>
       <ScrollToTop />
 
-      {EVENTS_WINTER_SCENE_ENABLED && <Snowfall />}
+      <JsonLd
+        data={getProfilePageJsonLd({
+          url: `${ROUTING_PUBLIC_DOMAIN}/`,
+          name: seoTitle('Introduction'),
+          description: SEO_SITE_DESCRIPTION
+        })}
+      />
 
-      <DotsDivider dots={1} delay={-250} className="mt-0 mb-4 sm:mb-6" />
+      {/* Pulled up into the top padding of `main`: the header already separates.
+          The bottom margins make the visible gap below the dot (to the capitals
+          of the statement) equal to the gap above it (to the avatar). */}
+      <Divider
+        dots={1}
+        delay={-250}
+        className="-mt-2 mb-3 sm:-mt-4 sm:mb-4.5 lg:-mt-8 lg:mb-4"
+      />
 
       <Animate delay={0.16}>
         <Container as="section">
-          <h1 className="text-statement leading-[1] font-semibold text-balance text-foreground">
-            {introductionStatements[0].text}
-          </h1>
+          <h1>{hero.text}</h1>
           <IntroductionStatementParagraphs
-            paragraphs={introductionStatements[0].paragraphs}
-            terms={introductionStatements[0].terms}
+            paragraphs={hero.paragraphs}
+            terms={hero.terms}
+          />
+
+          <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+            <Button href="/selected-works" className="whitespace-nowrap">
+              Selected works
+              <ArrowRightIcon />
+            </Button>
+            <Button
+              href={RESUME_PDF_HREF}
+              variant="ghost-foreground"
+              className="whitespace-nowrap"
+            >
+              Resume
+            </Button>
+          </div>
+
+          <IntroductionStatementParagraphs
+            paragraphs={hero.usp}
+            className="mt-6"
           />
         </Container>
       </Animate>
 
-      {/* The primary action: reveals as soon as any of it is on screen (no -100px
-          inset), so it never waits for a scroll on a short first screen. */}
-      <Animate delay={0.32} viewport={{ once: true, margin: '0px' }}>
-        <PageNavigationBar />
-      </Animate>
+      <Divider />
 
       <Animate>
         <Container as="section">
-          <h2>Principles</h2>
+          {/* Keeps the heading order: the groups below are `h3`. */}
+          <h2 className="sticky-none sr-only">
+            Certifications, insights and contact
+          </h2>
+          <ProfileLinkGroups />
+        </Container>
+      </Animate>
 
-          <Ol>
-            {introductionPrinciples.map((principle) => (
-              <li key={principle}>{principle}</li>
+      <Divider />
+
+      {/* Sticky headings stay outside the reveal: a reveal around them would fade and
+          shift their background while they are stuck. Only the content below glides in. */}
+      <Container as="section" className={HEADED_SECTION}>
+        <h2>About me</h2>
+
+        <Animate>
+          <IntroductionStatementParagraphs
+            paragraphs={getAboutMe()}
+            className="mt-0"
+          />
+        </Animate>
+      </Container>
+
+      <Divider />
+
+      <Container as="section" className={HEADED_SECTION}>
+        <h2>Design Principles</h2>
+
+        <Animate>
+          <Ol className="my-0">
+            {designPrinciples.map((principle) => (
+              <li key={principle.id}>{getDesignPrincipleText(principle)}</li>
             ))}
           </Ol>
-        </Container>
-      </Animate>
+        </Animate>
+      </Container>
 
-      <DotsDivider />
-
-      <Animate delay={0.32}>
-        <Container as="section">
-          <div className="text-statement leading-[1] font-semibold text-balance text-foreground">
-            {introductionStatements[1].text}
-          </div>
-          <IntroductionStatementParagraphs
-            paragraphs={introductionStatements[1].paragraphs}
-          />
-        </Container>
-      </Animate>
-
-      <DotsDivider />
-
-      <Animate delay={0.44}>
-        <Container as="section">
-          <div className="text-statement leading-[1] font-semibold text-balance text-foreground">
-            {introductionStatements[2].text}
-          </div>
-          <IntroductionStatementParagraphs
-            paragraphs={introductionStatements[2].paragraphs}
-          />
-        </Container>
-      </Animate>
-
-      <DotsDivider />
+      <Divider />
 
       <Animate>
         <Container as="section">
-          <div className="text-statement leading-[1] font-semibold text-balance text-foreground">
-            {introductionStatements[3].text}
-          </div>
+          <div className={STATEMENT}>{claim.text}</div>
           <IntroductionStatementParagraphs
-            paragraphs={introductionStatements[3].paragraphs}
+            paragraphs={claim.paragraphs}
+            terms={claim.terms}
           />
         </Container>
       </Animate>
 
-      <DotsDivider />
+      <Divider />
 
-      <Animate>
-        <Container as="section">
-          <div className="text-statement leading-[1] font-semibold text-balance text-foreground">
-            {introductionStatements[4].text}
-          </div>
-          <IntroductionStatementParagraphs
-            paragraphs={introductionStatements[4].paragraphs}
-          />
-        </Container>
-      </Animate>
+      {middle.map((statement, index) => (
+        <Fragment key={statement.text}>
+          <Animate delay={MIDDLE_DELAYS[index]}>
+            <Container as="section">
+              <div className={STATEMENT}>{statement.text}</div>
+              <IntroductionStatementParagraphs
+                paragraphs={statement.paragraphs}
+              />
+            </Container>
+          </Animate>
 
-      <DotsDivider />
-
-      <Animate>
-        <Container as="section">
-          <div className="text-statement leading-[1] font-semibold text-balance text-foreground">
-            {introductionStatements[5].text}
-          </div>
-          <IntroductionStatementParagraphs
-            paragraphs={introductionStatements[5].paragraphs}
-          />
-        </Container>
-      </Animate>
-
-      <DotsDivider />
-
-      <Animate>
-        <Container as="section">
-          <div className="text-statement leading-[1] font-semibold text-balance text-foreground">
-            {introductionStatements[6].text}
-          </div>
-          <IntroductionStatementParagraphs
-            paragraphs={introductionStatements[6].paragraphs}
-          />
-        </Container>
-      </Animate>
-
-      <DotsDivider />
-
-      <Animate>
-        <Container as="section">
-          <div className="text-statement leading-[1] font-semibold text-balance text-foreground">
-            {introductionStatements[7].text}
-          </div>
-          <IntroductionStatementParagraphs
-            paragraphs={introductionStatements[7].paragraphs}
-          />
-        </Container>
-      </Animate>
-
-      <DotsDivider />
+          <Divider />
+        </Fragment>
+      ))}
 
       <Animate className="bg-primary text-primary-foreground">
         <Container as="section">
-          <div className="mb-0 py-8 text-statement leading-[1] font-semibold text-balance text-primary-foreground">
-            {introductionStatements[8].text}
+          <div className="mb-0 py-10 text-statement font-semibold text-balance text-primary-foreground sm:py-12">
+            {band.text}
           </div>
           <IntroductionStatementParagraphs
-            paragraphs={introductionStatements[8].paragraphs}
-            className="-mt-3 pb-8 text-primary-foreground"
+            paragraphs={band.paragraphs}
+            className="-mt-3 pb-10 text-primary-foreground sm:pb-12"
           />
         </Container>
       </Animate>
 
-      <DotsDivider />
+      <Divider />
 
-      <Animate>
-        <Container as="section">
-          <div className="mb-5 text-statement leading-[1] font-semibold text-balance text-foreground">
-            {introductionStatements[9].text}
-          </div>
-          <IntroductionStatementParagraphs
-            paragraphs={introductionStatements[9].paragraphs}
-            className="mt-0 mb-5"
-          />
+      <Container as="section" className={HEADED_SECTION}>
+        <H2 className="flex items-center justify-between gap-2 [&>button]:-my-1 [&>button]:-mr-3">
+          Main tools <DrawerTools />
+        </H2>
 
-          <PhilosophyCore />
-        </Container>
-      </Animate>
-
-      <Animate>
-        <Container as="section">
-          <H2 className="flex items-center justify-between gap-4">
-            Main tools <DrawerTools />
-          </H2>
+        <Animate>
           <BrandList brands={mainTools} />
-        </Container>
-      </Animate>
+        </Animate>
+      </Container>
 
-      <Animate>
-        <Container as="section">
-          <H2 className="flex items-center justify-between gap-4">
-            Main technologies <DrawerTechnologies />
-          </H2>
+      {/* No divider between tools and technologies, so extra room keeps them apart. */}
+      <Container as="section" className={cn(HEADED_SECTION, 'pt-8 lg:pt-11')}>
+        <H2 className="flex items-center justify-between gap-2 [&>button]:-my-1 [&>button]:-mr-3">
+          Main technologies <DrawerTechnologies />
+        </H2>
+
+        <Animate>
           <BrandList brands={mainTechnologies} />
-        </Container>
-      </Animate>
+        </Animate>
+      </Container>
     </>
   );
 }
