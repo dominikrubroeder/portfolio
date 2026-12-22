@@ -6,7 +6,10 @@ import {
   getAboutMe,
   getIntroductionStatements
 } from '@/components/feature/introduction';
-import type { IntroductionParagraph } from '@/components/feature/introduction';
+import type {
+  IntroductionLink,
+  IntroductionParagraph
+} from '@/components/feature/introduction';
 import {
   getProjectsHeroBlockquote,
   getParagraphsMarkdown,
@@ -75,21 +78,26 @@ const termMarkdown = (text: string, terms: Record<string, string> = {}) =>
     text
   );
 
+// The first occurrence of each link label becomes a markdown link.
+const linkedMarkdown = (text: string, links: IntroductionLink[] = []) =>
+  links.reduce(
+    (result, { label, href }) => result.replace(label, link(label, href)),
+    text
+  );
+
 const paragraphMarkdown = (
   paragraph: IntroductionParagraph,
   terms?: Record<string, string>
 ): string => {
   if (typeof paragraph === 'string') return termMarkdown(paragraph, terms);
 
-  if ('text' in paragraph) return termMarkdown(paragraph.text, terms);
+  if ('text' in paragraph)
+    return linkedMarkdown(termMarkdown(paragraph.text, terms), paragraph.links);
 
   if ('list' in paragraph) {
     return list(
       paragraph.list.map((item) => {
-        const text = (paragraph.links ?? []).reduce(
-          (result, { label, href }) => result.replace(label, link(label, href)),
-          termMarkdown(item, terms)
-        );
+        const text = linkedMarkdown(termMarkdown(item, terms), paragraph.links);
         const lead = paragraph.leads?.find((label) => text.startsWith(label));
 
         return lead ? `**${lead}**${text.slice(lead.length)}` : text;
