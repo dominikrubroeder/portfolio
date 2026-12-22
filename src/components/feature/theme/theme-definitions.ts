@@ -10,8 +10,7 @@ import type {
 } from './theme-types';
 
 /**
- * The one place that lists the themes. A new theme is a new entry here: the selector,
- * the switch, the persistence and the pre-paint script all read this list.
+ * The one place that lists the themes. A new theme is a new entry here: the persistence and the pre-paint script all read this list.
  */
 export const THEME_DEFINITIONS: ThemeDefinition[] = [
   {
@@ -23,25 +22,10 @@ export const THEME_DEFINITIONS: ThemeDefinition[] = [
       radius: 'md',
       containerWidth: 'default'
     }
-  },
-  {
-    id: 'wireframe',
-    label: 'Wireframe',
-    defaults: {
-      color: 'foreground',
-      animationsEnabled: false,
-      radius: 'none',
-      containerWidth: 'default'
-    }
   }
 ];
 
-export const THEME_VALUES_COLOR: ThemeColor[] = [
-  'foreground',
-  'blue',
-  'violett',
-  'orange'
-];
+export const THEME_VALUES_COLOR: ThemeColor[] = ['blue', 'violett', 'orange'];
 export const THEME_VALUES_RADIUS: ThemeRadius[] = ['none', 'sm', 'md', 'lg'];
 export const THEME_VALUES_CONTAINER_WIDTH: ThemeContainerWidth[] = [
   'default',

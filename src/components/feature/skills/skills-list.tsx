@@ -1,8 +1,16 @@
 import { ArrowUpRightIcon } from '@heroicons/react/16/solid';
 
+import { ghostPill } from '@/components/ui/button';
+
 import { LogoGithub } from '@/components/feature/logo';
 
+import { cn } from '@/lib/utils';
+
 import { getSkills, type Skill } from './skills-data';
+
+// Every row has the same padding, pulled out by the same margin, so text stays on
+// the column and the ghost pill of a published skill has room around it.
+const ROW = '-mx-3 px-3 py-3';
 
 function SkillText({ name, description, href }: Skill) {
   return (
@@ -14,9 +22,7 @@ function SkillText({ name, description, href }: Skill) {
       </span>
       <div className="min-w-0">
         <h4 className="mt-0 mb-1 flex items-center gap-1.5 text-xl">
-          <span className="decoration-2 underline-offset-4 group-hover:underline">
-            {name}
-          </span>
+          <span>{name}</span>
           {href && (
             <ArrowUpRightIcon
               aria-hidden
@@ -32,7 +38,7 @@ function SkillText({ name, description, href }: Skill) {
 
 export function SkillsList() {
   return (
-    <ul className="my-0 list-none space-y-6 pl-0">
+    <ul className="my-0 list-none space-y-1 pl-0">
       {getSkills().map((skill) => (
         <li key={skill.name} className="list-none pl-0 before:hidden">
           {skill.href ? (
@@ -40,13 +46,19 @@ export function SkillsList() {
               href={skill.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group interactive-none focus-visible:ring-ring/50 block rounded-lg outline-none focus-visible:ring-3"
+              className={cn(
+                ghostPill,
+                ROW,
+                'interactive-none focus-visible:ring-ring/50 block outline-none focus-visible:ring-3'
+              )}
             >
               <SkillText {...skill} />
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           ) : (
-            <SkillText {...skill} />
+            <div className={ROW}>
+              <SkillText {...skill} />
+            </div>
           )}
         </li>
       ))}

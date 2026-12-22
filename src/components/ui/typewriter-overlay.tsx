@@ -70,7 +70,7 @@ export function TypewriterOverlay({
             animate={{ scale: [0.2, 1], opacity: [0.8, 1] }}
             transition={ENTER_TRANSITION}
             exit={{ scale: 0.8, opacity: 0, transition: EXIT_TRANSITION }}
-            className="sketch-frame relative border p-4 in-data-[theme=wireframe]:border-2 in-data-[theme=wireframe]:border-foreground"
+            className="relative border p-4"
           >
             <motion.span
               animate={{ scale: [0.8, 1], opacity: [0.8, 1] }}
@@ -81,7 +81,7 @@ export function TypewriterOverlay({
                 rotate: 32,
                 transition: EXIT_TRANSITION
               }}
-              className="absolute -top-1 -left-1 size-2 rounded-full border border-primary bg-primary in-data-[theme=wireframe]:top-[calc(var(--sketch-scale)*0.073rem_-_5px)] in-data-[theme=wireframe]:left-[calc(var(--sketch-scale)*0.44rem_-_5px)] in-data-[theme=wireframe]:rounded-(--sketch-blob-radius)"
+              className="absolute -top-1 -left-1 size-2 rounded-full border border-primary bg-primary"
             />
             <motion.span
               animate={{ scale: [0.8, 1], opacity: [0.8, 1] }}
@@ -92,7 +92,7 @@ export function TypewriterOverlay({
                 rotate: 32,
                 transition: EXIT_TRANSITION
               }}
-              className="absolute -top-1 -right-1 size-2 rounded-full border border-primary bg-primary in-data-[theme=wireframe]:top-[calc(var(--sketch-scale)*0.366rem_-_5px)] in-data-[theme=wireframe]:right-[calc(var(--sketch-scale)*0.073rem_-_5px)] in-data-[theme=wireframe]:rounded-(--sketch-blob-radius)"
+              className="absolute -top-1 -right-1 size-2 rounded-full border border-primary bg-primary"
             />
             <motion.span
               animate={{ scale: [0.8, 1], opacity: [0.8, 1] }}
@@ -103,7 +103,7 @@ export function TypewriterOverlay({
                 rotate: 32,
                 transition: EXIT_TRANSITION
               }}
-              className="absolute -bottom-1 -left-1 size-2 rounded-full border border-primary bg-primary in-data-[theme=wireframe]:bottom-[calc(var(--sketch-scale)*0.44rem_-_5px)] in-data-[theme=wireframe]:left-[calc(var(--sketch-scale)*0.073rem_-_5px)] in-data-[theme=wireframe]:rounded-(--sketch-blob-radius)"
+              className="absolute -bottom-1 -left-1 size-2 rounded-full border border-primary bg-primary"
             />
             <motion.span
               animate={{ scale: [0.8, 1], opacity: [0.8, 1] }}
@@ -114,7 +114,7 @@ export function TypewriterOverlay({
                 rotate: 32,
                 transition: EXIT_TRANSITION
               }}
-              className="absolute -right-1 -bottom-1 size-2 rounded-full border border-primary bg-primary in-data-[theme=wireframe]:right-[calc(var(--sketch-scale)*0.366rem_-_5px)] in-data-[theme=wireframe]:bottom-[calc(var(--sketch-scale)*0.073rem_-_5px)] in-data-[theme=wireframe]:rounded-(--sketch-blob-radius)"
+              className="absolute -right-1 -bottom-1 size-2 rounded-full border border-primary bg-primary"
             />
 
             <Typewriter

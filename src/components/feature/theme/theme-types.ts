@@ -1,6 +1,6 @@
-export type Theme = 'default' | 'wireframe';
+export type Theme = 'default';
 export type ThemeOption = { key: Theme; value: string };
-export type ThemeColor = 'violett' | 'blue' | 'orange' | 'foreground';
+export type ThemeColor = 'violett' | 'blue' | 'orange';
 export type ThemeFontSize = 'sm' | 'md' | 'lg';
 export type ThemeAppearance = 'light' | 'dark' | 'system';
 export type ThemeRadius = 'none' | 'sm' | 'md' | 'lg';
@@ -15,7 +15,7 @@ export type ThemeAnimationSettings = {
   type: ThemeAnimationType;
 };
 
-/** Starting values a theme applies whenever it is selected. */
+/** The starting values of a theme. */
 export type ThemeDefinition = {
   id: Theme;
   label: string;
@@ -41,7 +41,6 @@ export type ThemeState = {
 
 /** Setters. One stable object, see `useThemeActions`. */
 export type ThemeActions = {
-  setTheme: (themeOption: ThemeOption) => void;
   setThemeColor: (themeColor: ThemeColor) => void;
 };
 

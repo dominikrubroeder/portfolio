@@ -1,5 +1,11 @@
 import Image from 'next/image';
 
+import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger
+} from '@/components/ui/accordion';
 import { Animate } from '@/components/ui/animate';
 import { Button } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
@@ -7,8 +13,6 @@ import { Tooltip } from '@/components/ui/tooltip';
 
 import { BrandRowList } from '@/components/feature/brand';
 import { Ul } from '@/components/feature/typography';
-
-import { cn } from '@/lib/utils';
 
 import {
   getProjectImageSize,
@@ -19,26 +23,21 @@ import {
   ProjectParagraphText
 } from './selected-works-paragraph';
 import { ProjectResponsibilityItem } from './selected-works-responsibility';
-import { ProjectStackDrawer } from './selected-works-stack-drawer';
 
-import type { Project, ProjectCardVariant } from './selected-works-types';
+import type { Project } from './selected-works-types';
 
-const STACK_COPY = {
-  tools: { title: 'Tools & Resources', close: 'Close tools and resources' },
-  technologies: { title: 'Technologies', close: 'Close technologies' }
+const STACK_TITLES = {
+  tools: 'Tools',
+  resources: 'Research & Guidelines',
+  technologies: 'Technologies'
 };
 
-// Project card of `/selected-works`. `hero` is the full-bleed `bg-primary` band
-// with the featured project, `list` is the quiet card of the other projects.
-export function ProjectCard({
-  project,
-  variant = 'list'
-}: {
-  project: Project;
-  variant?: ProjectCardVariant;
-}) {
-  const isHero = variant === 'hero';
-  const openLabel = `Open ${project.title} in a new tab`;
+// Project card of `/selected-works`. Every project uses the same one.
+export function ProjectCard({ project }: { project: Project }) {
+  // The project page, or the page of the logo when the project has none.
+  const visualTarget = project.url
+    ? { label: `Open ${project.title} in a new tab`, href: project.url }
+    : project.logoLink;
 
   // The preview (or the logo) is an image-only link, so a tooltip names its action.
   const visual = project.previewImage ? (
@@ -49,7 +48,6 @@ export function ProjectCard({
       className="block w-full"
       draggable={false}
       placeholder="blur"
-      preload={isHero}
     />
   ) : (
     <div className="flex h-44 w-full items-center justify-center [&>svg]:max-h-32 [&>svg]:max-w-60">
@@ -57,14 +55,14 @@ export function ProjectCard({
     </div>
   );
 
-  const visualLink = project.url && (project.previewImage || project.logo) && (
+  const visualLink = visualTarget && (project.previewImage || project.logo) && (
     <Tooltip
-      content={openLabel}
+      content={visualTarget.label}
       centered
       render={
         <a
-          href={project.url}
-          aria-label={openLabel}
+          href={visualTarget.href}
+          aria-label={visualTarget.label}
           target="_blank"
           rel="noopener noreferrer"
           // The large image keeps its size on press, unlike other links.
@@ -78,26 +76,47 @@ export function ProjectCard({
 
   const header = (
     <div>
-      <h3 className={isHero ? 'mb-0 text-primary-foreground' : 'mb-2'}>
-        {project.title}
-      </h3>
+      <h3 className="mb-3">{project.displayTitle ?? project.title}</h3>
+      {project.displayTitle && (
+        <dl className="flex flex-wrap gap-x-8 gap-y-2">
+          <div className="flex flex-col">
+            <dt className="order-2 text-sm">Project</dt>
+            <dd className="order-1 font-semibold">{project.title}</dd>
+          </div>
+          <div className="flex flex-col">
+            <dt className="order-2 text-sm">Customer</dt>
+            <dd className="order-1 font-semibold">
+              {project.customer ?? project.title}
+            </dd>
+          </div>
+          {project.role?.length ? (
+            <div className="flex flex-col">
+              <dt className="order-2 text-sm">My Role</dt>
+              <dd className="order-1 font-semibold">
+                {project.role.join(', ')}
+              </dd>
+            </div>
+          ) : null}
+          {project.timeframe && (
+            <div className="flex basis-full flex-col">
+              <dt className="order-2 text-sm">Timeframe</dt>
+              <dd className="order-1 font-semibold">
+                {project.timeframe}
+                {project.isActive && ' – Present'}
+              </dd>
+            </div>
+          )}
+        </dl>
+      )}
     </div>
   );
 
   const description = project.description?.map((paragraph) => (
-    <ProjectParagraphText
-      key={paragraph.text}
-      paragraph={paragraph}
-      onPrimary={isHero}
-    />
+    <ProjectParagraphText key={paragraph.text} paragraph={paragraph} />
   ));
 
   const responsibilities = project.responsibilities?.length ? (
-    <Ul
-      headline="Responsible fields"
-      className={isHero ? 'text-primary-foreground' : 'text-foreground'}
-      headlineClassName={isHero ? 'text-primary-foreground' : undefined}
-    >
+    <Ul headline="Responsible fields" className="text-foreground">
       {project.responsibilities.map((aspect) => (
         <ProjectResponsibilityItem
           key={`${project.title}-${getResponsibilityText(aspect)}`}
@@ -111,97 +130,59 @@ export function ProjectCard({
   // Set apart from the copy above, but still close enough to belong to it.
   const cta = project.url && (
     <div className="mt-4">
-      <Button
-        variant={isHero ? 'contained-white' : 'text-primary'}
-        href={project.url}
-      >
+      <Button variant="text-primary" href={project.url}>
         View {project.title}
       </Button>
     </div>
   );
 
-  // Tools and technologies are detail: a headline each, the list waits in its drawer.
-  const stack = (['tools', 'technologies'] as const).flatMap((key) =>
-    project[key]?.length ? [{ key, brands: project[key] }] : []
+  // Tools, resources and technologies are detail: a headline each, the list opens below it.
+  const stack = (['tools', 'resources', 'technologies'] as const).flatMap(
+    (key) => (project[key]?.length ? [{ key, brands: project[key] }] : [])
   );
 
-  // The timeframe is a small label over its value; each list is a headline row
-  // that opens its drawer.
-  const stackRows = (project.timeframe || stack.length > 0) && (
-    <div className={cn('mt-6', isHero && 'text-primary-foreground')}>
-      {project.timeframe && (
-        // The value carries the emphasis.
-        <dl className={cn('py-1', stack.length > 0 && 'pb-2')}>
-          <dt className="text-sm">Timeframe</dt>
-          <dd className="font-semibold">
-            {project.timeframe}
-            {project.isActive && ' – Present'}
-          </dd>
-        </dl>
-      )}
-
+  const stackRows = stack.length > 0 && (
+    <Accordion className="mt-6">
       {stack.map(({ key, brands }) => (
-        <div key={key} className="py-1">
-          <ProjectStackDrawer
-            title={STACK_COPY[key].title}
-            projectTitle={project.title}
-            projectSuffix={`of ${project.title}`}
-            closeLabel={STACK_COPY[key].close}
-            onPrimary={isHero}
-          >
-            <BrandRowList brands={brands} />
-          </ProjectStackDrawer>
-        </div>
+        <AccordionItem key={key} value={key}>
+          <AccordionTrigger as="h4">
+            {STACK_TITLES[key]}
+            {/* Every card has these rows, so the name says which project. */}
+            <span className="sr-only"> of {project.title}</span>
+          </AccordionTrigger>
+          {/* No border, so there is no visible card: the logos line up with the
+              text column, and the panel is pulled out to leave room for the hover
+              surface of the rows. */}
+          <AccordionPanel className="-mx-3">
+            <BrandRowList
+              brands={brands}
+              columns
+              className="mt-2 mb-4 border-0 px-1 py-0"
+            />
+          </AccordionPanel>
+        </AccordionItem>
       ))}
-    </div>
+    </Accordion>
   );
 
   const notes = project.notes && (
     <div className="mt-3 space-y-1">
       {project.notes.map((note) => (
-        <small
-          key={note.text}
-          className={cn('block', isHero && 'text-primary-foreground')}
-        >
-          <ProjectLinkedText paragraph={note} onPrimary={isHero} />
+        <small key={note.text} className="block">
+          <ProjectLinkedText paragraph={note} />
         </small>
       ))}
     </div>
   );
 
-  if (isHero) {
-    return (
-      <Animate>
-        <Container
-          as="section"
-          size="full-width"
-          className="animate-in-to-left-100 space-y-5 bg-primary py-12"
-        >
-          {project.previewImage && visualLink}
-
-          <Container as="div">
-            {header}
-
-            {description}
-
-            {responsibilities}
-
-            {cta}
-
-            {notes}
-
-            {stackRows}
-          </Container>
-        </Container>
-      </Animate>
-    );
-  }
-
   return (
     <Animate>
       <div className="space-y-4">
-        {/* The image is as wide as the hero image, the copy stays in the reading column. */}
+        {/* The image has the panorama width, the copy stays in the reading column. */}
         {visualLink}
+
+        {/* Without a link target, the logo stands unlinked. */}
+        {!project.previewImage && !visualTarget && project.logo && visual}
 
         <Container as="div">
           <div className="space-y-2">

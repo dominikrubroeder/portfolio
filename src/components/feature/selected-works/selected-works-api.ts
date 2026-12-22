@@ -3,10 +3,7 @@ import { getSkills } from '@/components/feature/skills';
 
 import { absoluteUrl } from '@/lib/routing';
 
-import {
-  getProjectsHeroBlockquote,
-  HERO_PROJECT_TITLE
-} from './selected-works-content';
+import { getProjectsHeroBlockquote } from './selected-works-content';
 import { projects } from './selected-works-data';
 import { getParagraphsText } from './selected-works-helper';
 
@@ -34,7 +31,8 @@ const toResponsibilityApi = (
 // The logo is a React node and stays out; the preview image becomes a URL.
 const toProjectApi = (project: Project) => ({
   title: project.title,
-  featured: project.title === HERO_PROJECT_TITLE,
+  ...(project.displayTitle && { displayTitle: project.displayTitle }),
+  ...(project.customer && { customer: project.customer }),
   category: project.category,
   ...(project.url && { url: project.url }),
   isCurrent: project.isCurrent,
@@ -47,6 +45,7 @@ const toProjectApi = (project: Project) => ({
   ...(project.role && { role: project.role }),
   responsibilities: (project.responsibilities ?? []).map(toResponsibilityApi),
   tools: (project.tools ?? []).map(toBrandApi),
+  resources: (project.resources ?? []).map(toBrandApi),
   technologies: (project.technologies ?? []).map(toBrandApi),
   ...(project.demoUrls?.length && { demoUrls: project.demoUrls }),
   ...(project.previewImage && {
@@ -59,16 +58,9 @@ const toProjectApi = (project: Project) => ({
 });
 
 export function buildSelectedWorksApi() {
-  const hero = projects.filter(
-    (project) => project.title === HERO_PROJECT_TITLE
-  );
-  const others = projects.filter(
-    (project) => project.title !== HERO_PROJECT_TITLE
-  );
-
   return {
     intro: getProjectsHeroBlockquote(),
-    projects: [...hero, ...others].map(toProjectApi),
+    projects: projects.map(toProjectApi),
     skills: getSkills().map(({ name, description, href }) => ({
       name,
       description,

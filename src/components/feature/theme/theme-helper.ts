@@ -54,6 +54,19 @@ export const themeInitializationScript = `
     var def = defs[0];
     for (var i = 0; i < defs.length; i++) if (defs[i].id === themeId) def = defs[i];
 
+    // A saved theme that no longer exists also saved its presets: drop them with it.
+    if (themeId !== null && def.id !== themeId) {
+      try {
+        ${JSON.stringify([
+          THEME_KEY,
+          THEME_KEY_COLOR,
+          THEME_KEY_ANIMATION,
+          THEME_KEY_RADIUS,
+          THEME_KEY_CONTAINER_WIDTH
+        ])}.forEach(function(key) { localStorage.removeItem(key); });
+      } catch (e) {}
+    }
+
     var appearance = pick(values.appearance, read('${THEME_KEY_APPEARANCE}'), '${THEME_APPEARANCE_DEFAULT}');
     var storedColor = read('${THEME_KEY_COLOR}');
     if (storedColor === 'primary') storedColor = 'violett';

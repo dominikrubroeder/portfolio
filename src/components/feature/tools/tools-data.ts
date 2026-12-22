@@ -155,6 +155,10 @@ export const tools: Tools = [
     group: 'Docs + Notes',
     children: [
       {
+        name: 'Confluence',
+        href: 'https://www.atlassian.com/software/confluence'
+      },
+      {
         name: 'Craft',
         href: 'https://www.craft.do'
       },
@@ -295,7 +299,7 @@ export const tools: Tools = [
         href: 'https://developer.apple.com/design/human-interface-guidelines'
       },
       {
-        name: 'NN/g',
+        name: 'NN/G',
         href: 'https://www.nngroup.com'
       },
       {

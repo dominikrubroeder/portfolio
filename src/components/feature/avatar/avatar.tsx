@@ -5,10 +5,7 @@ import { Tooltip } from '@/components/ui/tooltip';
 
 import { cn } from '@/lib/utils';
 
-// Wireframe draws the photo as a hand-cut blob (`--sketch-blob-radius`, like the
-// color swatches) instead of a perfect circle.
-const AVATAR_IMAGE_CLASS =
-  'shrink-0 rounded-full border-2 in-data-[theme=wireframe]:rounded-(--sketch-blob-radius) in-data-[theme=wireframe]:border-foreground';
+const AVATAR_IMAGE_CLASS = 'shrink-0 rounded-full border-2';
 
 export function Avatar({
   width,

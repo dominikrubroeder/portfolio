@@ -22,6 +22,8 @@ export type ProjectParagraph = {
 
 export interface Project {
   title: string;
+  displayTitle?: string;
+  customer?: string;
   category: string[];
   // A project without a public page has no URL: no call to action and no preview link.
   url?: string;
@@ -30,13 +32,15 @@ export interface Project {
   description?: ProjectParagraph[];
   timeframe?: string;
   logo?: ReactNode;
+  // Where the logo links to when the project has no public page of its own.
+  logoLink?: { label: string; href: string };
   role?: string[];
   responsibilities?: ProjectResponsibility[];
   tools?: Brand[];
+  // Research and guidelines the work rests on, not software.
+  resources?: Brand[];
   technologies?: Brand[];
   demoUrls?: { label: string; src: string }[] | undefined;
   previewImage?: StaticImageData;
   notes?: ProjectParagraph[];
 }
-
-export type ProjectCardVariant = 'hero' | 'list';

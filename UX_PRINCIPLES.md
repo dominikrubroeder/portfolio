@@ -13,11 +13,10 @@ The seven core design principles (context, purpose, system, problem, business, s
    peripheral.
 2. **One clear next step.** Each view has one dominant action. Home: "Selected works" (the hero actions below the first statement). Project cards:
    "View <project>".
-3. **The visitor is in control.** The theme and accent color are user choices, remembered and
-   never forced. Respect OS preferences by default (`system`, reduced motion).
+3. **The visitor is in control.** The accent color is a user choice, remembered and never forced. Respect OS preferences by default (`system`, reduced motion).
 4. **Instant feedback.** Every hover, press and toggle reacts visibly in ≤ 300 ms. State changes apply immediately —
    no "Save" step.
-5. **Progressive disclosure.** Show the summary; put depth in drawers (tools, technologies, education, UX)
+5. **Progressive disclosure.** Show the summary; put depth in drawers (home page tools and technologies), accordions (project stacks)
    or external links (projects).
 6. **Predictable and consistent.** Same component = same behavior everywhere. Same words for same things.
 7. **No surprises.** No auto-opening overlays, no scroll hijacking, no unexpected new tabs for internal navigation, no
@@ -39,7 +38,7 @@ The seven core design principles (context, purpose, system, problem, business, s
 /selected-works          Selected works 2021–2026: customer projects, then personal projects (custom skills, Figma file)
 /agent-view             The introduction and selected works content as plain markdown (no styling)
 /api/introduction      The introduction content as JSON (same copy, tools and technologies as the page)
-/api/selected-works    The selected works as JSON (projects, featured one first, and custom skills; same data as the page)
+/api/selected-works    The selected works as JSON (projects in page order, and custom skills; same data as the page)
 /api/resume            The résumé as JSON (static route handler; not linked from the site)
 /robots.txt            Allows all crawlers and names the sitemap
 /sitemap.xml           Every page
@@ -75,7 +74,7 @@ This keeps context on long pages. Opt out with the `sticky-none` class where the
 
 ### Hero actions
 
-The hero section on the home page ends with a plain action row under the first statement (not sticky, not on other pages); the link section follows it. The row holds one primary link, "Selected works", and a quiet "Resume" button (`ghost-foreground`, opens the résumé PDF in a new tab). Below `sm` the two buttons stack, each full width; from `sm` they share one row. `/selected-works` has no such row; the avatar in the header links back to the introduction. The row reveals together with the hero statement, as part of the same section (`Animate`, 0.16 s delay).
+The hero section on the home page ends with a plain action row under the first statement (not sticky, not on other pages); the link section follows it. The row holds one primary link, "Selected works", and a quiet "Resume" button (`ghost-foreground`, opens the résumé PDF in a new tab). Below `sm` the two buttons stack, each full width; from `sm` they share one row. `/selected-works` has no such row; the avatar in the header links back to the introduction. Below the row, one plain paragraph states the USP (design knowledge plus frontend engineering experience); it comes from `usp` on the first statement, also shown in `/agent-view` and `/api/introduction`. The row reveals together with the hero statement, as part of the same section (`Animate`, 0.16 s delay).
 
 ### Intro
 
@@ -101,11 +100,11 @@ The home page shows an "About me" section (`h2`, `getAboutMe` in `feature/introd
 
 ### Selected works sections
 
-`/selected-works` has two sections split by a `Divider`, each under a sticky `h2`: "Customer projects" (featured project, then the list) and "Personal projects" (custom skills, then the Figma file, each under an `h3`). Project titles are `h3`, their stack rows `h4`. Above them, a table of contents (`nav`, "Table of contents") lists both section titles as jump links in the default unordered list, each with a muted down arrow after the title that says the link scrolls down this page. A click scrolls to the section, below the sticky header.
+`/selected-works` has two sections split by a `Divider`, each under a sticky `h2`: "Customer projects" (one list, every project with the same card) and "Personal projects" (custom skills, then the Figma file, each under an `h3`). Project titles are `h3`, their stack rows `h4`. Both sections keep an `id` (`customer-projects`, `personal-projects`) for direct links; the page has no table of contents.
 
-Custom skills (`SkillsList`, `feature/skills`): name as `h4`, then muted text with the description, wrapping over as many lines as it needs, never cut. A published skill is one link to its GitHub folder (whole row, new tab, GitHub logo in its own column left of the name and description, arrow after the name, name underlines on hover). The row does not shrink on press (`interactive-none`): the area is too large for that effect. An unpublished skill is plain text without logo or arrow. `/agent-view` (`#### Custom skills`) and `/api/selected-works` (`skills`) read the same data.
+Custom skills (`SkillsList`, `feature/skills`): name as `h4`, then muted text with the description, wrapping over as many lines as it needs, never cut. A published skill is one link to its GitHub folder (whole row, new tab, GitHub logo in its own column left of the name and description, arrow after the name). Hover, press and focus show the ghost pill across the whole row, with 12 px of padding pulled out by a negative margin so text stays on the column. The row does not shrink on press (`interactive-none`): the area is too large for that effect. An unpublished skill is plain text without logo or arrow. `/agent-view` (`#### Custom skills`) and `/api/selected-works` (`skills`) read the same data.
 
-"Designing my system" (`FigmaEmbed`, `feature/figma-embed`): Figma's embedded viewer with the portfolio's file, wider than the reading column (up to 1920 px). It loads by itself once the visitor scrolls near it (`loading="lazy"`), without a notice or button; Figma then receives the visitor's IP address and may set cookies. Over the viewer, scrolling and touch gestures move the Figma canvas; the page scrolls beside it. The frame is named for screen readers ("Portfolio design system in Figma") and the viewer can go full screen. A short note below the viewer says what the file shows.
+"Designing my system" (`FigmaEmbed`, `feature/figma-embed`): Figma's embedded viewer with the portfolio's file, wider than the reading column (up to 1920 px). It loads by itself once the visitor scrolls near it (`loading="lazy"`), without a notice or button; Figma then receives the visitor's IP address and may set cookies. The viewer starts inert, so scrolling and touch gestures over it move the page (`FigmaEmbedViewer`). A click or Enter on its cover (a transparent button named "Explore the Figma file", no visible hint) hands wheel and touch to the Figma canvas and moves focus into it. A mouse leaving the viewer, the "Scroll the page" button or focus leaving the frame gives them back. The frame is named for screen readers ("Portfolio design system in Figma") and the viewer can go full screen. A short note below the viewer says what the file shows.
 
 ### Statement sequence
 
@@ -115,12 +114,11 @@ Big statements separated by three-dotted dividers create a read-and-scroll rhyth
 
 ### Avatar
 
-Round photo (a hand-cut blob in Wireframe, shape only, no behavior change). `as="Link"` (header) links to the introduction; `as="Image"` is a plain image.
+Round photo. `as="Link"` (header) links to the introduction; `as="Image"` is a plain image.
 
 ### Brand / logo list
 
-Grid of tools and technologies; each entry may link out. Logos inherit color tokens so they remain visible in dark and
-wireframe themes.
+Grid of tools and technologies; each entry may link out. Logos inherit color tokens so they remain visible in dark mode.
 
 A brand is identified by its name. Without its own `logo`, the name must be a key of `brand-logo-registry.ts`, so a
 typo or rename fails the type check. `BrandLogo` gives each logo a generated id, which its SVG `url(#…)` references
@@ -130,7 +128,7 @@ gets the "Open <name> website" tooltip.
 
 The lists of the home page drawers (`BrandDrawer`) load on demand: on hover, focus or press of the plus, or on
 open, so the first page load carries neither their code nor their markup. Until then the body says "Loading list…"; a
-failed load says to close and reopen. Project stack drawers get their short lists from the server as `children`.
+failed load says to close and reopen. Project accordions get their short lists from the server as `children`.
 
 The main tools and technologies on the home page (`BrandList`) flow in one wrapping row at every width, never in fixed
 columns.
@@ -191,13 +189,21 @@ from assistive tech or semantically plain; never carries meaning alone. `Divider
 
 ### Project metadata
 
-The hero project on `/selected-works` is AI Cockpit. A project without a public page has no `url`: no "View <project>" button and no preview link. Without a timeframe the "Timeframe" row is omitted.
+No project on `/selected-works` is highlighted; the order in the data is the order on the page. A project without a public page has no `url`: no "View <project>" button and no preview link; its logo, if it has one, stands above the title and links to `logoLink` when set (AI Cockpit: the mediawave website, new tab, with a tooltip), else it is unlinked. Without a timeframe the "Timeframe" row is omitted.
 
-A longer project description is split into short paragraphs. In the data, `description` is an array with one `{ text }` object per paragraph; the page, `/agent-view` and the API keep the paragraph breaks. A paragraph may carry `links` (`{ label, href }`): the first occurrence of each label becomes an `ExternalLink` (`primary-foreground` on the hero band). Links in responsibility bullets use it too. `notes` (small print under the call to action) has the same shape, one `{ text, links }` object per line; the API lists its links in `notesLinks`. `/agent-view` writes Markdown links; the API keeps plain text and lists them in `descriptionLinks`.
+A longer project description is split into short paragraphs. In the data, `description` is an array with one `{ text }` object per paragraph; the page, `/agent-view` and the API keep the paragraph breaks. A paragraph may carry `links` (`{ label, href }`): the first occurrence of each label becomes an `ExternalLink`. Links in responsibility bullets use it too. `notes` (small print under the call to action) has the same shape, one `{ text, links }` object per line; the API lists its links in `notesLinks`. `/agent-view` writes Markdown links; the API keeps plain text and lists them in `descriptionLinks`.
 
-Short metadata is always visible, never folded away. Each project card on `/selected-works` shows "Timeframe" as the first row below the call to action and notes: a small label over its value ("2024 – Present", plain text), left-aligned; the value stands out (DESIGN.md §5). Projects name no company.
+Short metadata is always visible, never folded away. Under the `h3` of a project with a `displayTitle`, a `dl` of label/value groups starts with "Project" (the project title, so the short name stays readable next to the longer headline), then the other groups; each group is the value in semibold over its small label. Each project card on `/selected-works` shows "Timeframe" as the first row below the call to action and notes: a small label over its value ("2024 – December 2026", plain text), left-aligned; the value stands out (DESIGN.md §5). Projects name no company.
 
-Every project with tools or technologies shows, below the timeframe row, one row per list: the headline "Tools & Resources" or "Technologies" with a plus on the right. The whole row is one button (inside the `h4`): a click or tap anywhere on the bar opens its drawer. The hover pill shows only on the headline or the plus, each hugging its content; the space between has the clickable cursor but no pill. Keyboard focus rings the whole row. Each row has its own drawer, titled like the row, with the project name below the title and one row per brand in a card (`BrandRowList`, as in the home page drawers), in data order; every row links to the product website in a new tab. The visible headline names the button; a hidden suffix adds the project ("Technologies of HD+"), so it needs no tooltip. A list without entries has no row. `/agent-view` prints the same two lines for every such project; the API always holds `tools` and `technologies`.
+Every project with tools, resources or technologies shows, below the timeframe row, one row per list: the headline "Tools" (software), "Research & Guidelines" (`resources` in the data, for example NN/G) or "Technologies", in this order, with a chevron before it. The whole row is one button (inside the `h4`): a click or tap anywhere on the bar opens its list below it, and closes it again (`Accordion`). The hover pill covers the whole row, including the empty space after the headline. Keyboard focus rings the whole row. All rows start closed, and opening one never closes another. The open list has no border and holds one entry per brand (`BrandRowList`), in data order, in two columns from `sm`; every entry links to the product website in a new tab. The visible headline names the button; a hidden suffix adds the project ("Technologies of HD+ Experience Platform"), so it needs no tooltip. A list without entries has no row. `/agent-view` prints the same lines for every such project; the API always holds `tools`, `resources` and `technologies`.
+
+### Accordion
+
+Detail that belongs to the content around it opens in place (project stacks). Use a `Drawer` for longer, secondary lists that stand apart from the page.
+
+- The whole row is one button inside a heading; `Enter`, `Space`, click and tap toggle it. `aria-expanded` and the chevron (right closed, down open) show the state; the row itself never moves. The open panel is a region named by its row.
+- Closed content is not in the tab order. Nothing opens by itself, and focus stays on the row.
+- With reduced motion or animations off the list appears and disappears at once.
 
 ### Drawer
 
@@ -230,16 +236,7 @@ An unordered list item is marked by a small `primary` bar; a nested unordered li
 
 ### Term
 
-Inline word with a round dotted `primary` underline (a pencil stroke in Wireframe) that explains itself in a `Tooltip` on hover, keyboard focus and click or tap (`tabIndex=0`, so Tab reaches it). A click keeps the hint open until `Esc`, a click elsewhere or blur; hover alone closes it on leave. Not a link: it never navigates. The hint is a short phrase, no interactive content. The hint is also kept in a `hidden` span that `aria-describedby` on the term points to, because the tooltip popup only exists while open: screen readers get the explanation on focus, and it stays out of the visible text and the copied text. In data, list terms on the statement (`terms`: word → hint); the first match in the paragraphs is marked, several terms per paragraph work. Agent view prints it as "term (hint)", so the explanation is not lost without styling.
-
-### Theme switch
-
-Hidden for now (`SHOW_THEME_SWITCH` in `header.tsx`). When shown, the header button (an arrows left-right icon, first control in the header) selects the next theme on every click, looping through the registry (Default, Wireframe). There is no drawer and no further setting: each theme applies its own defaults for accent, animations, radius and container width, at once.
-
-- Its tooltip and accessible name name the action and the target: "Switch to Wireframe theme".
-- A polite live region announces the result ("Theme: Wireframe") for screen readers.
-- Appearance stays `system` and font size `medium`; a value saved earlier still applies, but nothing in the UI changes it.
-- The three accent swatches change only the accent and keep the theme.
+Inline word with a round dotted `primary` underline that explains itself in a `Tooltip` on hover, keyboard focus and click or tap (`tabIndex=0`, so Tab reaches it). A click keeps the hint open until `Esc`, a click elsewhere or blur; hover alone closes it on leave. Not a link: it never navigates. The hint is a short phrase, no interactive content. The hint is also kept in a `hidden` span that `aria-describedby` on the term points to, because the tooltip popup only exists while open: screen readers get the explanation on focus, and it stays out of the visible text and the copied text. In data, list terms on the statement (`terms`: word → hint); the first match in the paragraphs is marked, several terms per paragraph work. Agent view prints it as "term (hint)", so the explanation is not lost without styling.
 
 ### Select
 
@@ -249,7 +246,7 @@ Hidden for now (`SHOW_THEME_SWITCH` in `header.tsx`). When shown, the header but
 
 **Global rule:** every actionable element (button, link, swatch, trigger) that is icon-only, image-only or shows 3 characters or fewer has a tooltip. Longer visible text already names the action and needs none. Use `Button` with `iconOnly` + `label`; for a non-`Button` element (swatch, avatar link, project preview link, custom button) wrap it in `Tooltip` with `render`. A preview link reads "Open <project> in a new tab"; its tooltip sits centered over the image (`centered`) and lets clicks pass through. The image does not shrink on press. Never rely on a native `title`: it is unreachable by keyboard and touch.
 
-Short text on hover and keyboard focus that explains an icon-only action. The text names the action, not the object: a verb plus what it acts on, in sentence case ("Switch to Wireframe theme", "Set blue accent color", "Close dialog", "Open my GitHub skills repository"). "Open" for panels and external pages, "Go to" for internal navigation, "Set" for choices, "Close" for dismissing, "Enable"/"Disable" for switches. No "Click to", no bare nouns. It is also the accessible name, so it must make sense read alone. Opens after a short delay, closes on `Esc`
+Short text on hover and keyboard focus that explains an icon-only action. The text names the action, not the object: a verb plus what it acts on, in sentence case ("Set blue accent color", "Close dialog", "Open my GitHub skills repository"). "Open" for panels and external pages, "Go to" for internal navigation, "Set" for choices, "Close" for dismissing, "Enable"/"Disable" for switches. No "Click to", no bare nouns. It is also the accessible name, so it must make sense read alone. Opens after a short delay, closes on `Esc`
 or blur, never holds interactive content. Fades and grows out of its trigger, and goes back the same way, faster; with
 reduced motion or animations off it appears and disappears at once. Touch has no hover, so the `aria-label` carries
 the same text.
@@ -262,19 +259,15 @@ Types phrase character by character; shows full text immediately when reduced mo
 
 ### Settings persistence
 
-Theme, accent, animations, radius and container width (and an appearance or font size saved earlier) are saved to
-`localStorage` (`dr-theme*`). An inline script applies them before first paint (as `data-theme-*` attributes on `<html>`)
-to avoid a flash. Invalid or missing values fall back to the saved theme's defaults; an unknown theme falls back to
-Default. If storage is unavailable (private window, blocked site data) a change still applies for the session and
+The accent is saved to `localStorage` (`dr-theme*`); an appearance, font size, animation, radius or container width value saved earlier still applies. An inline script applies them before first paint (as `data-theme-*` attributes on `<html>`)
+to avoid a flash. Invalid or missing values fall back to the saved theme's defaults; an unknown theme falls back to Default and its saved presets are removed. If storage is unavailable (private window, blocked site data) a change still applies for the session and
 defaults return on the next load. Settings are never sent to a server.
 
 ### Theme switching
 
 - **Appearance**: light / dark / system. `system` is the default and follows OS changes live; no control sets it.
-- **Accent**: neutral (black/white), blue, violett, orange. Applies instantly.
-- **Theme (style)**: Default ("Intense accent UI") / Wireframe ("Sketch-based UI"); a click on the header button switches to the next one. Wireframe uses a handwritten font and grayscale images, icons and logos while the accent is neutral; picking a color accent shows them in color. Selecting a theme applies its defaults for accent, animations (off: content appears at once, no reveal, intro typing, bounce or pulse, no CSS transition), radius and
-  container width (Wireframe: neutral accent, animations off, square corners; Default: blue, animations on, 6px). The
-  accent swatches' tweaks are replaced; appearance and font size stay.
+- **Accent**: blue, violett, orange. Applies instantly.
+- **Theme (style)**: only Default ("Intense accent UI") exists and no control changes it.
 
 ### Motion
 
@@ -299,7 +292,7 @@ or animating values that CSS cannot interpolate.
 - Nothing animates infinitely inside reading areas, except the three-dotted divider (small, sequential bounce; static
   when animations are off and with reduced motion).
 - The in-app animation switch (`data-theme-animations`) and the OS reduced-motion setting both end motion; either one is
-  enough. Wireframe starts with animations off.
+  enough.
 
 ### Navigation
 
@@ -315,7 +308,7 @@ reach information (touch, keyboard).
 ### Loading
 
 Prefer server-rendered content and `Suspense` boundaries; images have fixed dimensions to prevent layout shift;
-hero images use `preload`. No spinners for content that renders statically.
+preview images load lazily. No spinners for content that renders statically.
 
 ### Empty / error states
 
@@ -325,7 +318,7 @@ image : logo`). Missing context never renders placeholder text.
 ### Copy
 
 Short, concrete, first person. Sentence case. Labels name the outcome ("Selected works", "View Value Booster Commerce OS", "Done"),
-not the mechanism ("Click here", "Submit"). Tooltips and icon-only labels are actions ("Switch to Wireframe theme"), see [Tooltip](#tooltip).
+not the mechanism ("Click here", "Submit"). Tooltips and icon-only labels are actions ("Set blue accent color"), see [Tooltip](#tooltip).
 
 ## 6. Responsive behavior
 
@@ -358,7 +351,7 @@ primary action sits in the first screen, below the opening statement.
 - Reuse an existing pattern before inventing one.
 - Give every action immediate, visible feedback.
 - Keep overlays dismissible three ways: control, scrim, keyboard.
-- Test keyboard-only, a 375 px viewport, dark mode, wireframe and reduced motion.
+- Test keyboard-only, a 375 px viewport, dark mode and reduced motion.
 - Persist only preferences; keep storage keys prefixed `dr-`.
 
 **Don't**
@@ -378,11 +371,11 @@ primary action sits in the first screen, below the opening statement.
 2. What is the one primary action?
 3. What happens on hover, focus, active, disabled, touch? For async actions: where do loading, progress, success and
    failure show in the button?
-4. How does it look/behave with reduced motion, dark mode, wireframe, 110 % text?
+4. How does it look/behave with reduced motion, dark mode, 110 % text?
 5. Is it operable and understandable with keyboard and screen reader?
 6. What does it do when data is missing?
 7. Is the behavior documented here?
-8. Does it work in every theme (Default, Wireframe), appearance, accent, radius setting and font size, and does it match the documented style patterns in DESIGN.md?
+8. Does it work in every theme (see DESIGN.md §9), appearance, accent, radius setting and font size, and does it match the documented style patterns in DESIGN.md?
 9. Did I run the accessibility checks (contrast, focus, keyboard, accessible names, landmarks, reduced motion) while building, and fix or report every violation?
 10. Only if a Figma sync was requested: is the matching component created or updated (variants, states, tokens as variables)?
 11. Is every icon-only, image-only or 3-characters-or-fewer action named by a tooltip (verb + object)?

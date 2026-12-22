@@ -1,10 +1,5 @@
 import type { Metadata } from 'next';
 
-import { getImageProps } from 'next/image';
-
-import { ArrowDownIcon } from '@heroicons/react/24/outline';
-import { preload } from 'react-dom';
-
 import { Animate } from '@/components/ui/animate';
 import { Blockquote } from '@/components/ui/blockquote';
 import { Container } from '@/components/ui/container';
@@ -14,11 +9,8 @@ import { PageTemplate } from '@/components/ui/page-template';
 import { FigmaEmbed } from '@/components/feature/figma-embed';
 import {
   getParagraphsText,
-  getProject,
-  getProjectImageSize,
   getProjectsHeroBlockquote,
   getProjectsHeroHighlight,
-  HERO_PROJECT_TITLE,
   ProjectCard,
   projects
 } from '@/components/feature/selected-works';
@@ -41,7 +33,7 @@ const SECTION_HEADING =
 // Its own stacking context, so the `z-20` containers inside scroll under the heading.
 const SECTION_CONTENT = 'relative z-0 space-y-8 sm:space-y-12';
 
-// Table of contents and section anchors, one source for both.
+// Section titles and their anchors, so a section can be linked directly.
 const SECTIONS = {
   customer: { id: 'customer-projects', title: 'Customer projects' },
   personal: { id: 'personal-projects', title: 'Personal projects' }
@@ -63,37 +55,8 @@ export const metadata: Metadata = {
   })
 };
 
-// The images render inside client reveal wrappers, so `preload` on <Image>
-// emits no <link> in the server HTML. Preload the hero image here; the list
-// images sit below the fold and load lazily.
-function preloadHeroImage() {
-  const image = getProject(HERO_PROJECT_TITLE)?.previewImage;
-
-  if (!image) return;
-
-  const { props } = getImageProps({
-    src: image,
-    alt: '',
-    ...getProjectImageSize(image)
-  });
-
-  preload(props.src, {
-    as: 'image',
-    imageSrcSet: props.srcSet,
-    imageSizes: props.sizes,
-    fetchPriority: 'high'
-  });
-}
-
 export default function SelectedWorksPage() {
   const projectsHeroHighlight = getProjectsHeroHighlight();
-
-  preloadHeroImage();
-
-  const heroProject = getProject(HERO_PROJECT_TITLE);
-  const listProjects = projects.filter(
-    (project) => project.title !== heroProject?.title
-  );
 
   return (
     <>
@@ -102,13 +65,11 @@ export default function SelectedWorksPage() {
           url: `${ROUTING_PUBLIC_DOMAIN}/selected-works`,
           name: seoTitle(TITLE),
           description: DESCRIPTION,
-          works: [...(heroProject ? [heroProject] : []), ...listProjects].map(
-            (project) => ({
-              name: project.title,
-              url: project.url,
-              description: getParagraphsText(project.description)
-            })
-          )
+          works: projects.map((project) => ({
+            name: project.title,
+            url: project.url,
+            description: getParagraphsText(project.description)
+          }))
         })}
       />
 
@@ -127,27 +88,6 @@ export default function SelectedWorksPage() {
           )
         )}
       >
-        <Container as="div">
-          <nav aria-label="Table of contents">
-            <Ul className="my-0">
-              {Object.values(SECTIONS).map(({ id, title }) => (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
-                    className="inline-flex items-center gap-1.5"
-                  >
-                    {title}
-                    <ArrowDownIcon
-                      aria-hidden
-                      className="size-4 shrink-0 stroke-2 text-muted-foreground"
-                    />
-                  </a>
-                </li>
-              ))}
-            </Ul>
-          </nav>
-        </Container>
-
         <Divider />
 
         {/* The section, not a column inside it, holds each heading, so the heading
@@ -156,20 +96,14 @@ export default function SelectedWorksPage() {
           <h2 className={SECTION_HEADING}>{SECTIONS.customer.title}</h2>
 
           <div className={SECTION_CONTENT}>
-            {heroProject && (
-              <ProjectCard project={heroProject} variant="hero" />
-            )}
-
-            <Divider />
-
             <Container as="div" size="full-width">
               <Ul listStyle="none" className="space-y-10 sm:space-y-12">
-                {listProjects.map((project, index) => (
+                {projects.map((project, index) => (
                   // The dots divider sits inside the item, so the list holds items only.
                   <li key={project.title} className="space-y-10 sm:space-y-12">
                     <ProjectCard project={project} />
 
-                    {index + 1 !== listProjects.length && <Divider />}
+                    {index + 1 !== projects.length && <Divider />}
                   </li>
                 ))}
               </Ul>

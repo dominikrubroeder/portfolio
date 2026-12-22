@@ -32,7 +32,7 @@ The typewriter intro covers the page for about 4 s and scroll reveals keep conte
 
 To build or judge motion, agent mode must be off: `NEXT_PUBLIC_AGENT_MODE` is `false` or missing (remove it from `.env.local`, then `touch .env`).
 
-1. Open the page and read `document.documentElement.dataset.themeAnimations`. It must be `on`. Saved settings win over the default: `localStorage` key `dr-theme-animation` set to `false`, or the Wireframe theme (starts with animations off), keeps it `off`. Remove the key or switch the theme to Default with animations enabled, then reload.
+1. Open the page and read `document.documentElement.dataset.themeAnimations`. It must be `on`. Saved settings win over the default: `localStorage` key `dr-theme-animation` set to `false` keeps it `off`. Remove the key, then reload.
 2. The OS setting `prefers-reduced-motion: reduce` also skips the intro and the reveals. Do not emulate it unless you test reduced motion.
 3. Keep the browser pane visible. In a hidden pane, transitions and animations stall, so a screenshot shows a half-finished state.
 4. The intro plays once per load (about 4 s). Wait for it, or press a key to dismiss it. Reload to replay it.

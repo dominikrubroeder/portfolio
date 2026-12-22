@@ -14,13 +14,15 @@ export type IntroductionStatement = {
   text: string;
   /** Optional body copy shown under the statement; entries may be blockquotes. */
   paragraphs?: IntroductionParagraph[];
+  /** Optional closing copy, shown below the actions of the statement. */
+  usp?: IntroductionParagraph[];
   /** Words in the paragraphs that get a dotted underline and a tooltip; the first match is marked. */
   terms?: Record<string, string>;
 };
 
 export const getIntroductionStatements = (): IntroductionStatement[] => [
   {
-    text: 'UX Engineer at mediawave, I build design systems and UX skills',
+    text: 'I build meaningful, sustainable experiences',
     paragraphs: [
       {
         quote:
@@ -29,12 +31,18 @@ export const getIntroductionStatements = (): IntroductionStatement[] => [
         authorHref: 'https://www.nngroup.com/articles/design-systems-101/',
         bold: ['Design Systems']
       },
+      'Product, marketing and content teams rely on the design system to create content-rich landing pages and commerce pages.',
       {
-        text: 'UX skills enhance UX professionals’ workflows by using the power and capabilities of AI efficiently and purposefully.',
+        text: 'UX skills are reusable agentic workflows. UX specialists use them to apply UX principles, patterns and mental models consistently across the product with the help of AI.',
         bold: ['UX skills']
       },
-      'Through these methods, we ensure consistent, reliable and cohesive user experiences: product, marketing and content teams rely on the design system to create content-rich landing pages and commerce pages. UX specialists leverage UX skills to inspect and review user flows with agent support.',
-      'Both are essential guardrails for powerful UX governance.'
+      'Together, we ensure reliable and cohesive user experiences and form essential guardrails for powerful UX governance.'
+    ],
+    usp: [
+      {
+        text: 'USP: Next to my practical design knowledge, I have 6 years of experience working as a frontend engineer, so I see experience, system and product design from both perspectives.',
+        bold: ['USP:']
+      }
     ]
   },
   {

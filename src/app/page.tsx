@@ -98,6 +98,11 @@ export default function IntroductionPage() {
               Resume
             </Button>
           </div>
+
+          <IntroductionStatementParagraphs
+            paragraphs={hero.usp}
+            className="mt-6"
+          />
         </Container>
       </Animate>
 

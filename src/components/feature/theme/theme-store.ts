@@ -152,41 +152,8 @@ function setThemeColor(themeColor: ThemeColor) {
   update({ themeColor });
 }
 
-/** Selecting a theme applies that theme's defaults. Appearance and font size stay. */
-function setTheme(option: ThemeOption) {
-  const { defaults } = getThemeDefinition(option.key);
-  const theme = getThemeOption(option.key);
-  const animationsEnabled = !AGENT_MODE && defaults.animationsEnabled;
-  const themeAnimationSettings: ThemeAnimationSettings = {
-    ...THEME_ANIMATION_SETTINGS_DEFAULT,
-    isEnabled: animationsEnabled
-  };
-
-  applyTheme(theme);
-  applyColor(defaults.color);
-  applyAnimations(animationsEnabled);
-  applyRadius(defaults.radius);
-  applyContainerWidth(defaults.containerWidth);
-
-  writeStorage(THEME_KEY, theme.key);
-  writeStorage(THEME_KEY_COLOR, defaults.color);
-  if (!AGENT_MODE)
-    writeStorage(THEME_KEY_ANIMATION, String(defaults.animationsEnabled));
-  writeStorage(THEME_KEY_RADIUS, defaults.radius);
-  writeStorage(THEME_KEY_CONTAINER_WIDTH, defaults.containerWidth);
-
-  update({
-    theme,
-    themeColor: defaults.color,
-    themeAnimationSettings,
-    themeRadius: defaults.radius,
-    themeContainerWidth: defaults.containerWidth
-  });
-}
-
 /** One stable object: calling a setter never causes a render by itself. */
 export const themeActions: ThemeActions = {
-  setTheme,
   setThemeColor
 };
 

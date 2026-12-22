@@ -1,7 +1,5 @@
 import type { StaticImageData } from 'next/image';
 
-import { projects } from './selected-works-data';
-
 import type {
   ProjectParagraph,
   ProjectResponsibility
@@ -22,10 +20,6 @@ export function getProjectImageSize(image: StaticImageData) {
     height: Math.round((PROJECT_IMAGE_WIDTH * image.height) / image.width),
     sizes: PROJECT_IMAGE_SIZES
   };
-}
-
-export function getProject(title: string) {
-  return projects.find((project) => project.title === title);
 }
 
 // Paragraphs as one plain text, separated by a blank line.

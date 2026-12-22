@@ -1,11 +1,28 @@
+import { cn } from '@/lib/utils';
+
 import { BrandRow } from './brand-row';
 
 import type { Brand } from './brand-types';
 
-/** Brands as rows in one card, as in the tools, technologies and project drawers. */
-export function BrandRowList({ brands }: { brands: Brand[] }) {
+/** Brands as rows in one card, as in the tools and technologies drawers and the project accordions. */
+export function BrandRowList({
+  brands,
+  columns = false,
+  className
+}: {
+  brands: Brand[];
+  /** Two columns from `sm`, for lists that open inside the page. */
+  columns?: boolean;
+  className?: string;
+}) {
   return (
-    <ul className="my-0 list-none space-y-5 rounded-xl border bg-background p-4 in-data-[theme=wireframe]:rounded-(--sketch-button-radius)! in-data-[theme=wireframe]:border-[1.5px] in-data-[theme=wireframe]:border-foreground">
+    <ul
+      className={cn(
+        'my-0 list-none rounded-xl border bg-background p-4 text-foreground',
+        columns ? 'grid space-y-0 gap-x-6 gap-y-4 sm:grid-cols-2' : 'space-y-5',
+        className
+      )}
+    >
       {brands.map((brand) => (
         <li key={brand.name}>
           <BrandRow brand={brand} showDescription={false} />

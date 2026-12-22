@@ -28,11 +28,11 @@ to a content module first.
 
 ## Theme registry
 
-Themes are listed once in `theme/theme-definitions.ts`: id, label, and the defaults a theme applies when selected (accent,
-animations, radius, container width). The selector, the switch, persistence and the pre-paint script read that list.
+Themes are listed once in `theme/theme-definitions.ts`: id, label, and the theme's defaults (accent,
+animations, radius, container width). Persistence and the pre-paint script read that list.
 Adding a theme means one registry entry plus its token block in `src/app/globals.css`.
 
-`theme/theme-switch-button.tsx` is the header button: each click selects the next theme in the registry with that theme's defaults. There is no settings drawer. Keep the barrel (`theme/index.ts`) to what other features use.
+There is no theme control and no settings drawer; the header only offers the accent swatches. Keep the barrel (`theme/index.ts`) to what other features use.
 
 Read one setting with `useThemeSetting(name)` (re-renders only when it changes) and setters with `useThemeActions()`.
 `useTheme()` re-renders on any change: prefer the narrow hooks.

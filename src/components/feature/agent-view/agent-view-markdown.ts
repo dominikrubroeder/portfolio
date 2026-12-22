@@ -11,7 +11,6 @@ import {
   getProjectsHeroBlockquote,
   getParagraphsMarkdown,
   getResponsibilityMarkdown,
-  HERO_PROJECT_TITLE,
   projects
 } from '@/components/feature/selected-works';
 import { getSkills } from '@/components/feature/skills';
@@ -37,7 +36,8 @@ const LABELS = {
   moreTools: 'More tools',
   moreTechnologies: 'More technologies',
   ongoing: 'Present',
-  tools: 'Tools & Resources',
+  tools: 'Tools',
+  resources: 'Research & Guidelines',
   technologies: 'Technologies',
   fields: 'Fields',
   selectedWorks: 'Selected works',
@@ -127,10 +127,10 @@ const skillsMarkdown = () =>
 const introductionSection = (): string[] => [
   `## ${LABELS.introduction}`,
   ...getIntroductionStatements().flatMap(
-    ({ text, paragraphs, terms }, index) => [
+    ({ text, paragraphs, usp, terms }, index) => [
       [
         `### ${text}`,
-        ...(paragraphs ?? []).map((paragraph) =>
+        ...[...(paragraphs ?? []), ...(usp ?? [])].map((paragraph) =>
           paragraphMarkdown(paragraph, terms)
         )
       ].join('\n\n'),
@@ -159,7 +159,7 @@ const projectSection = (project: (typeof projects)[number]): string => {
     `#### ${project.title}`,
     meta,
     getParagraphsMarkdown(project.description),
-    ...(['tools', 'technologies'] as const).map((key) =>
+    ...(['tools', 'resources', 'technologies'] as const).map((key) =>
       project[key]?.length
         ? `${LABELS[key]}: ${project[key].map(({ name }) => name).join(', ')}`
         : undefined
@@ -174,23 +174,14 @@ const projectSection = (project: (typeof projects)[number]): string => {
     .join('\n\n');
 };
 
-const selectedWorksSection = (): string[] => {
-  const hero = projects.find((project) => project.title === HERO_PROJECT_TITLE);
-  const others = projects.filter(
-    (project) => project.title !== HERO_PROJECT_TITLE
-  );
-
-  return [
-    `## ${LABELS.selectedWorks}`,
-    `> ${getProjectsHeroBlockquote()}`,
-    `### ${LABELS.customerProjects}`,
-    ...[...(hero ? [hero] : []), ...others].map((project) =>
-      projectSection(project)
-    ),
-    `### ${LABELS.personalProjects}`,
-    skillsMarkdown()
-  ];
-};
+const selectedWorksSection = (): string[] => [
+  `## ${LABELS.selectedWorks}`,
+  `> ${getProjectsHeroBlockquote().join('\n>\n> ')}`,
+  `### ${LABELS.customerProjects}`,
+  ...projects.map(projectSection),
+  `### ${LABELS.personalProjects}`,
+  skillsMarkdown()
+];
 
 export function buildAgentViewMarkdown(): string {
   const profileLinks = socials.filter((social) =>

@@ -1,5 +1,4 @@
 export { ThemeColorSetting } from './theme-color-setting';
-export { ThemeSwitchButton } from './theme-switch-button';
 
 export * from './theme-context';
 export * from './theme-hooks';

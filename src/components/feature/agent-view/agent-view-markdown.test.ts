@@ -8,7 +8,6 @@ import {
 } from '@/components/feature/introduction';
 import {
   getProjectsHeroBlockquote,
-  HERO_PROJECT_TITLE,
   projects
 } from '@/components/feature/selected-works';
 import {
@@ -75,6 +74,23 @@ describe('buildAgentViewMarkdown', () => {
     });
   });
 
+  it('shows the USP between the first statement and the about me copy', () => {
+    const [hero] = getIntroductionStatements();
+    const usp = (hero.usp ?? []).flatMap((paragraph) =>
+      typeof paragraph !== 'string' && 'text' in paragraph
+        ? [paragraph.text]
+        : []
+    );
+
+    expect(usp).toHaveLength(1);
+    expect(markdown.indexOf(usp[0])).toBeGreaterThan(
+      markdown.indexOf(`### ${hero.text}`)
+    );
+    expect(markdown.indexOf(usp[0])).toBeLessThan(
+      markdown.indexOf('### About me')
+    );
+  });
+
   it('lists the about me copy and the principles in page order', () => {
     const [first] = getAboutMe().flatMap((paragraph) =>
       typeof paragraph !== 'string' && 'list' in paragraph ? paragraph.list : []
@@ -94,18 +110,20 @@ describe('buildAgentViewMarkdown', () => {
     expect(markdown).toContain('> ');
   });
 
-  it('lists the introduction before projects, hero project first', () => {
+  it('lists the introduction before projects, projects in data order', () => {
     const selectedWorksAt = markdown.indexOf(`## ${selectedWorksHeading}`);
 
     expect(markdown.indexOf(`## ${introductionHeading}`)).toBeLessThan(
       selectedWorksAt
     );
-    expect(markdown).toContain(`> ${getProjectsHeroBlockquote()}`);
-    expect(markdown.indexOf(`### ${HERO_PROJECT_TITLE}`)).toBeLessThan(
-      markdown.indexOf(
-        `### ${projects.find((p) => p.title !== HERO_PROJECT_TITLE)?.title}`
-      )
+    for (const paragraph of getProjectsHeroBlockquote()) {
+      expect(markdown).toContain(`\n> ${paragraph}\n`);
+    }
+
+    const positions = projects.map(({ title }) =>
+      markdown.indexOf(`#### ${title}\n`)
     );
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
 
     projects.forEach((project) => {
       expect(markdown.indexOf(`### ${project.title}`)).toBeGreaterThan(

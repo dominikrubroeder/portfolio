@@ -32,9 +32,7 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const classNames = cn(
-    'interactive select-none group [&>svg]:shrink-0 [html[data-theme=wireframe][data-theme-color=foreground]_&>svg]:text-current decoration-none relative inline-flex shrink-0 items-center justify-center motion-safe:transition-[color,background-color,border-radius,scale] motion-safe:duration-300 motion-safe:ease-interactive',
-    variant.includes('contained') &&
-      "in-data-[theme=wireframe]:rounded-(--sketch-button-radius)! in-data-[theme=wireframe]:before:pointer-events-none in-data-[theme=wireframe]:before:absolute in-data-[theme=wireframe]:before:-inset-0.5 in-data-[theme=wireframe]:before:-rotate-1 in-data-[theme=wireframe]:before:rounded-(--sketch-button-outline-radius) in-data-[theme=wireframe]:before:border-2 in-data-[theme=wireframe]:before:border-foreground in-data-[theme=wireframe]:before:content-['']",
+    'interactive select-none group [&>svg]:shrink-0 decoration-none relative inline-flex shrink-0 items-center justify-center motion-safe:transition-[color,background-color,border-radius,scale] motion-safe:duration-300 motion-safe:ease-interactive',
     variant === 'contained-primary' &&
       'bg-primary text-primary-foreground hover:bg-primary-hover',
     variant === 'contained-foreground' &&
@@ -46,8 +44,7 @@ export function Button({
     variant === 'ghost-primary' && 'text-primary-text',
     variant === 'ghost-foreground' && 'text-foreground',
     variant === 'ghost-muted' && 'text-muted-foreground hover:text-foreground',
-    variant.includes('text') &&
-      "p-0! min-h-0! in-data-[theme=wireframe]:after:pointer-events-none in-data-[theme=wireframe]:after:absolute in-data-[theme=wireframe]:after:inset-x-0 in-data-[theme=wireframe]:after:-bottom-1 in-data-[theme=wireframe]:after:h-2 in-data-[theme=wireframe]:after:bg-current in-data-[theme=wireframe]:after:opacity-0 in-data-[theme=wireframe]:after:[mask-image:var(--sketch-hr-line)] in-data-[theme=wireframe]:after:[mask-size:100%_100%] in-data-[theme=wireframe]:after:motion-safe:transition-opacity in-data-[theme=wireframe]:after:content-[''] in-data-[theme=wireframe]:hover:after:opacity-100",
+    variant.includes('text') && 'p-0! min-h-0!',
     variant === 'text-primary' &&
       'text-primary-text hover:text-primary-text-hover',
     variant === 'text-foreground' && 'text-foreground hover:text-primary-text',

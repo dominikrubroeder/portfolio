@@ -5,7 +5,7 @@ import { Suspense } from 'react';
 
 import type { Metadata } from 'next';
 
-import { Outfit, Patrick_Hand } from 'next/font/google';
+import { Outfit } from 'next/font/google';
 
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -32,13 +32,6 @@ const outfit = Outfit({
   variable: '--font-outfit'
 });
 
-const patrickHand = Patrick_Hand({
-  subsets: ['latin'],
-  weight: '400',
-  display: 'swap',
-  variable: '--font-patrick-hand'
-});
-
 const TITLE = seoTitle('Introduction');
 
 export const metadata: Metadata = {
@@ -59,11 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang={SEO_LANGUAGE}
-      className={cn(
-        'scroll-smooth bg-background',
-        outfit.variable,
-        patrickHand.variable
-      )}
+      className={cn('scroll-smooth bg-background', outfit.variable)}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >

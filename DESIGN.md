@@ -16,7 +16,7 @@ documented decisions. It should feel:
 - Confident — big type, few elements, clear hierarchy
 - Intentional — every element has a reason; nothing decorative for its own sake
 - Fast — responsive, no layout shift, motion that never blocks reading
-- Personal — handwritten accents (`Patrick Hand`), playful intro phrases
+- Personal — playful intro phrases
 - Systematic — composed from `ui` building blocks and `feature` modules
 
 Root style values, in short: **modern, vibrant, themeable**. Modern: large type, few elements, rounded controls, depth
@@ -89,23 +89,23 @@ Colors are OKLCH tokens defined as CSS variables in `:root`, remapped into Tailw
 | `signal-yellow`                      | Rare highlight (event/attention moments)                                                 |
 
 Neutral token values (`globals.css`). Dark overrides only the tokens that change; `hover` keeps its light value in dark
-mode. Wireframe has its own set for both appearances.
+mode.
 
-| Token                              | Light                      | Dark                       | Wireframe light   | Wireframe dark    |
-| ---------------------------------- | -------------------------- | -------------------------- | ----------------- | ----------------- |
-| `--black`                          | `oklch(0 0 0)`             | same                       | same              | same              |
-| `--white`                          | `oklch(1 0 0)`             | same                       | same              | same              |
-| `--background`                     | `oklch(1 0 0)`             | `oklch(0.193 0 0)`         | `oklch(1 0 0)`    | `oklch(0 0 0)`    |
-| `--foreground`                     | `oklch(0.301 0 0)`         | `var(--white)`             | `oklch(0 0 0)`    | `oklch(1 0 0)`    |
-| `--muted`                          | `oklch(0.963 0.007 286.3)` | `oklch(0.28 0 0)`          | `oklch(0.96 0 0)` | `oklch(0.18 0 0)` |
-| `--muted-foreground`               | `oklch(0.539 0.008 286.1)` | `oklch(0.711 0.006 286.2)` | `oklch(0.4 0 0)`  | `oklch(0.75 0 0)` |
-| `--muted-hover`                    | `oklch(0.936 0.011 286.2)` | `oklch(0.341 0 0)`         | `oklch(0.92 0 0)` | `oklch(0.24 0 0)` |
-| `--hover`                          | `oklch(0.963 0.007 286.3)` | unchanged                  | `oklch(0.96 0 0)` | `oklch(0.18 0 0)` |
-| `--border`                         | `oklch(0.939 0 0)`         | `oklch(0.259 0 0)`         | `oklch(0.88 0 0)` | `oklch(0.28 0 0)` |
-| `--popover`                        | `var(--background)`        | same                       | same              | same              |
-| `--popover-foreground`             | `var(--foreground)`        | same                       | same              | same              |
-| `--color-signal-yellow`            | `var(--color-yellow-300)`  | same                       | same              | same              |
-| `--color-signal-yellow-foreground` | `var(--foreground)`        | same                       | same              | same              |
+| Token                              | Light                      | Dark                       |
+| ---------------------------------- | -------------------------- | -------------------------- |
+| `--black`                          | `oklch(0 0 0)`             | same                       |
+| `--white`                          | `oklch(1 0 0)`             | same                       |
+| `--background`                     | `oklch(1 0 0)`             | `oklch(0.193 0 0)`         |
+| `--foreground`                     | `oklch(0.301 0 0)`         | `var(--white)`             |
+| `--muted`                          | `oklch(0.963 0.007 286.3)` | `oklch(0.28 0 0)`          |
+| `--muted-foreground`               | `oklch(0.539 0.008 286.1)` | `oklch(0.711 0.006 286.2)` |
+| `--muted-hover`                    | `oklch(0.936 0.011 286.2)` | `oklch(0.341 0 0)`         |
+| `--hover`                          | `oklch(0.963 0.007 286.3)` | unchanged                  |
+| `--border`                         | `oklch(0.939 0 0)`         | `oklch(0.259 0 0)`         |
+| `--popover`                        | `var(--background)`        | same                       |
+| `--popover-foreground`             | `var(--foreground)`        | same                       |
+| `--color-signal-yellow`            | `var(--color-yellow-300)`  | same                       |
+| `--color-signal-yellow-foreground` | `var(--foreground)`        | same                       |
 
 Body text is `text-foreground` (set once on `<body>`); `text-muted-foreground` marks secondary text: `small`, captions,
 roles, descriptions and the `muted` variants of controls. The hierarchy is deliberate — do not flatten it by
@@ -113,33 +113,28 @@ coloring everything muted.
 
 ### 4.2 Accent colors
 
-The user can pick the accent color at runtime (`data-theme-color`): **blue** (Default theme start), **violett**,
-**orange** and the neutral **foreground** (Wireframe start: black on light, white on dark). A saved legacy `primary`
-reads as `violett`. Each color accent defines `-foreground`, `-hover`, `-border` and `-text` siblings; the neutral
-accent is
-derived from `foreground` and `background`. Adding an accent means adding the full set and mapping it in the three
+The user can pick the accent color at runtime (`data-theme-color`): **blue** (Default theme start), **violett** and **orange**. A saved legacy `primary`
+reads as `violett`; any other unknown value (such as the removed neutral `foreground`) falls back to the default. Each color accent defines `-foreground`, `-hover`, `-border` and `-text` siblings. Adding an accent means adding the full set and mapping it in the three
 places in `globals.css` (`:root`, `@media (prefers-color-scheme: dark)`, `@theme inline`). Orange
 (`oklch(0.58 0.237 31.3)`) with white text
 measures 4.8 : 1; every accent passes AA with its foreground text.
 
 `-text` is the accent used as text on `background`. In light it equals the accent. In dark it is the same hue, lighter,
-because the accents themselves measure only 3.3–3.8 : 1 on the dark surface: `blue` `oklch(0.7 0.196 262.9)`,
-`violett` `oklch(0.7 0.202 285.9)`, `orange` `oklch(0.7 0.19 31.3)` (6.2 : 1 or more on `background`, 4.9 : 1 or more
-on `muted`). The neutral accent uses `foreground`. `primary-text-hover` is `primary-hover` in light and 20 % `white`
+because the accents themselves measure only 3.3–3.8 : 1 on the dark surface: `blue` `oklch(0.68 0.22 262.9)`,
+`violett` `oklch(0.72 0.19 285.9)`, `orange` `oklch(0.69 0.22 31.3)` (5.7 : 1 or more on `background`, 4.5 : 1 or more
+on `muted`). `primary-text-hover` is `primary-hover` in light and 20 % `white`
 mixed in for dark, so a hover brightens on dark and darkens on light. Use `text-primary-text`, never `text-primary`,
-for accent text on `background` (exceptions by owner decision: ordered list numbers and the quote author link); `text-primary` stays for text on `primary-foreground` fills such as `contained-white`.
+for accent text on `background` (exception by owner decision: ordered list numbers); `text-primary` stays for text on `primary-foreground` fills such as `contained-white`.
 
-| Accent                               | `--{name}`                 | `-foreground`       | `-hover`                                                        | `-border`                |
-| ------------------------------------ | -------------------------- | ------------------- | --------------------------------------------------------------- | ------------------------ |
-| `primary` (`:root` fallback, legacy) | `oklch(0.582 0.231 288.6)` | `oklch(1 0 0)`      | `oklch(0.526 0.261 284.4)`                                      | `oklch(0.472 0.285 277)` |
-| `blue`                               | `oklch(0.546 0.245 262.9)` | `oklch(1 0 0)`      | `oklch(0.546 0.245 262.9)`                                      | `oklch(0.496 0.245 263)` |
-| `violett`                            | `oklch(0.543 0.252 285.9)` | `oklch(1 0 0)`      | `oklch(0.51 0.269 282.7)`                                       | `oklch(0.483 0.281 279)` |
-| `orange`                             | `oklch(0.58 0.237 31.3)`   | `oklch(1 0 0)`      | `oklch(0.555 0.234 31)`                                         | `oklch(0.52 0.219 31.1)` |
-| `foreground` (neutral)               | `var(--foreground)`        | `var(--background)` | `color-mix(in oklch, var(--foreground) 82%, var(--background))` | `var(--foreground)`      |
+| Accent                               | `--{name}`                 | `-foreground`  | `-hover`                   | `-border`                |
+| ------------------------------------ | -------------------------- | -------------- | -------------------------- | ------------------------ |
+| `primary` (`:root` fallback, legacy) | `oklch(0.582 0.231 288.6)` | `oklch(1 0 0)` | `oklch(0.526 0.261 284.4)` | `oklch(0.472 0.285 277)` |
+| `blue`                               | `oklch(0.546 0.245 262.9)` | `oklch(1 0 0)` | `oklch(0.546 0.245 262.9)` | `oklch(0.496 0.245 263)` |
+| `violett`                            | `oklch(0.543 0.252 285.9)` | `oklch(1 0 0)` | `oklch(0.51 0.269 282.7)`  | `oklch(0.483 0.281 279)` |
+| `orange`                             | `oklch(0.58 0.237 31.3)`   | `oklch(1 0 0)` | `oklch(0.555 0.234 31)`    | `oklch(0.52 0.219 31.1)` |
 
 `data-theme-color` remaps `--primary`, `--primary-foreground`, `--primary-hover` and `--primary-text` to the picked
-accent (`--primary-border`
-only for the neutral one). Tailwind aliases (`@theme inline`): `--color-primary`, `--color-blue`, `--color-violett`,
+accent. Tailwind aliases (`@theme inline`): `--color-primary`, `--color-blue`, `--color-violett`,
 `--color-orange`, each with `-foreground` and `-hover`, plus `--color-primary-text` and `--color-primary-text-hover`.
 
 ### 4.3 Appearance
@@ -147,41 +142,35 @@ only for the neutral one). Tailwind aliases (`@theme inline`): `--color-primary`
 `light`, `dark` and `system` (the default, so first-time visitors get their OS preference). Dark mode is applied by the
 `.theme-appearance-dark` class / `data-theme-appearance`
 attribute on `<html>` (custom Tailwind `dark:` variant), not by the media query alone. Dark mode only overrides neutral
-tokens (`background`, `foreground`, `muted*`, `border`); accents are shared. Wireframe has its own neutral set for
-both appearances (pure white / pure black, gray tone steps).
+tokens (`background`, `foreground`, `muted*`, `border`); accents are shared.
 
 ### 4.4 60 / 30 / 10
 
 - **60 %** `background` — calm foundation.
 - **30 %** `muted`, `border` — structure, grouping, hover surfaces.
 - **10 %** `primary` — energy. One full-bleed `bg-primary` band per page is the ceiling (see the last
-  home statement, and the hero project on `/selected-works`).
+  home statement). `/selected-works` has none.
 
 ## 5. Typography
 
-| Role     | Font         | Token / utility |
-| -------- | ------------ | --------------- |
-| Headline | Outfit       | `font-heading`  |
-| Body     | Outfit       | `font-body`     |
-| Sketch   | Patrick Hand | `font-sketch`   |
+| Role     | Font   | Token / utility |
+| -------- | ------ | --------------- |
+| Headline | Outfit | `font-heading`  |
+| Body     | Outfit | `font-body`     |
 
-| Token                 | Value                                                  |
-| --------------------- | ------------------------------------------------------ |
-| `--font-outfit`       | `'Outfit'`                                             |
-| `--font-patrick-hand` | `'Patrick Hand'`                                       |
-| `--font-headline`     | `'Outfit'`                                             |
-| `--font-body`         | `'Outfit'`                                             |
-| `--font-sketch`       | `var(--font-patrick-hand), 'Patrick Hand', cursive`    |
-| `--font-role-heading` | `var(--font-outfit)` (Wireframe: `var(--font-sketch)`) |
-| `--font-role-body`    | `var(--font-outfit)` (Wireframe: `var(--font-sketch)`) |
-| `--text-base`         | `1.125rem`                                             |
-| `--leading-statement` | `1.1` (`@theme`, set by `text-statement`)              |
-| `--leading-h1`        | `1.05` (`@theme`, every `h1`, also the home `h1`)      |
+| Token                 | Value                                             |
+| --------------------- | ------------------------------------------------- |
+| `--font-outfit`       | `'Outfit'`                                        |
+| `--font-headline`     | `'Outfit'`                                        |
+| `--font-body`         | `'Outfit'`                                        |
+| `--font-role-heading` | `var(--font-outfit)`                              |
+| `--font-role-body`    | `var(--font-outfit)`                              |
+| `--text-base`         | `1.125rem`                                        |
+| `--leading-statement` | `1.1` (`@theme`, set by `text-statement`)         |
+| `--leading-h1`        | `1.05` (`@theme`, every `h1`, also the home `h1`) |
 
 - Outfit is loaded through `next/font/google` (`display: swap`, CSS variable `--font-outfit`).
-- `font-heading` and `font-body` read the runtime role tokens `--font-role-heading` and `--font-role-body`. Default maps
-  both to Outfit; Wireframe maps both to Patrick Hand (`--font-sketch`, weight 400 only, so bold is synthesized).
-  Patrick Hand is already loaded for the sketch accents, so the switch adds no font request.
+- `font-heading` and `font-body` read the runtime role tokens `--font-role-heading` and `--font-role-body`. Default maps both to Outfit.
 - Base text size is `1.125rem` (`--text-base`). The user can scale the whole UI via root font size: small 90 %,
   medium 100 %, large 110 %. **Always size with `rem`/Tailwind classes** so this scaling works.
 - Element defaults live in `globals.css` (`@layer base`). Use bare `h1`–`h6`, `p`, `ul`, `ol`, `small`, `b` when
@@ -199,7 +188,7 @@ both appearances (pure white / pure black, gray tone steps).
 Rules: sentence case everywhere; `text-balance` on large statements; headings are `font-heading`; no more than two
 weights on a screen (normal, semibold/bold).
 
-The project call to action sits `mt-4` (16 px) under the copy, and the rows `mt-6` (24 px) under it. **Project facts** (below the call to action): first the timeframe as a label over its value, label `text-sm` normal, value `text-base` semibold, so size and weight carry the emphasis, not a fainter color; status ("Present") is plain text, never a pill. Below it, with `pb-2` (8 px) of air, the stack rows. Each row is one full-width `text-xl` button in an `h4` (headline left, plus right). The whole bar is clickable, but the bar itself has no hover: headline and plus hug their content and each shows the ghost pill (`ghostPill`, `ui/button`) only under the pointer. Their padding pulls the row out (`-mx-3`), so text and icon line up with the text column. A project stack (tools, technologies) is not listed on the card: each list is an `h4` row that is one button (`primary-foreground` text and pill on the `bg-primary` band) that opens its own `Drawer` with a `BrandRowList`, the vertical rows of the home drawers. A brand without a logo file in the repo gets a text wordmark in `currentColor` (W3C, GOV.UK, Laws of UX). Brand names stay short ("NN/g"), so labels do not collide.
+A project title has 12 px (`mb-3`) below it. The project call to action sits `mt-4` (16 px) under the copy, and the rows `mt-6` (24 px) under it. **Project facts** (below the call to action): first the timeframe as a label over its value, label `text-sm` normal, value `text-base` semibold, so size and weight carry the emphasis, not a fainter color; status ("Present") is plain text, never a pill. Below it, with `pb-2` (8 px) of air, the stack rows. Each row is one full-width `text-xl` button in an `h4` (chevron, then headline). The whole bar is clickable and shows the ghost pill (`ghostPill`, `ui/button`) across its full width on hover, press and focus. The row is pulled out (`-mx-3`), so the chevron lines up with the text column. A project stack (tools, resources, technologies) is not listed on the card: each list is an `h4` row that is one button that opens its list in place (`Accordion`): a `BrandRowList` with `columns` and no border, one column on phones and two from `sm`, 16 px between rows and 24 px between columns. Its logos line up with the text column. A brand without a logo file in the repo gets a text wordmark in `currentColor`. Brand names stay short ("NN/G"), so labels do not collide.
 
 ## 6. Layout and spacing
 
@@ -239,7 +228,7 @@ scannable.
   statement starts close to the header. Its bottom margin (`mb-3`, `sm:mb-4.5`, `lg:mb-4`) centers the dot optically:
   the visible gap to the avatar above equals the gap to the capitals of the statement below.
 - The home hero actions are part of the first statement's section: `mt-6` (24 px) under the description at every
-  width.
+  width. The USP paragraph follows `mt-6` (24 px) under the actions, as body text with a bold lead-in.
 - A still, horizontal `Divider` sits between `main` and the footer on every page (`mb-6`, `sm:mb-10` below it).
 - Sections are separated by `<Divider />` (three `primary` dots).
   The gap above and below a divider looks equal. On the home page, a section that opens with a sticky `h2` takes back
@@ -274,9 +263,7 @@ background.
   `2xl` (×1.8), `3xl` (×2.2), `4xl` (×2.6), `5xl` (×4.4).
 - The visitor sets the radius (`data-theme-radius`: none 0, sm 4px, md 6px, lg 10px). One variable drives every
   `rounded-*`
-  utility, so the whole UI follows live. Default starts at `md`, Wireframe at `none`. In Wireframe the setting scales
-  the uneven sketch corners (`--sketch-scale`: none 1, small 1.4, medium 1.8, large 2.4) instead of a plain radius, so
-  the hand-drawn shape stays at every step.
+  utility, so the whole UI follows live. Default starts at `md`.
   | Token | Formula | At `md` (6px) | `none` | `sm` (4px) | `lg` (10px) |
   |----------------|---------------------------------|---------------|--------|------------|-------------|
   | `--radius` | setting value | 6px | 0px | 4px | 10px |
@@ -323,14 +310,14 @@ Keyframes: `to-left`, `to-top` (opacity 0 → 1 with the translate), `dot-bounce
   `cubic-bezier(0.32, 0.72, 0, 1)`; the backdrop fades with it. No scale or fade on the panel itself: scaling a panel
   that holds small controls (the close icon) makes them shimmer and jump while it settles. Swipe-to-dismiss keeps its
   own velocity-based timing.
-- Hover/press: `interactive` utility (`transition`, `active:scale-95`); ghost buttons grow a tinted `primary/10` pill
-  from `scale-80`.
+- Hover/press: `interactive` utility (`transition`, `active:scale-95`); ghost buttons grow a tinted `primary/10` (`primary/25` in dark, where the faint tint barely shows) pill
+  from `scale-95`.
   `Button` fades color and background, tightens its radius and scales on press in one 300 ms `--ease-interactive`
   (`cubic-bezier(0.22, 1, 0.36, 1)`) transition, so none of them snaps; the ghost pill uses the same duration and curve.
 - Tooltip: opacity, `scale` 0.95 → 1 and a 4 px drift from the trigger side, 300 ms `--ease-interactive` in, 200 ms
   `ease-in-out` out. Specs in §10.
 - Default animation setting: enabled (Default theme), spring, 0.24 s delay, 0.4 s duration. Users can switch animations
-  off or on in every theme; the Wireframe theme starts with them off. Off means no reveal, no typewriter intro, no
+  off or on in every theme. Off means no reveal, no typewriter intro, no
   bounce or pulse, and no hover transitions. CSS (`html[data-theme-animations='off'] [data-animate]`) shows
   reveal content in its final state before and after hydration; `AnimationsProvider` is only the JS fallback that
   stops `motion` from running. One base rule (`html[data-theme-animations='off']` on `*`, `::before`, `::after`) zeroes
@@ -356,55 +343,23 @@ A theme is a combination of **style** × **appearance** × **accent color** × *
 (`dr-theme*` keys) and applied as classes and `data-*` attributes on `<html>` before first paint
 (`themeInitializationScript`).
 
-| Style       | Character                                                                                                 |
-| ----------- | --------------------------------------------------------------------------------------------------------- |
-| `default`   | "Intense accent UI": rounded, colored, animated. The reference experience.                                |
-| `wireframe` | "Sketch-based UI": black/white, handwritten type, square corners, no animation, no shadows. Same content. |
+| Style     | Character                                                                  |
+| --------- | -------------------------------------------------------------------------- |
+| `default` | "Intense accent UI": rounded, colored, animated. The reference experience. |
 
 Themes are listed once, in `feature/theme/theme-definitions.ts` (id, label and the defaults for accent, animations,
-radius and container width). The selector, the switch, persistence and the pre-paint script read that list; a new theme
-is a new entry plus its token block in `globals.css`. Selecting a theme applies its defaults (accent, animations,
-radius,
-container width); appearance and font size stay. The styles `crazy-color` and `notes` and the Cornell-notes background
+radius and container width). Persistence and the pre-paint script read that list; a new theme
+is a new entry plus its token block in `globals.css`. The defaults apply until a saved value overrides them; there is no theme control. The styles `crazy-color` and `notes` and the Cornell-notes background
 were removed.
-
-Wireframe sketch tokens (`:root[data-theme='wireframe']`). The rem-based ones scale with `--sketch-scale`: none 1, small
-1.4, medium 1.8, large 2.4.
-
-| Token                            | Value                                                                           |
-| -------------------------------- | ------------------------------------------------------------------------------- |
-| `--sketch-scale`                 | `1`                                                                             |
-| `--sketch-frame-radius`          | `1.5rem 0.25rem 1.25rem 0.25rem / 0.25rem 1.25rem 0.25rem 1.5rem`, each × scale |
-| `--sketch-button-radius`         | `0.9rem 0.25rem 0.8rem 0.3rem / 0.3rem 0.8rem 0.25rem 0.9rem`, each × scale     |
-| `--sketch-button-outline-radius` | `0.3rem 0.85rem 0.25rem 0.9rem / 0.85rem 0.25rem 0.9rem 0.3rem`, each × scale   |
-| `--sketch-blob-radius`           | `52% 48% 55% 45% / 48% 54% 46% 52%`                                             |
-| `--sketch-blob-outline-radius`   | `46% 54% 47% 53% / 55% 45% 53% 47%`                                             |
-| `--sketch-pill-radius`           | `2.1rem 1.9rem 2rem 1.8rem / 2rem 2.1rem 1.8rem 2rem`                           |
-| `--sketch-pill-outline-radius`   | `1.8rem 2.1rem 1.9rem 2.1rem / 2.1rem 1.8rem 2.1rem 1.9rem`                     |
-| `--sketch-knob-radius`           | `60% 40% 56% 44% / 44% 58% 42% 56%`                                             |
-| `--sketch-hr-line`               | SVG mask: uneven pencil line plus a thin echo, stretches horizontally           |
-| `--sketch-quote-bar`             | SVG mask: uneven double pencil stroke, stretches vertically                     |
 
 Rules:
 
-- Wireframe media: every `img` and `svg` (photos, project previews, logos, interface icons) is grayscale
-  while the accent is the neutral one (the Wireframe start), through one filter rule in `globals.css` (`img`, `svg`, `iframe`). A picked color
-  accent (blue, violett, orange) turns the filter off, so media show their colors. The accent shows on text, buttons
-  and links. Never use
-  `grayscale-0` or another filter utility on any other image: a utility beats the base rule.
 - Structure differs by tokens and `html[data-theme=…]` selectors, not by forking components.
-- Wireframe: `--border` is a faint hairline kept only where a control needs an edge (toggle outlines use `foreground`);
-  groupings read as tone (`muted`), except the drawer panel and its setting groups, which have sketch strokes (see
-  Sketch pattern in §10). Drop shadows are off (`--tw-shadow` is zeroed); focus rings stay.
 - Every setting is mirrored to a `data-theme-*` attribute on `<html>` before first paint and on every change; CSS reacts
   in the same frame. Tokens never transition on a theme or setting change.
-- Prefer CSS for theme differences (`in-data-[theme=wireframe]:…`, `html[data-theme=…]` selectors). A component may read
+- Prefer CSS for theme differences (`in-data-[theme=…]:…`, `html[data-theme=…]` selectors). A component may read
   one setting with `useThemeSetting(name)` only when CSS cannot express the difference (for example the intro skips
   typing when animations are off) — keep these minimal.
-- Switching to or from Wireframe changes the font (Outfit ↔ Patrick Hand), so text reflows once. This is accepted by
-  design: the reflow is the theme change itself, both fonts are already loaded (no late swap), and the browser's
-  layout-shift metric ignores shifts after a real click. Synthetic clicks in tests measure about 0.14 on `/` and 0.05 on
-  `/selected-works`; that is a test artifact, not a visitor cost.
 - State lives in `feature/theme/theme-store.ts`, outside React. Read one value with `useThemeSetting(name)` (re-renders
   only
   on that value), setters with `useThemeActions()`. `useTheme()` returns everything and re-renders on any change.
@@ -426,37 +381,21 @@ file prefix (`npm run lint`, `npm run format`).
 Baseline, domain-free components: `Button`, `Blockquote`, `ExternalLink`,
 `Icon*`, `Term`, `Select` (Base UI listbox: `Button`
 trigger with chevron, `bg-background` popup with a 1 px border, check mark on the chosen row; options may carry an
-icon), `Tooltip`, `Divider`, `Typewriter`, `TypewriterOverlay`, `Animate`, `ButtonGroup`, `Drawer`, `Container` and `PageTemplate` (h1, hero blockquote and content slot used by
+icon), `Tooltip`, `Divider`, `Typewriter`, `TypewriterOverlay`, `Animate`, `ButtonGroup`, `Drawer`, `Accordion`, `Container` and `PageTemplate` (h1, hero blockquote and content slot used by
 inner pages).
 
 - **Unused components** are deleted, not kept for later: no render left in the UI means the component, its exports and its docs go.
-- **Button** — `variant` = `{contained|ghost|text|link}-{primary|foreground|muted}` (+ `contained-white`, the inverted button on a `bg-primary` band: `primary-foreground` fill, `primary` text, so it is white on the color accents and black on the white band of the neutral accent in dark), `size` =
+- **Button** — `variant` = `{contained|ghost|text|link}-{primary|foreground|muted}` (+ `contained-white`, the inverted button on a `bg-primary` band: `primary-foreground` fill, `primary` text), `size` =
   `tiny | small | medium | large`. Minimum touch target 44 px for `medium`/`large`. The component picks `a`, `Link` or
   `button`, adds the external-link arrow, `rel`, `aria-label` and `title` automatically for `https`, `mailto:`, `tel:`
   and downloads. `prefetch={false}` (internal `href` only) stops Next.js from prefetching a target that is not a
   page, such as `/agent-view`; the prop goes to `Link` and never to the DOM.
 - **Tooltip** — Base UI popup, `bg-popover` with a `ring-foreground/10` border, `text-sm`, `rounded-xl`, `z-max`. Opens in 300 ms
   on `--ease-interactive`: fades, grows from 95 % and drifts 4 px away from the trigger; closes the same way back in
-  200 ms (`ease-in-out`). The scale starts at the anchor (`--transform-origin`). All motion is `motion-safe:`. `centered` places it in the middle of a large image trigger (project previews), text centered, `pointer-events-none`, scaling from its own middle. In Wireframe it takes the sketch box: `--sketch-button-radius` and a 1.5 px
-  `foreground` border instead of the ring, text in Patrick Hand. Used for `Button` with `iconOnly` + `label`. The text
+  200 ms (`ease-in-out`). The scale starts at the anchor (`--transform-origin`). All motion is `motion-safe:`. `centered` places it in the middle of a large image trigger (project previews), text centered, `pointer-events-none`, scaling from its own middle. Used for `Button` with `iconOnly` + `label`. The text
   is an action: a verb plus its
-  object ("Switch to Wireframe theme"), see UX_PRINCIPLES.md Tooltip.
-- **Blockquote** — accent bar on the left (`before:` element). The author line is upright, never italic. A linked author has no underline; the arrow icon marks the link, and it takes the full `primary` (not `primary-text`). In Wireframe the bar is a hand-drawn pencil stroke (CSS
-  mask from `--sketch-quote-bar`) in the same accent color.
-- **Button in Wireframe** — `contained-*` buttons get uneven corners and a rotated `foreground` pencil outline
-  (`before:` pseudo-element, tokens `--sketch-button-radius` and `--sketch-button-outline-radius`); ghost, text and link
-  variants are unchanged.
-- **Color swatches in Wireframe** — swatches are wobbly blobs (`--sketch-blob-radius`) with a rotated
-  `foreground` pencil outline (`before:` pseudo-element, `--sketch-blob-outline-radius`). Colors and the check mark are unchanged.
-- **Sketch pattern in Wireframe (all controls)** — one pencil language: uneven corners plus a `foreground` outline.
-  Applied to contained and ghost-hover buttons, color swatches, the avatar photo,
-  the `Divider`
-  dots, the typewriter frame, the drawer panel (2 px), the tools and technologies drawer
-  groups (1.5 px), the `Select` and `Tooltip` popups (1.5 px, `Select` rows with uneven corners), the
-  `text-*` button hover
-  underline (a masked pencil stroke, `--sketch-hr-line`). Tokens: `--sketch-button-*`, `--sketch-blob-*`, `--sketch-pill-*`, `--sketch-knob-radius`,
-  `--sketch-frame-radius`; the rem-based ones (button, frame) scale with `--sketch-scale`, the percentage and capsule
-  ones already fill their box. Default is unchanged.
+  object ("Set blue accent color"), see UX_PRINCIPLES.md Tooltip.
+- **Blockquote** — accent bar on the left (`before:` element). The author line is upright, never italic. A linked author has no underline; the arrow icon marks the link, and it takes `primary-text` like every other link.
 - **ExternalLink** — a link to another site inside text: underlined, `inline` so it wraps with the sentence, 1em arrow
   icon that stays with the last word. `color` = `primary` (default) | `primary-foreground` (on `bg-primary`) |
   `foreground` | `muted`. It takes the size of the surrounding text.
@@ -466,9 +405,8 @@ inner pages).
   `background-repeat: round` so the row ends on a whole dot, `var(--primary)`), not `text-decoration: dotted`, which
   draws square dots in some browsers.
   This is the one sanctioned use of a gradient: it draws dots, it is not a color wash. The dotted accent line marks
-  "more here" without looking like a link (links are solid, on hover). Follows the accent in every theme (neutral in
-  Wireframe). In Wireframe the dots become the pencil underline (`--sketch-hr-line` mask on an `after:` element,
-  `bg-primary`, like the `text-*` button hover); the label does not wrap, so one stroke sits under the whole word.
+  "more here" without looking like a link (links are solid, on hover). Follows the accent in every theme. The label does not wrap.
+- **Accordion** — Base UI accordion for detail that opens in place (`ui/accordion`). The trigger is one full-width `text-xl` semibold row with the ghost pill, at least 44 px high, inside a heading (`as`, default `h3`). A small, bold chevron (`size-4`, `stroke-[3.5]`, about 2.3 px, so it matches the semibold title) sits 8 px before the title and turns 90° in a fixed square box: right is closed, down is open. Title and row never move. Height and chevron move in 300 ms `--ease-interactive`, `motion-safe:` only. `onPrimary` for the `bg-primary` band. Several rows can be open at once.
 - **Divider** — the three-dot section break (`ui/divider`, formerly `DotsDivider`). `alignment` = `vertical` (default, stacked dots) | `horizontal` (dots in a row); `dots` = `1 | 3`;
   `animate={false}` turns the bounce off.
 
@@ -499,14 +437,12 @@ with optional paragraphs via `IntroductionStatementParagraphs` and the `/api/int
 File naming: every file in a feature directory is prefixed with the directory name (`tools/tools-data.ts`). Only
 `index.ts` is exempt.
 
-- **Avatar** — round photo with a 2 px border (`foreground` in Wireframe, where the photo is a hand-cut blob,
-  `--sketch-blob-radius`, instead of a circle); `as` = `Link` (header, links to the
+- **Avatar** — round photo with a 2 px border; `as` = `Link` (header, links to the
   introduction) | `Image`.
 
 - **FigmaEmbed** — the portfolio's Figma file in Figma's viewer at 16:9, page width with a 16 px gutter up to
   `container-embed` (heading and caption stay on the reading column), 1 px
-  `border`, `rounded-2xl`. In Wireframe the frame takes `--sketch-frame-radius` with a 1.5 px `foreground` stroke, and
-  the viewer is grayscale like other media. A `figcaption` below (`mt-3`, `text-sm`, muted) says what the file shows. The file URLs are exported there (`FIGMA_FILE_URL`, also used by
+  `border`, `rounded-2xl`. The viewer is inert until clicked (a transparent cover, no visible hint; "Scroll the page" `contained-muted` `small` button while active), so it never traps page scroll. A `figcaption` below (`mt-3`, `text-sm`, muted) says what the file shows. The file URLs are exported there (`FIGMA_FILE_URL`, also used by
   `ProfileLinkGroups`).
 
 ### Agent view
@@ -541,10 +477,9 @@ passthrough is for layout (margin, width), not for restyling.
 
 - Project previews are wide wallpapers (`public/selected-works/*`), shown unframed; `width`/`height` always set; alt
   text
-  `"<Title> preview image"`. Every preview, hero or list, is as wide as the panorama width (full width below it); the list copy
-  stays in the reading column. Hero imagery uses `preload`.
-- In Wireframe all images and SVGs render grayscale while the neutral accent is active, and in color once the visitor
-  picks a color accent (see §9). Do not rely on hue alone to tell logos apart.
+  `"<Title> preview image"`. Every preview is as wide as the panorama width (full width below it); the list copy
+  stays in the reading column.
+- Do not rely on hue alone to tell logos apart.
 - Logos are SVG components in `feature/logo`; raster fallbacks sit in `feature/logo/img`. Logos must work in dark mode
   (use `currentColor` or provide a dark variant).
 - Icons: Lucide for UI icons (`IconLucide`), Heroicons 16/solid for existing inline arrows. **New icons use the outline
@@ -573,10 +508,7 @@ never only the color.
 | `zoom-in` / `zoom-out`                    | Large dot with plus / minus                |
 | `grab` / `grabbing`                       | Rounded square, 22 px → 17 px              |
 
-Accent and background are baked into each image (images cannot read CSS variables). One set per accent plus wireframe,
-each for light and dark (wireframe core with the neutral accent: black on light, white on dark). A picked color accent
-in Wireframe keeps its own cursor; on dark it sits on Wireframe's pure black ring, so the generator adds a block per
-color accent for that case.
+Accent and background are baked into each image (images cannot read CSS variables). One set per accent, each for light and dark.
 After changing an accent or `--background` in `globals.css`, update `ACCENTS` / `BACKGROUNDS` in
 `scripts/generate-cursor-tokens.mjs` and run
 `npm run cursors`. Limits: states swap, they do not animate (cursor images cannot transition); OS pointer-size settings
@@ -600,7 +532,7 @@ do not apply to custom images.
 - Use semantic tokens and Tailwind utilities that resolve to them.
 - Wrap page sections in `Container`; reveal them with `Animate`.
 - Start new UI as a `ui` component when it is reusable.
-- Test in light, dark, all three accents, wireframe, and 90 / 110 % font size.
+- Test in light, dark, all three accents, and 90 / 110 % font size.
 - Keep one primary action per view visually dominant (`contained-primary`).
 - Write short, declarative copy in sentence case.
 - Keep `rem`-based sizing so font-size settings scale everything.
@@ -622,7 +554,7 @@ do not apply to custom images.
 
 1. New color, radius, font, duration or width ⇒ add a token in `globals.css` first.
 2. New accent ⇒ full `-foreground/-hover/-border` set, mapped in all three places, contrast verified.
-3. New component ⇒ correct layer (`ui` or `feature`), `index.ts` barrel, typed props, works in wireframe.
+3. New component ⇒ correct layer (`ui` or `feature`), `index.ts` barrel, typed props, works in every theme.
 4. New page ⇒ `PageTemplate` (or `Container` sections), `metadata` with a plain page `title` (the root layout template
    makes it `UX Engineer | …, Dominik Rubröder Portfolio`; `openGraph` comes from `pageOpenGraph()` with `seoTitle()`),
    `HeroNavigation` entry if it is top-level. Exception: `/agent-view` is a route handler returning plain
@@ -633,7 +565,7 @@ do not apply to custom images.
 6. Run `npm run format` (Prettier incl. Tailwind class sorting) and `npm run lint` before committing.
 7. Every visual decision of lasting effect gets a line in the decision log below.
 8. Every new or changed component is cross-theme compatible and follows the documented style patterns (tokens,
-   typography, shape, motion, components in §4–§10). Verify it in Default and Wireframe, light and dark, every accent,
+   typography, shape, motion, components in §4–§10). Verify it in every theme, light and dark, every accent,
    radius setting and 90 / 110 % font size before calling the task done. Differences between themes come from tokens and
    `html[data-theme=…]` selectors, never from forked components. If a needed pattern is not documented, add it here in
    the same change.
@@ -658,7 +590,7 @@ within 3 lines; detail belongs in the sections above.
 | Early            | Atomic Design architecture; replaced in 3.0.6 by the `ui` / `feature` split (`feature` consumes `ui`, never the reverse)                                                                                                                                                                                                                                            | Make the portfolio show system thinking. One folder holds all parts of a feature; `ui` stays reusable.                                                                     |
 | Early            | Next.js 15 → 16, `framer-motion` → `motion`                                                                                                                                                                                                                                                                                                                         | Stay current; smaller, maintained animation package.                                                                                                                       |
 | UI2              | Single narrow reading column as default layout (now 40rem)                                                                                                                                                                                                                                                                                                          | Readability and a calm rhythm; wide layouts only where imagery needs it.                                                                                                   |
-| UI2              | Outfit as the one UI typeface; Patrick Hand for sketch accents; JetBrains Mono for code                                                                                                                                                                                                                                                                             | One geometric family keeps hierarchy in size and weight; handwriting adds personality.                                                                                     |
+| UI2              | Outfit as the one UI typeface; JetBrains Mono for code                                                                                                                                                                                                                                                                                                              | One geometric family keeps hierarchy in size and weight; handwriting adds personality.                                                                                     |
 | UI2              | OKLCH tokens, runtime accent switching (blue, violett, orange) and appearance light / dark / system (class-based, `system` default since 3.1)                                                                                                                                                                                                                       | Even colors, visitor control, a live proof of the token architecture. OS preference wins until the visitor chooses; no flash.                                              |
 | Projects release | Selected works: one full-bleed `bg-primary` hero project, the rest in a quiet list. `/projects` became `/selected-works` in 3.1                                                                                                                                                                                                                                     | One story first, accent held near 10 %. Title, folder, assets and URL share the same words.                                                                                |
 | 2.x              | Wireframe theme, "Sketch-based UI": black and white, Patrick Hand, uneven corners, no shadows, grayscale media while the accent is neutral. A picked color accent turns media and cursor to color                                                                                                                                                                   | Shows the structure under the skin and doubles as a high-contrast, no-motion mode. A color accent signals the wish for color.                                              |
@@ -699,7 +631,7 @@ within 3 lines; detail belongs in the sections above.
 | 3.2              | Drawer close buttons are 44 px high in `rem` (`h-11`)                                                                                                                                                                                                                                                                                                               | They measured 20 px, under rule 5. `rem` keeps them on the font size setting.                                                                                              |
 | 3.2              | The intro overlay covers an always-rendered page, ends on any key or pointer press, and is skipped for reduced motion, animations off and without scripting; `AnimateHold` holds reveals back                                                                                                                                                                       | The old intro left an empty `<body>` for crawlers, no-JS and assistive technology, and ignored reduced motion.                                                             |
 | 3.2              | The one-time text reflow when switching to or from Wireframe is accepted by design                                                                                                                                                                                                                                                                                  | Outfit and Patrick Hand differ in glyph width. Both are preloaded and real clicks score no layout shift.                                                                   |
-| 3.2.1            | Accent text on `background` uses `primary-text` (lighter in dark: 6.2 : 1 or more instead of 3.3–3.8 : 1); `text-primary` stays for text on white                                                                                                                                                                                                                   | The accents fail AA as text on the dark surface. A role token fixes it for every accent without touching fills.                                                            |
+| 3.2.1            | Accent text on `background` uses `primary-text` (lighter in dark: 5.7 : 1 or more instead of 3.3–3.8 : 1); `text-primary` stays for text on white                                                                                                                                                                                                                   | The accents fail AA as text on the dark surface. A role token fixes it for every accent without touching fills.                                                            |
 | 3.2.1            | Project cards are one `ProjectCard` (`hero`, `list`); preview links are named by a `Tooltip` ("Open <project> in a new tab"), no native `title`; images use the ratio of the real file                                                                                                                                                                              | The page repeated about 100 lines of card markup. Image links are image-only (rule 11). A wrong ratio moved the page by 912 px.                                            |
 | 3.2.1            | The seven core design principles (`context` first) are data in `feature/design-principles`, read by the home page, agent view, API and term hints; §1.1 and the UX checklist apply them                                                                                                                                                                             | One source for the words, so page, agent view, API and docs cannot drift. Generative UI gets the same rules as humans.                                                     |
 | 3.2.1            | Languages come from `next-intl` (`src/i18n`, `messages/{de,en}.json`): German is the default and has no URL prefix and localized slugs (`/ausgewaehlte-projekte`), English lives under `/en`. Pages sit in `app/[locale]`; route handlers (`/api/*`, `/agent-view`) stay outside and take `?locale=en`. The footer `LanguageSwitcher` (a `Select`) changes language | German is the source language. Old URLs redirect. UI text sits in `messages`, long copy in locale-keyed modules (`get…(locale)`).                                          |
@@ -710,7 +642,7 @@ within 3 lines; detail belongs in the sections above.
 | 3.2.1            | `Drawer` header, body and footer have a 24 px side padding at every width (was 16 px below `xl`)                                                                                                                                                                                                                                                                    | Content sat close to the rounded, inset panel edge on small screens.                                                                                                       |
 | 3.2.1            | `BrandList` is a wrapping row at every width, no column grid below `md`                                                                                                                                                                                                                                                                                             | Owner decision: main tools and technologies read as one sequence.                                                                                                          |
 | 3.2.1            | The tools and technologies drawers share `BrandGroupList`: 8 px name to card, 24 px between groups, `rounded-xl` cards                                                                                                                                                                                                                                              | Group names floated between title and card, and the drawers differed from the theme settings.                                                                              |
-| 3.2.1            | Figma switches the home frames between German (default) and English through the `language` string variable collection (modes `de`, `en`); the hero term underlines are not drawn there                                                                                                                                                                              | One frame per viewport shows both languages. Character styles cannot differ per mode, and bound text drops them.                                                           |
+| 3.2.1            | Figma is English only: the `de` mode and the `language-switcher` component are removed. Home frames still read the `language` variables (mode `en`); the hero term underlines are not drawn there                                                                                                                                                                   | The code has one language. Bound text drops character styles.                                                                                                              |
 | 3.2.1            | Projects name no company; the meta data is the timeframe                                                                                                                                                                                                                                                                                                            | Owner decision. The work counts.                                                                                                                                           |
 | 3.2.1            | `DotsDivider` is renamed to `Divider`; the former `Divider` (`hr`, `dot`, `three-dotted`) is deleted                                                                                                                                                                                                                                                                | One section break in the system, so it takes the plain name.                                                                                                               |
 | 3.2.1            | Links in running text (project descriptions and bullets, footer) are one `ExternalLink`: underlined, inline, arrow icon, `primary-text` or `primary-foreground`                                                                                                                                                                                                     | One link style; the underline marks it without color alone.                                                                                                                |
@@ -741,10 +673,18 @@ within 3 lines; detail belongs in the sections above.
 | 3.2.1            | The Figma viewer is wider than the reading column, up to `container-embed` (120rem); heading and caption stay on the column                                                                                                                                                                                                                                         | Owner decision: the file needs room to be read.                                                                                                                            |
 | 3.2.1            | Home lists custom skills below "About me": name and muted text that wraps in full, no cards or bars; published ones link to GitHub                                                                                                                                                                                                                                  | Owner decision: reads like a skill picker, names first.                                                                                                                    |
 | 3.2.1            | Custom skills and the Figma file moved to `/selected-works` under "Personal projects"; the projects sit under "Customer projects". Project titles are `h3`, and the hero band has no `z-100`                                                                                                                                                                        | Owner decision: own and customer work sit on one page. Sticky section headings stay above it: the content below each heading is its own stacking context (`relative z-0`). |
-| 3.2.1            | `/selected-works` opens with a two-entry table of contents: plain links in the default unordered list, each with a muted outline down arrow                                                                                                                                                                                                                         | The page has two long sections. Personal projects sit far below the fold. No new component.                                                                                |
+| 3.2              | `/selected-works` has no table of contents; the two-entry list of 3.2.1 is removed. Section anchors stay for direct links                                                                                                                                                                                                                                           | Owner decision: the page opens straight into the work.                                                                                                                     |
 | 3.2.1            | The header has an icon-only email button (outline envelope, ghost) before the accent swatches                                                                                                                                                                                                                                                                       | Contact is one click from every page.                                                                                                                                      |
 | 3.2.1            | Own section before "About me": three `h3` link groups, ghost buttons with icon and label                                                                                                                                                                                                                                                                            | Owner decision: the links are readable by name, not only as hero icons.                                                                                                    |
 | 3.2.1            | The external arrow in the custom skills list is the solid Heroicon, `size-5`, muted                                                                                                                                                                                                                                                                                 | Owner decision: the thin outline arrow was too weak.                                                                                                                       |
+| 3.2.1            | Project stack rows show the ghost pill across the whole bar, not only on headline and plus. Replaces the per-part hover of the stack-rows row above                                                                                                                                                                                                                 | Owner decision: the bar is one button, so the hover should show its full target.                                                                                           |
+| 3.2              | The Wireframe theme, its sketch tokens and Patrick Hand are removed; earlier rows that name it are history. A saved theme that no longer exists drops its saved presets                                                                                                                                                                                             | One theme to design, test and sync. Visitors must not keep presets that no control can reset.                                                                              |
+| 3.2              | The hidden header theme switch, `setTheme` and the neutral accent are removed; the accents are blue, violett and orange                                                                                                                                                                                                                                             | With one theme the switch did nothing, and no control selected the neutral accent.                                                                                         |
+| 3.2              | Ghost pill grows from `scale-95` on hover (was `scale-80`, then `scale-90`)                                                                                                                                                                                                                                                                                         | Owner decision: a subtler hover.                                                                                                                                           |
+| 3.2              | The first statement ends with a USP paragraph below the hero actions, as plain body text with a bold lead-in                                                                                                                                                                                                                                                        | Owner decision: visitors learn the design plus engineering background early, without competing with the primary action.                                                    |
+| 3.2              | `/selected-works` has no hero project: AI Cockpit is a regular `ProjectCard`, first in the list, with the mediawave logo above the title, linked to mediawave.de. Replaces the hero project, its accent band and the white logo                                                                                                                                     | Owner decision: every project gets the same weight.                                                                                                                        |
+| 3.2              | The project row "Tools & Resources" is split into "Tools" and "Research & Guidelines" (`resources` in the data); a project without resources has no such row                                                                                                                                                                                                        | Owner decision: software and research sources are different things, and "Resources" alone does not say what is inside.                                                     |
+| 3.2              | Project stacks on `/selected-works` open in place in a new `Accordion` (`ui`, Base UI) instead of a `Drawer`; the lists use two columns from `sm` and have no border; a chevron before the title turns to show the state. Replaces the project drawers of 3.2.1; the home page keeps its drawers                                                                    | Owner decision: the list stays next to its project, with no overlay. Two columns halve the height it adds to the page.                                                     |
 
 > When you make a lasting design decision, add a row: _version · decision · why_. Keep Decision and Why within 3 lines
 > each, and merge a row into an earlier one it supersedes.
@@ -752,27 +692,22 @@ within 3 lines; detail belongs in the sections above.
 ## 16. Known gaps
 
 - axe (best practice): `region` on the portaled select list and the bottom bar. It predates this feature.
-- Figma variable limits: `color/primary-hover` of the neutral accent aliases `foreground` (CSS mixes 82 % foreground
-  into `background`); `color/primary-muted` is a fixed sRGB blend of the accent at 10 % over the Default background
+- Figma variable limits: `color/primary-muted` is a fixed sRGB blend of the accent at 10 % over the Default background
   (CSS: `bg-primary/10`); `color/hover` keeps its light value in dark mode, as `--hover` does in CSS (unused in code).
   Figma stores sRGB, so out-of-gamut accents (violett, orange, blue) are slightly less saturated than in the browser.
   `viewport` `Size/width` and `Size/height` are device frame sizes (1728, 1512, 744, 320), not code tokens, and
   `size/min-width` and `min-width` (300) have no counterpart in `globals.css`.
-- Figma is behind the code: `selected-works-hero` still has the `showDetails` "More" disclosure and a company,
+- Figma is behind the code: `selected-works-hero` still exists (the code has no hero project any more) and has the `showDetails` "More" disclosure and a company,
   `selected-works-item` shows a company, `Button` has a `text-white` variant, and `hr`, `code`, `dots-divider` and `divider` keep
   their old names and roles.
 - Figma text without a style, on purpose: the "UI" glyph of the `uicolors` brand logo (Inter ExtraBold 80), the cover
-  title, the moodboard specimens ("Aa", the Patrick Hand line).
-- Figma text in the Wireframe mode is always weight 400: Patrick Hand has one weight and the browser synthesizes bold,
-  which Figma cannot do, so headings lose their faux bold there.
-- Figma approximates the Wireframe sketch shapes with per-corner circular radii and an outline (see the 3.2 sketch row);
-  it does not model the percentage blob, pill and knob radii, the 1 to 6° tilt of the outlines and the knob, the wobble
-  blobs of the typewriter corner marks, the pencil crop marks or grayscale media, motion (the `motion` variables hold
+  title, the moodboard specimens ("Aa").
+- Figma does not model motion (the `motion` variables hold
   the durations and curves as
   values, but nothing binds to them), the avatar hover scale (drawn as a 106 % size), and the
   non-visual modules (`Animate`, `ScrollToTop`, intro and home copy). The tools and technologies drawers are
   copies of the `drawer` variants, because instances cannot take new children. The `term` underline is a dotted text decoration in Figma, which cannot
-  draw the round dot tile; the home frames differ from the page by a few pixels (hero 488 vs 496 on desktop). Project cards are the code component `ProjectCard` (`feature/selected-works`, `variant` `hero | list`)
+  draw the round dot tile; the home frames differ from the page by a few pixels (hero 488 vs 496 on desktop). Project cards are the code component `ProjectCard` (`feature/selected-works`, one look for every project)
   and the Figma components `selected-works-item` and
   `selected-works-hero` on `↪ features`. The selected-works frames still draw the list images in
   the reading column at 640 × 366 (code: panorama width), and set the Trodat inline code

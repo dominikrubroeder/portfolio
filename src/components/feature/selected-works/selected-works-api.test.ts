@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { buildSelectedWorksApi } from './selected-works-api';
-import { HERO_PROJECT_TITLE } from './selected-works-content';
 import { projects } from './selected-works-data';
 
 import type { Project } from './selected-works-types';
@@ -25,10 +24,10 @@ vi.mock('./selected-works-data', async (importOriginal) => {
 const api = buildSelectedWorksApi();
 
 describe('buildSelectedWorksApi', () => {
-  it('lists every project, the featured one first', () => {
-    expect(api.projects).toHaveLength(projects.length);
-    expect(api.projects[0].title).toBe(HERO_PROJECT_TITLE);
-    expect(api.projects.filter(({ featured }) => featured)).toHaveLength(1);
+  it('lists every project in data order', () => {
+    expect(api.projects.map(({ title }) => title)).toEqual(
+      projects.map(({ title }) => title)
+    );
   });
 
   it('turns preview images into absolute URLs', () => {
