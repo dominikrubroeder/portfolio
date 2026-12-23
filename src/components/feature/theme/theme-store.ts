@@ -2,11 +2,9 @@ import { AGENT_MODE } from '@/lib/agent-mode';
 
 import {
   THEME_ANIMATION_SETTINGS_DEFAULT,
-  THEME_APPEARANCE_DEFAULT,
   THEME_FONT_SIZE_DEFAULT,
   THEME_KEY,
   THEME_KEY_ANIMATION,
-  THEME_KEY_APPEARANCE,
   THEME_KEY_COLOR,
   THEME_KEY_CONTAINER_WIDTH,
   THEME_KEY_FONT_SIZE,
@@ -16,7 +14,6 @@ import {
   getThemeDefinition,
   getThemeOption,
   parseThemeAnimationsEnabled,
-  parseThemeAppearance,
   parseThemeColor,
   parseThemeContainerWidth,
   parseThemeFontSize,
@@ -47,7 +44,7 @@ const INITIAL_STATE: ThemeState = {
   theme: getThemeOption(THEME_DEFINITION_DEFAULT.id),
   themeColor: THEME_DEFINITION_DEFAULT.defaults.color,
   themeFontSize: THEME_FONT_SIZE_DEFAULT,
-  themeAppearance: THEME_APPEARANCE_DEFAULT,
+  themeAppearance: 'light',
   themeAnimationSettings: {
     ...THEME_ANIMATION_SETTINGS_DEFAULT,
     isEnabled:
@@ -105,15 +102,14 @@ function setClass(prefix: string, value: string) {
   element.classList.add(`${prefix}${value}`);
 }
 
-function applyAppearance(appearance: ThemeAppearance) {
-  const resolved =
-    appearance === 'system'
-      ? window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light'
-      : appearance;
+function getSystemAppearance(): ThemeAppearance {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light';
+}
 
-  setClass('theme-appearance-', resolved);
+function applyAppearance(appearance: ThemeAppearance) {
+  setClass('theme-appearance-', appearance);
   html().dataset.themeAppearance = appearance;
 }
 
@@ -170,10 +166,7 @@ export function initThemeStore() {
     readStorage(THEME_KEY_FONT_SIZE),
     THEME_FONT_SIZE_DEFAULT
   );
-  const themeAppearance = parseThemeAppearance(
-    readStorage(THEME_KEY_APPEARANCE),
-    THEME_APPEARANCE_DEFAULT
-  );
+  const themeAppearance = getSystemAppearance();
   const themeRadius = parseThemeRadius(
     readStorage(THEME_KEY_RADIUS),
     defaults.radius
@@ -212,7 +205,9 @@ export function initThemeStore() {
   });
 }
 
-/** Re-resolve `system` appearance when the OS preference changes. */
-export function resolveSystemAppearance() {
-  applyAppearance('system');
+/** Follow the OS when its light or dark preference changes. */
+export function syncSystemAppearance() {
+  const themeAppearance = getSystemAppearance();
+  applyAppearance(themeAppearance);
+  update({ themeAppearance });
 }

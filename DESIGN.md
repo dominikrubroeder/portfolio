@@ -40,7 +40,7 @@ behavior principles in [UX_PRINCIPLES.md](./UX_PRINCIPLES.md) follow from them.
 | 3   | **Design in system**       | Streamline principles, workflows, components as close as possible for one cohesive ecosystem   | `ui` + `feature` split, tokens first, one source per copy, code, docs and Figma kept in step. Same pattern, same behavior.                |
 | 4   | **Design problem-focused** | Know the problem you are solving: the root problem, not its symptoms                           | State the problem before the UI. Fix a cause once (a token, a component) instead of overriding each symptom.                              |
 | 5   | **Design business-aware**  | Cover the business cases of the company and its users, so design rests on an economic ground   | The page serves a goal: show the value of a UX engineer and give access to my resume.                                                     |
-| 6   | **Design sustainable**     | Make maintainable systems that are documented, upgradeable, durable and efficient              | DESIGN.md and the decision log, registries, semantic HTML, native CSS first, lazy chunks, no dead code.                                   |
+| 6   | **Design sustainable**     | Make maintainable systems that are documented, reusable, upgradable, durable and efficient     | DESIGN.md and the decision log, registries, semantic HTML, native CSS first, lazy chunks, no dead code.                                   |
 | 7   | **Design the experience**  | Make it enjoyable, with a satisfying, pleasurable ease of use; think of the product as a whole | One next step per view, instant feedback, short playful moments that never block, one journey from first load to contact.                 |
 
 Check before you call a UI done: for whom and where (1), which goal, action or intent does each element serve (2), does
@@ -55,7 +55,7 @@ Visual principles. They apply the core design principles in §1.1 to the look of
    shadows for decoration.
 2. **Token-first.** Colors, radii, fonts, widths and motion come from tokens. Components reference semantic tokens
    (`bg-primary`, `text-muted-foreground`), never raw values.
-3. **Theme-ready.** Every component works in every theme, appearance (light/dark/system) and accent color. Themes change
+3. **Theme-ready.** Every component works in every theme, appearance (light/dark) and accent color. Themes change
    token values and a few structural flags — never component logic.
 4. **Composition over configuration.** Build pages from small reusable parts (`ui` + `feature` split, tokens first).
 5. **Content is the interface.** Statements, project work and reasoning are the hero. Chrome stays quiet.
@@ -139,7 +139,9 @@ accent. Tailwind aliases (`@theme inline`): `--color-primary`, `--color-blue`, `
 
 ### 4.3 Appearance
 
-`light`, `dark` and `system` (the default, so first-time visitors get their OS preference). Dark mode is applied by the
+`light` and `dark`. The appearance always follows the OS setting (`prefers-color-scheme`), on load and live while the page is
+open. It is not a visitor setting: nothing sets or saves it, and a value saved by an earlier version is deleted. The
+pre-paint script and the theme store resolve it; dark mode is applied by the
 `.theme-appearance-dark` class / `data-theme-appearance`
 attribute on `<html>` (custom Tailwind `dark:` variant), not by the media query alone. Dark mode only overrides neutral
 tokens (`background`, `foreground`, `muted*`, `border`); accents are shared.
@@ -301,7 +303,7 @@ Keyframes: `to-left`, `to-top` (opacity 0 → 1 with the translate), `dot-bounce
 
 - Reveal on scroll: `direction` `up | left | right | down | scaleUp`, `once: true`, viewport margin `-100px`. Use
   `direction="up"` for vertical page content, stagger via `delay` (0.16, 0.32, 0.44).
-- Reveal motion is a glide, not a spring: 1.8 s, expo-out `cubic-bezier(0.16, 1, 0.3, 1)`, 20 px travel, no overshoot.
+- Reveal motion is a glide, not a spring: 1.6 s, expo-out `cubic-bezier(0.16, 1, 0.3, 1)`, 20 px travel, no overshoot.
   Opacity finishes earlier (0.75 × duration, `ease`) so content is readable while it settles.
 - Page-load entrance utilities: `animate-in-to-top-{ms}` / `animate-in-to-left-{ms}` (1.1 s,
   `cubic-bezier(0.22, 1, 0.36, 1)`, 1.6 rem travel). They run only while animations are on
@@ -339,8 +341,8 @@ three-dot divider bounce is the sanctioned ambient effect).
 
 ## 9. Themes
 
-A theme is a combination of **style** × **appearance** × **accent color** × **font size**, persisted in `localStorage`
-(`dr-theme*` keys) and applied as classes and `data-*` attributes on `<html>` before first paint
+A theme is a combination of **style** × **appearance** × **accent color** × **font size**. The appearance comes from the OS (§4.3); the
+other settings are persisted in `localStorage` (`dr-theme*` keys). All are applied as classes and `data-*` attributes on `<html>` before first paint
 (`themeInitializationScript`).
 
 | Style     | Character                                                                  |
@@ -413,8 +415,9 @@ inner pages).
 ### Unordered lists
 
 The default marker is a bar, 10 px wide and 4 px high (`w-2.5 h-1`, 1 px radius), in `primary`, centered on the first
-line, with the text 32 px in (`pl-8`). On a `bg-primary` band it takes `primary-foreground`. A nested list shows the bar
-outlined. Forced colors paint it `CanvasText`. It applies to every `ul` / `Ul`; layout lists opt out with `list-none` /
+line, with the text 32 px in (`pl-8`). On a `bg-primary` band it takes `primary-foreground`. Nested lists
+alternate the shape: the second level shows a 6 px dot (`size-1.5`), the third level and deeper the bar again, all filled.
+The gap from marker to text is 22 px on every level. Forced colors paint it `CanvasText`. It applies to every `ul` / `Ul`; layout lists opt out with `list-none` /
 `listStyle="none"`.
 
 ### Ordered lists
@@ -424,7 +427,8 @@ unordered list, both on the left edge; the text is 32 px in (`pl-8`), as in the 
 parent's (1.1), bar outlined. `bg-primary` bands, forced colors and opting out work as for unordered lists.
 
 Both list types share their spacing: 16 px above and below (`my-4`), 8 px between items (`space-y-2`), line height
-1.75 rem (`leading-7`), text 32 px in. Nested lists start 8 px under the parent text with a 40 px indent.
+1.75 rem (`leading-7`), text 32 px in. Nested lists start 8 px under the parent text; nested
+ordered lists indent the text 40 px (room for "1.1"), nested unordered lists 32 px.
 
 ### Feature (`src/components/feature`)
 
@@ -599,7 +603,7 @@ within 3 lines; detail belongs in the sections above.
 | 3.0.x            | `Button` matrix `contained / ghost / text / link × primary / foreground / muted`; icon-only buttons take `iconOnly` + `label`                                                                                                                                                                                                                                       | A small orthogonal matrix instead of one-offs. Native `title` is unreachable by keyboard and touch.                                                                        |
 | 3.0.x            | `DESIGN.md`, `UX_PRINCIPLES.md`, `CLAUDE.md` / `AGENTS.md` at the repo root                                                                                                                                                                                                                                                                                         | Humans and coding agents share one design source of truth.                                                                                                                 |
 | 3.0.6            | `DotsDivider` (`ui`): three dots bounce in sequence, `alignment` and `animate={false}` options; used between statements and projects                                                                                                                                                                                                                                | One punctuation mark across the site; a still variant where motion would distract.                                                                                         |
-| 3.0.6            | `Animate` reveals are a 1.8 s expo-out glide, 20 px travel, opacity finishing earlier                                                                                                                                                                                                                                                                               | Spring overshoot and a hard-stopping slide felt jittery.                                                                                                                   |
+| 3.0.6            | `Animate` reveals are a 1.6 s expo-out glide, 20 px travel, opacity finishing earlier                                                                                                                                                                                                                                                                               | Spring overshoot and a hard-stopping slide felt jittery.                                                                                                                   |
 | 3.0.6, 3.2       | `Drawer` floats inset from the edges and slides in 700 ms, with no scale, fade or height transition. Panel is `rounded-5xl` (new `--radius-5xl`)                                                                                                                                                                                                                    | Scale made the close button jiggle and height re-lays out every frame. A softer sheet matches the rounded controls.                                                        |
 | 3.0.6, 3.2       | Custom cursor: accent dot with a paper ring in native CSS images; shape carries state. Wireframe follows the accent                                                                                                                                                                                                                                                 | No JS follower, no lag, no hydration. A shape stays legible where color alone would not.                                                                                   |
 | 3.0.6            | Themes come from one registry (`theme-definitions.ts`); every setting is mirrored to `data-theme-*` on `<html>`; state lives in an external store                                                                                                                                                                                                                   | A new theme is one entry. CSS restyles in the same frame and only the control that shows a setting re-renders.                                                             |
@@ -667,7 +671,7 @@ within 3 lines; detail belongs in the sections above.
 | 3.2.1            | `h1` is about 10 % smaller: `/ 8.4`, max `3.375rem` (was `/ 7.6`, `3.75rem`); statements keep their size                                                                                                                                                                                                                                                            | Owner decision.                                                                                                                                                            |
 | 3.2.1            | All four corner marks of the intro typewriter frame are filled `primary` dots, `rounded-full` (two were hollow)                                                                                                                                                                                                                                                     | Owner decision.                                                                                                                                                            |
 | 3.2.1            | English is the only language: `next-intl`, `messages/`, locale routing and `LanguageSwitcher` are removed. UI text sits in the components, long copy in modules next to the data. `/en/*`, `/ausgewaehlte-projekte` and `/projects` redirect to the English pages. Replaces the language decisions above                                                            | Owner decision.                                                                                                                                                            |
-| 3.2.1            | Unordered lists mark items with a 10 × 4 px `primary` bar instead of the native disc and circle; "About me" is one such list. Replaces the earlier disc list decision                                                                                                                                                                                               | Owner decision: a marker in the accent, the same in every list.                                                                                                            |
+| 3.2.1            | Unordered lists mark items with a 10 × 4 px `primary` bar instead of the native disc and circle; nested lists alternate dot and bar, with the same gap to the text. Replaces the earlier disc list decision                                                                                                                                                         | Owner decision: a marker in the accent, the same in every list; the shape shows the depth.                                                                                 |
 | 3.2.1            | Ordered lists show the number in `primary` over the 10 × 4 px `primary` bar                                                                                                                                                                                                                                                                                         | Owner decision: matches the unordered list; the number stays because it carries the order.                                                                                 |
 | 3.2.1            | The header theme switch is hidden for now (`SHOW_THEME_SWITCH`); accent swatches stay                                                                                                                                                                                                                                                                               | Owner decision.                                                                                                                                                            |
 | 3.2.1            | The Figma viewer is wider than the reading column, up to `container-embed` (120rem); heading and caption stay on the column                                                                                                                                                                                                                                         | Owner decision: the file needs room to be read.                                                                                                                            |
@@ -686,6 +690,7 @@ within 3 lines; detail belongs in the sections above.
 | 3.2              | The project row "Tools & Resources" is split into "Tools" and "Research & Guidelines" (`resources` in the data); a project without resources has no such row                                                                                                                                                                                                        | Owner decision: software and research sources are different things, and "Resources" alone does not say what is inside.                                                     |
 | 3.2              | Project stacks on `/selected-works` open in place in a new `Accordion` (`ui`, Base UI) instead of a `Drawer`; the lists use two columns from `sm` and have no border; a chevron before the title turns to show the state. Replaces the project drawers of 3.2.1; the home page keeps its drawers                                                                    | Owner decision: the list stays next to its project, with no overlay. Two columns halve the height it adds to the page.                                                     |
 | 3.2              | The home hero blockquote is the own statement about touchpoints, without an author. The NN/G design system definition follows as a paragraph with its source link                                                                                                                                                                                                   | Owner decision: the opening quote states the own stance, not a borrowed definition.                                                                                        |
+| 3.2.1            | The appearance always follows the OS, on load and live. `system` is no longer an option, and a saved `light` or `dark` is deleted. The light and dark overrides for a dark OS in `globals.css` are removed                                                                                                                                                          | Owner decision. No control could reset an old saved value, and light mode looked different on a dark OS.                                                                   |
 
 > When you make a lasting design decision, add a row: _version · decision · why_. Keep Decision and Why within 3 lines
 > each, and merge a row into an earlier one it supersedes.
@@ -698,18 +703,14 @@ within 3 lines; detail belongs in the sections above.
   Figma stores sRGB, so out-of-gamut accents (violett, orange, blue) are slightly less saturated than in the browser.
   `viewport` `Size/width` and `Size/height` are device frame sizes (1728, 1512, 744, 320), not code tokens, and
   `size/min-width` and `min-width` (300) have no counterpart in `globals.css`.
-- Figma is behind the code: `selected-works-hero` still exists (the code has no hero project any more) and has the `showDetails` "More" disclosure and a company,
-  `selected-works-item` shows a company, `Button` has a `text-white` variant, and `hr`, `code`, `dots-divider` and `divider` keep
-  their old names and roles.
+- Figma only, no component in code: `section` and `block` (layout helpers on `↪ features`) and `code` (chip for file paths in
+  the component docs, on `__internal`). The avatar sizes in Figma are specimens; the code has no size prop.
 - Figma text without a style, on purpose: the "UI" glyph of the `uicolors` brand logo (Inter ExtraBold 80), the cover
-  title, the moodboard specimens ("Aa").
+  title, the styleboard specimens ("Aa").
 - Figma does not model motion (the `motion` variables hold
   the durations and curves as
   values, but nothing binds to them), the avatar hover scale (drawn as a 106 % size), and the
   non-visual modules (`Animate`, `ScrollToTop`, intro and home copy). The tools and technologies drawers are
-  copies of the `drawer` variants, because instances cannot take new children. The `term` underline is a dotted text decoration in Figma, which cannot
-  draw the round dot tile; the home frames differ from the page by a few pixels (hero 488 vs 496 on desktop). Project cards are the code component `ProjectCard` (`feature/selected-works`, one look for every project)
-  and the Figma components `selected-works-item` and
-  `selected-works-hero` on `↪ features`. The selected-works frames still draw the list images in
-  the reading column at 640 × 366 (code: panorama width), and set the Trodat inline code
-  as per-word text nodes.
+  copies of the `drawer` variants, because instances cannot take new children, and show only the first three groups. The `term` underline is a dotted text decoration in Figma, which cannot
+  draw the round dot tile; the home frames differ from the page by a few pixels. Project cards are the code component `ProjectCard` (`feature/selected-works`, one look for every project)
+  and the Figma component `selected-works-item` on `↪ features`.

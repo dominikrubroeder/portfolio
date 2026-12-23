@@ -15,4 +15,4 @@ export const SEO_SHARE_IMAGE = {
 };
 
 export const SEO_SITE_DESCRIPTION =
-  'As a UX engineer I design purposive, context-based and sustainable user experiences, interfaces, processes and design systems.';
+  'Designing context-based, purposive and sustainable user experiences, design systems, interfaces and processes.';

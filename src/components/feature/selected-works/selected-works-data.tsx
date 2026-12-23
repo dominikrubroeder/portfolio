@@ -76,7 +76,8 @@ export const projects: Project[] = [
     previewImage: previewValueBooster
   },
   {
-    title: 'Weinmann & Schanz',
+    title: 'Weinmann & Schanz Online Store',
+    customer: 'Weinmann & Schanz',
     role: ['UX Engineer'],
     displayTitle:
       'Enabling the customer to explore ideas with an AI-assisted design workflow',
@@ -106,7 +107,8 @@ export const projects: Project[] = [
     previewImage: previewWeinmannSchanz
   },
   {
-    title: 'Trachten Angermaier',
+    title: 'Trachten Angermaier Online Store',
+    customer: 'Trachten Angermaier',
     role: ['UX Engineer'],
     displayTitle: 'Making guest checkout the primary ordering option',
     category: ['Ecommerce', 'B2C'],
@@ -135,7 +137,7 @@ export const projects: Project[] = [
     previewImage: previewAngermaier
   },
   {
-    title: 'Trodat PunchOut',
+    title: 'Trodat PunchOut admin',
     customer: 'Trodat',
     role: ['UX Engineer'],
     displayTitle: 'Documenting the design system for AI agents',
@@ -170,7 +172,7 @@ export const projects: Project[] = [
     logo: <LogoTrodat id="projects-trodat" className="h-12 w-auto" />,
     notes: [
       {
-        text: 'Note: the admin interface is not public, so I can’t share screenshots. For exemplary agent documents, see DESIGN.md and UX_PRINCIPLES.md file.',
+        text: 'Note: the admin interface is not public, so I can’t share screenshots. For exemplary agent documents, see DESIGN.md and UX_PRINCIPLES.md files.',
         links: [
           {
             label: 'DESIGN.md',
@@ -185,7 +187,7 @@ export const projects: Project[] = [
     ]
   },
   {
-    title: 'sautershop Online-Store',
+    title: 'sautershop Online Store',
     customer: 'sautershop',
     displayTitle: 'Building a component system for Storyblok',
     category: ['Headless', 'B2C', 'Ecommerce'],
@@ -197,7 +199,7 @@ export const projects: Project[] = [
         text: 'The sautershop redesign introduced a headless architecture and a new content management system.'
       },
       {
-        text: 'My task was to design and implement a component system that fits well in the Storyblok CMS and for the shop UI in general – so the marketing team can build and maintain landing, product and category pages on their own.'
+        text: 'My task was to design and implement a component system that fits well into Storyblok and drives the shop UI in general – so the marketing team can build and maintain landing, product and category pages on their own.'
       },
       {
         text: 'I also supported the conception of a 3D configurator as a design consultant.',
@@ -245,10 +247,10 @@ export const projects: Project[] = [
         text: 'Customers visit the HD+ shop to activate or renew their TV services. The redesign needed to make these paths easier to identify while bringing the HD+ brand identity more clearly into the experience.'
       },
       {
-        text: 'As a Design Engineer, I worked on the storefront experience and the updated platform landscape. The homepage hero was tailored around product types, guiding visitors toward activation or renewal.'
+        text: 'I worked on the storefront design and the CMS component system. The homepage hero was especially tailored around the main product types, guiding visitors toward the primary activation or renewal paths.'
       },
       {
-        text: 'The resulting commerce experience was shaped around HD+ campaigns and service activation.'
+        text: 'The resulting commerce experience was shaped around HD+ marketing campaigns and service activation.'
       }
     ],
     isCurrent: false,
@@ -281,7 +283,7 @@ export const projects: Project[] = [
     previewImage: previewHdPlus
   },
   {
-    title: 'Segmüller Online Shop',
+    title: 'Segmüller Online Store',
     customer: 'Segmüller',
     displayTitle: 'Improving responsive ecommerce pages and checkout',
     category: ['Ecommerce', 'B2C'],

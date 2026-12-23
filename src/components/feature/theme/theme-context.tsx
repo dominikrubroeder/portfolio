@@ -4,25 +4,7 @@ import { useEffect, useLayoutEffect } from 'react';
 import type { ReactNode } from 'react';
 
 import { ThemeAnimationsBridge } from './theme-animations-bridge';
-import { useThemeSetting } from './theme-hooks';
-import { initThemeStore, resolveSystemAppearance } from './theme-store';
-
-/** Keeps `system` appearance in step with the OS while it is selected. */
-function ThemeSystemAppearanceSync() {
-  const themeAppearance = useThemeSetting('themeAppearance');
-  const isInitialized = useThemeSetting('isInitialized');
-
-  useEffect(() => {
-    if (!isInitialized || themeAppearance !== 'system') return;
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    mediaQuery.addEventListener('change', resolveSystemAppearance);
-    return () =>
-      mediaQuery.removeEventListener('change', resolveSystemAppearance);
-  }, [themeAppearance, isInitialized]);
-
-  return null;
-}
+import { initThemeStore, syncSystemAppearance } from './theme-store';
 
 /**
  * Restores the saved settings after hydration; the layout effect applies
@@ -32,10 +14,12 @@ function ThemeSystemAppearanceSync() {
 export function ThemeProvider({ children }: { children: ReactNode }) {
   useLayoutEffect(() => initThemeStore(), []);
 
-  return (
-    <>
-      <ThemeSystemAppearanceSync />
-      <ThemeAnimationsBridge>{children}</ThemeAnimationsBridge>
-    </>
-  );
+  // The appearance always follows the OS, also while the page is open.
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    mediaQuery.addEventListener('change', syncSystemAppearance);
+    return () => mediaQuery.removeEventListener('change', syncSystemAppearance);
+  }, []);
+
+  return <ThemeAnimationsBridge>{children}</ThemeAnimationsBridge>;
 }

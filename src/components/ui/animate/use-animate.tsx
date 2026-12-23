@@ -10,7 +10,7 @@ const EASE_OPACITY = [0.25, 0.1, 0.25, 1] as const;
 const DISTANCE = 20;
 
 export const useAnimate = ({
-  duration = 1.8,
+  duration = 1.6,
   delay,
   type
 }: {

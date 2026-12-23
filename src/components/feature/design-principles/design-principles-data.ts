@@ -54,7 +54,7 @@ const copy: Record<DesignPrincipleId, DesignPrincipleCopy> = {
   sustainable: {
     title: 'Design sustainable',
     description:
-      'make maintainable systems that are documented, reusable, durable and efficient',
+      'make maintainable systems that are documented, reusable, upgradable, durable and efficient',
     hint: 'Is the system maintainable, documented, upgradable, testable, verifiable, durable and efficient?'
   },
   experience: {

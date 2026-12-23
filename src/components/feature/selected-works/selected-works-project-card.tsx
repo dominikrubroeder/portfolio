@@ -32,6 +32,11 @@ const STACK_TITLES = {
   technologies: 'Technologies'
 };
 
+// The preview files hold a browser window with a transparent margin for its shadow.
+// These insets are that margin (the same in every file), so only the window reacts.
+const PREVIEW_HIT_AREA =
+  'pointer-events-auto absolute top-[3.3%] right-[2.8%] bottom-[6.4%] left-[2.8%]';
+
 // Project card of `/selected-works`. Every project uses the same one.
 export function ProjectCard({ project }: { project: Project }) {
   // The project page, or the page of the logo when the project has none.
@@ -41,17 +46,23 @@ export function ProjectCard({ project }: { project: Project }) {
 
   // The preview (or the logo) is an image-only link, so a tooltip names its action.
   const visual = project.previewImage ? (
-    <Image
-      src={project.previewImage}
-      alt={`${project.title} preview image`}
-      {...getProjectImageSize(project.previewImage)}
-      className="block w-full"
-      draggable={false}
-      placeholder="blur"
-    />
+    <>
+      <Image
+        src={project.previewImage}
+        alt={`${project.title} preview image`}
+        {...getProjectImageSize(project.previewImage)}
+        className="block w-full"
+        draggable={false}
+        placeholder="blur"
+      />
+      <span aria-hidden className={PREVIEW_HIT_AREA} />
+    </>
   ) : (
-    <div className="flex h-44 w-full items-center justify-center [&>svg]:max-h-32 [&>svg]:max-w-60">
-      {project.logo}
+    <div className="flex h-44 w-full items-center justify-center">
+      {/* The padding makes the logo a touch target of at least 44 px. */}
+      <span className="pointer-events-auto p-2 [&>svg]:max-h-32 [&>svg]:max-w-60">
+        {project.logo}
+      </span>
     </div>
   );
 
@@ -65,8 +76,10 @@ export function ProjectCard({ project }: { project: Project }) {
           aria-label={visualTarget.label}
           target="_blank"
           rel="noopener noreferrer"
+          // The link is as wide as the panorama, but only the visible window or logo in it
+          // takes the pointer, so the tooltip never opens over empty space.
           // The large image keeps its size on press, unlike other links.
-          className="relative mx-auto block max-w-container-panorama active:scale-100"
+          className="pointer-events-none relative mx-auto block max-w-container-panorama active:scale-100"
         />
       }
     >
