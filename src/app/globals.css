@@ -233,16 +233,6 @@
     --primary-hover: var(--orange-hover);
     --primary-text: var(--orange-text);
   }
-
-  :root[data-theme='default'][data-theme-appearance='dark'] {
-    --background: oklch(0.193 0 0);
-    --foreground: oklch(1 0 0);
-  }
-
-  :root[data-theme='default'][data-theme-appearance='light'] {
-    --background: oklch(0.97 0 0);
-    --foreground: oklch(0 0 0);
-  }
 }
 
 /* ============================================
@@ -354,18 +344,22 @@
     }
   }
 
-  /* Nested: the same bar, outlined. */
-  ul:not(.list-none) > li > ul:not(.list-none) > li::before {
-    @apply border border-primary bg-transparent;
+  /* Nested lists alternate the shape. Descendant selectors, because `Ul` wraps its list in a `div`.
+     Second level: a 6 px dot, right-aligned with the bar, so the 22 px gap to the text stays. */
+  ul:not(.list-none) ul:not(.list-none) > li::before {
+    @apply left-1 size-1.5 rounded-full;
+    top: calc(0.5lh - 0.1875rem);
   }
 
-  /* On a `primary` band the bar takes the text color, or it would disappear. */
+  /* Third level and deeper: the bar again. */
+  ul:not(.list-none) ul:not(.list-none) ul:not(.list-none) > li::before {
+    @apply left-0 h-1 w-2.5 rounded-[1px];
+    top: calc(0.5lh - 0.125rem);
+  }
+
+  /* On a `primary` band the marker takes the text color, or it would disappear. */
   .bg-primary ul:not(.list-none) > li::before {
-    @apply border-primary-foreground bg-primary-foreground;
-  }
-
-  .bg-primary ul:not(.list-none) > li > ul:not(.list-none) > li::before {
-    @apply bg-transparent;
+    @apply bg-primary-foreground;
   }
 
   hr {
@@ -493,18 +487,17 @@
     }
   }
 
-  /* Nested lists of both kinds sit the same: 8 px under the parent text, 40 px text indent (room for "1.1"). */
-  li > ul:not(.list-none),
-  li > ol:not(.list-none) {
+  /* Descendant selectors again, for the wrapper `div` of `Ul` and `Ol`.
+     Nested lists of both kinds sit 8 px under the parent text. Ordered ones indent the text 40 px (room for "1.1"). */
+  :is(ul, ol):not(.list-none) :is(ul, ol):not(.list-none) {
     @apply mt-2 mb-0;
   }
 
-  li > ul:not(.list-none) > li,
-  li > ol:not(.list-none) > li {
+  :is(ul, ol):not(.list-none) ol:not(.list-none) > li {
     @apply pl-10;
   }
 
-  li > ol:not(.list-none) > li::after {
+  :is(ul, ol):not(.list-none) ol:not(.list-none) > li::after {
     @apply border border-primary bg-transparent;
   }
 
@@ -517,8 +510,8 @@
     @apply border-primary-foreground bg-primary-foreground;
   }
 
-  .bg-primary li > ol:not(.list-none) > li::after {
-    @apply bg-transparent;
+  .bg-primary :is(ul, ol):not(.list-none) ol:not(.list-none) > li::after {
+    @apply border-primary-foreground bg-transparent;
   }
 
   b,

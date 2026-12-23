@@ -13,7 +13,7 @@ The seven core design principles (context, purpose, system, problem, business, s
    peripheral.
 2. **One clear next step.** Each view has one dominant action. Home: "Selected works" (the hero actions below the first statement). Project cards:
    "View <project>".
-3. **The visitor is in control.** The accent color is a user choice, remembered and never forced. Respect OS preferences by default (`system`, reduced motion).
+3. **The visitor is in control.** The accent color is a user choice, remembered and never forced. Light or dark always follows the OS setting; reduced motion is respected.
 4. **Instant feedback.** Every hover, press and toggle reacts visibly in ≤ 300 ms. State changes apply immediately —
    no "Save" step.
 5. **Progressive disclosure.** Show the summary; put depth in drawers (home page tools and technologies), accordions (project stacks)
@@ -232,7 +232,7 @@ Use `ExternalLink` for inline links to other sites. It is underlined, opens in a
 
 ### Nested lists
 
-An unordered list item is marked by a small `primary` bar; a nested unordered list shows it outlined. An ordered list item shows its number over the same bar; a nested ordered list continues the parent number (1.1, 1.2, 2.1). The list keeps its semantics, so screen readers still announce it. Use `Ul` / `Ol` or bare `ul` / `ol` inside an `li`; no extra class.
+An unordered list item is marked by a small `primary` bar; a nested unordered list shows a dot, and a list nested in that one the bar again. An ordered list item shows its number over the same bar; a nested ordered list continues the parent number (1.1, 1.2, 2.1). The list keeps its semantics, so screen readers still announce it. Use `Ul` / `Ol` or bare `ul` / `ol` inside an `li`; no extra class.
 
 ### Term
 
@@ -244,7 +244,7 @@ Inline word with a round dotted `primary` underline that explains itself in a `T
 
 ### Tooltip
 
-**Global rule:** every actionable element (button, link, swatch, trigger) that is icon-only, image-only or shows 3 characters or fewer has a tooltip. Longer visible text already names the action and needs none. Use `Button` with `iconOnly` + `label`; for a non-`Button` element (swatch, avatar link, project preview link, custom button) wrap it in `Tooltip` with `render`. A preview link reads "Open <project> in a new tab"; its tooltip sits centered over the image (`centered`) and lets clicks pass through. The image does not shrink on press. Never rely on a native `title`: it is unreachable by keyboard and touch.
+**Global rule:** every actionable element (button, link, swatch, trigger) that is icon-only, image-only or shows 3 characters or fewer has a tooltip. Longer visible text already names the action and needs none. Use `Button` with `iconOnly` + `label`; for a non-`Button` element (swatch, avatar link, project preview link, custom button) wrap it in `Tooltip` with `render`. A preview link reads "Open <project> in a new tab"; its tooltip sits centered over the image (`centered`) and lets clicks pass through. Only the visible browser window or logo reacts to hover and click, not the transparent image margin or the empty space beside a logo. The image does not shrink on press. Never rely on a native `title`: it is unreachable by keyboard and touch.
 
 Short text on hover and keyboard focus that explains an icon-only action. The text names the action, not the object: a verb plus what it acts on, in sentence case ("Set blue accent color", "Close dialog", "Open my GitHub skills repository"). "Open" for panels and external pages, "Go to" for internal navigation, "Set" for choices, "Close" for dismissing, "Enable"/"Disable" for switches. No "Click to", no bare nouns. It is also the accessible name, so it must make sense read alone. Opens after a short delay, closes on `Esc`
 or blur, never holds interactive content. Fades and grows out of its trigger, and goes back the same way, faster; with
@@ -259,13 +259,13 @@ Types phrase character by character; shows full text immediately when reduced mo
 
 ### Settings persistence
 
-The accent is saved to `localStorage` (`dr-theme*`); an appearance, font size, animation, radius or container width value saved earlier still applies. An inline script applies them before first paint (as `data-theme-*` attributes on `<html>`)
+The accent is saved to `localStorage` (`dr-theme*`); a font size, animation, radius or container width value saved earlier still applies. An inline script applies them before first paint (as `data-theme-*` attributes on `<html>`)
 to avoid a flash. Invalid or missing values fall back to the saved theme's defaults; an unknown theme falls back to Default and its saved presets are removed. If storage is unavailable (private window, blocked site data) a change still applies for the session and
 defaults return on the next load. Settings are never sent to a server.
 
 ### Theme switching
 
-- **Appearance**: light / dark / system. `system` is the default and follows OS changes live; no control sets it.
+- **Appearance**: light or dark, always taken from the OS setting. It follows OS changes live, without a reload. No control sets it and nothing is saved.
 - **Accent**: blue, violett, orange. Applies instantly.
 - **Theme (style)**: only Default ("Intense accent UI") exists and no control changes it.
 

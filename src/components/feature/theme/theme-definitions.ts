@@ -1,6 +1,5 @@
 import type {
   Theme,
-  ThemeAppearance,
   ThemeColor,
   ThemeContainerWidth,
   ThemeDefinition,
@@ -31,11 +30,6 @@ export const THEME_VALUES_CONTAINER_WIDTH: ThemeContainerWidth[] = [
   'default',
   'wide',
   'full'
-];
-export const THEME_VALUES_APPEARANCE: ThemeAppearance[] = [
-  'light',
-  'dark',
-  'system'
 ];
 export const THEME_VALUES_FONT_SIZE: ThemeFontSize[] = ['sm', 'md', 'lg'];
 
@@ -80,16 +74,6 @@ export function parseThemeContainerWidth(
 ): ThemeContainerWidth {
   return (
     THEME_VALUES_CONTAINER_WIDTH.find((width) => width === value) ?? fallback
-  );
-}
-
-export function parseThemeAppearance(
-  value: string | null | undefined,
-  fallback: ThemeAppearance
-): ThemeAppearance {
-  return (
-    THEME_VALUES_APPEARANCE.find((appearance) => appearance === value) ??
-    fallback
   );
 }
 

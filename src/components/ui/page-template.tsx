@@ -36,9 +36,7 @@ export function PageTemplate({
             <Blockquote className="mt-4 sm:mt-5">{heroBlockquote}</Blockquote>
           )}
 
-          {heroDescription && (
-            <div className="mt-4 animate-in-to-top-160">{heroDescription}</div>
-          )}
+          {heroDescription && <div className="mt-4">{heroDescription}</div>}
         </Container>
       </Animate>
 

@@ -2,7 +2,8 @@ export type Theme = 'default';
 export type ThemeOption = { key: Theme; value: string };
 export type ThemeColor = 'violett' | 'blue' | 'orange';
 export type ThemeFontSize = 'sm' | 'md' | 'lg';
-export type ThemeAppearance = 'light' | 'dark' | 'system';
+/** Always resolved from the OS setting, never chosen or saved. */
+export type ThemeAppearance = 'light' | 'dark';
 export type ThemeRadius = 'none' | 'sm' | 'md' | 'lg';
 export type ThemeContainerWidth = 'default' | 'wide' | 'full';
 export type ThemeAnimationDuration = 0 | 0.2 | 0.4 | 0.6 | 0.8;
@@ -27,7 +28,7 @@ export type ThemeDefinition = {
   };
 };
 
-/** Everything the visitor can set. Read one value with `useThemeSetting`. */
+/** Every setting, plus the appearance taken from the OS. Read one value with `useThemeSetting`. */
 export type ThemeState = {
   theme: ThemeOption;
   themeColor: ThemeColor;

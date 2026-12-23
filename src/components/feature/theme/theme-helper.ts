@@ -7,12 +7,10 @@ import {
   THEME_KEY_COLOR,
   THEME_KEY_CONTAINER_WIDTH,
   THEME_KEY_FONT_SIZE,
-  THEME_KEY_RADIUS,
-  THEME_APPEARANCE_DEFAULT
+  THEME_KEY_RADIUS
 } from './theme-constants';
 import {
   THEME_DEFINITIONS,
-  THEME_VALUES_APPEARANCE,
   THEME_VALUES_COLOR,
   THEME_VALUES_CONTAINER_WIDTH,
   THEME_VALUES_FONT_SIZE,
@@ -23,14 +21,13 @@ import {
  * Runs before first paint (inline in <head>). Reads the saved settings, validates them against
  * the theme registry and writes the `data-theme-*` attributes, so the page never flashes the
  * wrong look. Storage can throw (private windows): then every attribute still gets the theme's
- * defaults. Keep in sync with `theme-store.ts`.
+ * defaults. The appearance is not a setting: it always comes from the OS. Keep in sync with `theme-store.ts`.
  */
 export const themeInitializationScript = `
   (function() {
     var html = document.documentElement;
     var defs = ${JSON.stringify(THEME_DEFINITIONS)};
     var values = {
-      appearance: ${JSON.stringify(THEME_VALUES_APPEARANCE)},
       color: ${JSON.stringify(THEME_VALUES_COLOR)},
       fontSize: ${JSON.stringify(THEME_VALUES_FONT_SIZE)},
       radius: ${JSON.stringify(THEME_VALUES_RADIUS)},
@@ -67,7 +64,10 @@ export const themeInitializationScript = `
       } catch (e) {}
     }
 
-    var appearance = pick(values.appearance, read('${THEME_KEY_APPEARANCE}'), '${THEME_APPEARANCE_DEFAULT}');
+    // The appearance follows the OS: drop a light or dark value saved by an earlier version.
+    try { localStorage.removeItem('${THEME_KEY_APPEARANCE}'); } catch (e) {}
+    var appearance = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
     var storedColor = read('${THEME_KEY_COLOR}');
     if (storedColor === 'primary') storedColor = 'violett';
     var color = pick(values.color, storedColor, def.defaults.color);
@@ -77,12 +77,7 @@ export const themeInitializationScript = `
     var storedAnimation = read('${THEME_KEY_ANIMATION}');
     var animations = ${AGENT_MODE} ? false : storedAnimation === 'true' ? true : storedAnimation === 'false' ? false : def.defaults.animationsEnabled;
 
-    var resolvedAppearance = appearance;
-    if (appearance === 'system') {
-      resolvedAppearance = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-
-    setClass('theme-appearance-', resolvedAppearance);
+    setClass('theme-appearance-', appearance);
     html.setAttribute('data-theme-appearance', appearance);
 
     setClass('theme-style-', def.id);
