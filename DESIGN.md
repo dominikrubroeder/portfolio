@@ -246,7 +246,7 @@ scannable.
 
 ### 6.3 Z-index
 
-`z-20` content containers · `z-50` header · `z-100` (`z-index-100`) typewriter overlay · `z-max` (1000)
+`z-20` content containers · `z-50` header and footer · `z-100` (`z-index-100`) typewriter overlay, above both at every width · `z-max` (1000)
 drawer panels and popups. Do not invent other layers.
 
 | Token           | Value  |
