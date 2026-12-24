@@ -12,7 +12,7 @@ export function Footer() {
         className="mb-6 sm:mb-10"
       />
 
-      <footer className="relative z-200 space-y-4 bg-background pb-6 text-xs">
+      <footer className="relative z-50 space-y-4 bg-background pb-6 text-xs">
         <Container
           as="div"
           className="flex flex-wrap items-center justify-center gap-x-6"

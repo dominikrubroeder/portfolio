@@ -43,7 +43,7 @@ export const getIntroductionStatements = (): IntroductionStatement[] => [
         text: 'UX skills are reusable agentic workflows. UX specialists use them to apply UX principles, patterns and mental models consistently across the product with the help of AI.',
         bold: ['UX skills']
       },
-      'Through these methods, we ensure reliable and cohesive user experiences and form essential guardrails for powerful UX governance.'
+      'Through these methods, we ensure reliable and cohesive user experiences, interfaces and form essential guardrails for powerful UX governance.'
     ],
     usp: [
       {

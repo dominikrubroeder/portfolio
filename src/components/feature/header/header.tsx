@@ -10,7 +10,7 @@ import { headerIdentity } from './header-content';
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-200 h-(--header-height) bg-background lg:relative lg:z-0 lg:h-24">
+    <header className="sticky top-0 z-50 h-(--header-height) bg-background lg:relative lg:z-0 lg:h-24">
       {/* One row at every width: identity and controls step down in size below
           `sm`, so nothing moves to a second line. */}
       <Container
